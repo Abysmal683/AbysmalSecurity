@@ -7,7 +7,7 @@
   <supportedVersions>
     <li>1.7</li>
   </supportedVersions>
-  <description>Abysmal Security: safe zones, threat evaluation, triggers and response for your colony. Requires RimWorld 1.7 and Abysmal Framework. Provisional scaffold; no gameplay code yet.</description>
+  <description>Abysmal Security: safe zones, threat evaluation, triggers and response for your colony. Requires RimWorld 1.7 and Abysmal Framework. Scaffold; no gameplay code yet.</description>
   <modDependencies>
     <li>
       <packageId>Abysmal683.AbysmalFramework</packageId>

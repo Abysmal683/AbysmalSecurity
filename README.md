@@ -1,13 +1,14 @@
 # Abysmal Security — workspace README
 
-Status: workspace scaffold only. Public identity is **provisional pending owner confirmation**.
-No gameplay code exists yet, and the mod is not published (no repository `<url>`, no
-`PublishedFileId.txt`). The workspace folder remains `SecuritySuite` for now; the owner may
-rename it later.
+Status: workspace scaffold done (committed on `feat/workspace-scaffold`); expected-scope
+proposal awaiting owner decisions in `odd/tasks/scope-discussion.md`. Public identity is
+**confirmed by the owner**. No gameplay code exists yet, and the mod is not published, pushed
+or uploaded (no repository `<url>`, no `PublishedFileId.txt`). The workspace folder is
+`AbysmalSecurity` (renamed by the owner from `SecuritySuite`).
 
-Spec and task context: `odd/tasks/workspace-scaffold.md` (T1-T5, S1-S10).
+Spec and task context: `odd/tasks/workspace-scaffold.md` (T1-T7, S1-S10).
 
-## Provisional identity
+## Mod identity
 
 - Name: **Abysmal Security**
 - Author: `Abysmal683`
