@@ -1,13 +1,15 @@
 # Abysmal Security — workspace README
 
 Status: workspace scaffold done (committed on `feat/workspace-scaffold`); owner scope decisions
-recorded in `odd/tasks/scope-discussion.md`, remaining scope assessment pending. Public identity is
+recorded in `odd/tasks/scope-discussion.md` and the scope assessment decided in
+`odd/tasks/scope-assessment.md` (owner answers to the six questions plus web licence research; no
+code extracted yet). Public identity is
 **confirmed by the owner**. No gameplay code exists yet, and the mod is not uploaded/published
 to Steam Workshop (no repository `<url>` in About.xml, no `PublishedFileId.txt`; a public
 GitHub repository now exists as source, see below). The workspace folder is
 `AbysmalSecurity` (renamed by the owner from `SecuritySuite`).
 
-Spec and task context: `odd/tasks/workspace-scaffold.md` (T1-T10, S1-S10).
+Spec and task context: `odd/tasks/workspace-scaffold.md` (T1-T12, S1-S10).
 
 ## Mod identity
 
@@ -25,22 +27,52 @@ Spec and task context: `odd/tasks/workspace-scaffold.md` (T1-T10, S1-S10).
 
 ## Scope source of truth (S3)
 
-Per the owner's recorded scope decisions (`odd/tasks/scope-discussion.md`), v1 is **safe zones +
-logical threat detection and API + the function-ownership evaluation** (own feature / external
-mod / out of scope). Save migration is a **clean break**. The defend-zone assigner is considered
-for v1 only if it is still a good idea after the scope evaluation. Security gets its **own panel
-first** (panel choice evaluated first; panel unification later only if it does not force
-dependencies). There are **no hard cross-mod dependencies**, and APIs emerge only as each module
-is approved. Normal zones and hunting stay in Abysmal Ordered Work. **No legacy maintenance
-before publishing**; performance first with safe reading methods.
+Per the owner's recorded scope decisions (`odd/tasks/scope-discussion.md`) and the owner's answers
+to the six assessment questions (`odd/tasks/scope-assessment.md` "Owner decisions on this
+assessment"), v1 is **the whole safe-zone module**: safe zones + logical threat detection +
+trigger/response config + API. Save migration is a **clean break**. The defend-zone assigner is
+**later, not v1** (re-evaluate after extraction phases 2-4 and the T1 research). The first
+Security panel is the **extracted safe-zone dialog section + candidate/scope pickers, opened from
+Security ModSettings** (option B); revisit an own Security tab only when a second Security module
+is approved. There are **no hard cross-mod dependencies**, and APIs emerge only as each module is
+approved; **no adapter before v1** (adapters only when the relevant module is approved). Credits
+live in a README section only (no in-game credits screen), with a clean-room/no-code rule; the
+local S&D Continued `Source/` stays unread. Normal zones and hunting stay in Abysmal Ordered Work.
+**No legacy maintenance before publishing**; performance first with safe reading methods.
 
-The function-ownership evaluation, existing-mods evaluation (credits and clean-room rules),
-defend-zone viability and first-panel evaluation the owner asked for are in
-`odd/tasks/scope-assessment.md` (proposal awaiting owner decisions, with its open questions).
+The function-ownership evaluation (own feature / external mod / out of scope), existing-mods
+evaluation (licence evidence and clean-room rules), defend-zone viability and first-panel
+evaluation are in `odd/tasks/scope-assessment.md` (decisions recorded; §7 lists the remaining work
+after the decisions).
 
 The alerts / combat response / guard-patrol material preserved at the bottom of this README is
 **ideas and open questions, not committed v1 scope**; promoting any of it needs a later explicit
 owner decision.
+
+## Credits
+
+Per the owner's decision (credits in README only, no in-game credits screen), the mods below are
+credited for **ideas and reference only**. **No code is copied**; every implementation is
+clean-room (same rule as Abysmal Ordered Work). Licence notes are from the web check recorded in
+`odd/tasks/scope-assessment.md` §3.
+
+- **AAAA — Allowed Area Automatic Adapter** (seeki, Workshop 3264193512): allowed-area automation
+  on threat. Redistribution of its mod data is prohibited; no licence file; ideas only.
+- **Search and Destroy** (Roolo, Workshop 1467764609), **Search and Destroy Continued**
+  (MemeGoddess, Workshop 3232242247), **Search and Destroy - Reworked** (Workshop 3812804328):
+  auto-combat response/pursuit. No licence stated; the local S&D Continued `Source/` is not read
+  (metadata only).
+- **Animals Search and Destroy** (Workshop 2716194645): animal combat automation. No licence stated.
+- **MoreAlerts** (Workshop 2324527518): alert taxonomy. No licence stated.
+- **Better Pawn Control** (Workshop 1541460369): emergency policies. No licence stated on the
+  pages found.
+- **Achtung!** (pardeike/Brrainz, Workshop 730936602; 1.7 port 3825140646): command UX. MIT.
+- **Defensive Positions** (UnlimitedHugs; fork 3550360467, 1.7 unofficial 3847611223): guard
+  positioning. GPL-3.0 — ideas only, cannot be code-reused in a non-GPL mod.
+- **Run and Gun** (Roolo) / **TacticOwl** (OwlChemist, Workshop 2936140288, removed from
+  Workshop): shoot-while-moving and tactical mobility. No licence stated.
+- **Avoid Friendly Fire** (falconne, Workshop 1134165362; 1.6 port 3532871145): targeting safety.
+  GPL-3.0 — ideas only, cannot be code-reused in a non-GPL mod.
 
 ## Dependencies (S2)
 
@@ -126,14 +158,14 @@ Run from the workspace root:
 
 ## Blocked / next steps (S9)
 
-Do **not** copy or port safe-zone or any gameplay code from Abysmal Ordered Work yet. Wait for
-the Abysmal Ordered Work extraction handoff (save migration is already decided as a clean break,
-see S3). The scaffold, mod identity and GitHub backup are done, and the scope assessment is
-produced as a proposal in `odd/tasks/scope-assessment.md` (function-ownership evaluation, first
-panel choice, existing-mods evaluation, defend-zone viability) with open questions for the owner.
-Save migration is settled as a clean break and the extraction phase order is accepted with the
-condition that any key change must be approved by the owner before continuing. No safe-zone or
-gameplay code is copied until the assessment is settled.
+Do **not** copy or port safe-zone or any gameplay code from Abysmal Ordered Work yet: the scope
+assessment decisions are recorded in `odd/tasks/scope-assessment.md` (function-ownership
+evaluation, first panel choice, existing-mods evaluation, defend-zone viability, plus the owner's
+answers), and the extraction cut can start on the owner's go (phases 2-4 of the extraction plan;
+any key change needs owner approval before continuing; notify session `01a26103` when the
+safe-zone cut starts). Save migration is settled as a clean break and the extraction phase order
+is accepted with that key-change approval condition. The scaffold, mod identity and GitHub backup
+are done. No safe-zone or gameplay code is copied until that go.
 
 ## Ideas and open questions (not committed v1 scope)
 

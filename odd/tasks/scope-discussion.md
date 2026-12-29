@@ -1,6 +1,6 @@
 # Abysmal Security — scope discussion and assessment
 
-Status: Scope decisions recorded; the scope assessment is now produced as a proposal in `odd/tasks/scope-assessment.md` (awaiting owner decisions; docs only, no code).
+Status: Scope decisions recorded; the scope assessment is decided in `odd/tasks/scope-assessment.md` (the owner answered its six questions and the web licence research is done; docs only, no code).
 
 **Ordered Work rename applied (peer FYI):** the owner chose a full technical rename of Ordered Work. Final identifiers on sibling `main` (`dabbc087`, `8939d74c`, `3e865a6b`, plus docs commit `f584cc42`): display name **Abysmal Ordered Work**; packageId `Abysmal683.AbysmalOrderedWork`; assemblies `AbysmalOrderedWork.dll` / `AbysmalOrderedWork.Core.dll`; namespace root `AbysmalOrderedWork`; optional emergency intent API full name `AbysmalOrderedWork.Services.EquipmentEmergencyApi`; Config folder `Config/AbysmalOrderedWork`; install folder `AbysmalOrderedWork`. The sibling workspace folder on disk is now `../AbysmalOrderedWork` (renamed with the technical rename), so the relative doc paths below point at `../../AbysmalOrderedWork/...`. **Security identity stays Abysmal Security / packageId `Abysmal683.AbysmalSecurity`** per the owner's explicit choice in this workspace (committed as `b1b6619`); the peer rename message said "Abysmal683.Security unchanged", which was already outdated — that packageId is not reverted. No hard dependency is added.
 
@@ -21,20 +21,20 @@ Owner answered the 10 scope questions (peer message relayed verbatim in `odd/tas
 9. **Replace vs adapters and compatibility targets:** depends; cannot answer without observing the full scope. Defer until the scope evaluation. ("depende. no puedo responderlo sin observar todo el alcanze.")
 10. **Vanilla substrate/relations/performance:** always prioritize performance and safe reading methods. ("siempre priorizando el rendimiento y metodos seguro de lectura.")
 
-**Interpretation flag:** "deteccion logica y api" is read here as logical threat detection and API (the existing safe-zone threat gating plus the safe-zone API surface), pending confirmation in the scope assessment; this is an interpretation, not additional owner wording.
+**Interpretation flag (confirmed by the owner):** "deteccion logica y api" was read here as logical threat detection and API (the existing safe-zone threat gating plus the safe-zone API surface). The owner confirmed it means **the whole safe-zone module including trigger/response config** (safe zones + logical detection + trigger/response config + API; Spanish selected label `"Todo el módulo (recomendado)"`, `odd/tasks/scope-assessment.md` "Owner decisions on this assessment"). The wording `"deteccion logica y api"` is the owner's own quote; the confirmation is the owner's answer 1 of the assessment questions.
 
 ## 1. v1 boundary (decided)
 
 Per owner decision 1: v1 of Abysmal Security = **safe zones + logical threat detection and API + the function-ownership evaluation** (own feature / external mod / out of scope). The evaluation is part of the scope assessment, not gameplay scope.
 
 - **Safe zones:** `SafeZoneRules*.cs` pure core and `SafeZoneService*`/`SafeZoneApi`/`SafeZoneStore` runtime, plus its UI/localization/tests carried with the extraction (`mod-suite-extraction-and-ui-plan.md` §2 Inventory).
-- **Logical threat detection and API:** the existing safe-zone threat gating (active/visible threats) and the safe-zone API surface are the v1 starting point; trigger kinds (`Manual`/`Draft`/`Undraft`/`Threat`/`MapChange`/`Spawn`/`Load`/`Periodic`/`Calm`), per-save config, per-pawn overrides and calm/draft restore (`safe-zone-assigner.md` Rounds 28-50) are candidate functions to classify in §7a.
+- **Logical threat detection and API:** the existing safe-zone threat gating (active/visible threats) and the safe-zone API surface are the v1 starting point; trigger kinds (`Manual`/`Draft`/`Undraft`/`Threat`/`MapChange`/`Spawn`/`Load`/`Periodic`/`Calm`), per-save config, per-pawn overrides and calm/draft restore (`safe-zone-assigner.md` Rounds 28-50) are **in v1** per the owner's answer 1 (the whole safe-zone module; classification in `odd/tasks/scope-assessment.md` §2 rows 1-3).
 - **Stays in Abysmal Ordered Work:** normal zone assignment and hunting (`mod-suite-roadmap.md` L11; `core-extraction-evaluation.md` §"KEEP in Work & Clothes internal Core"). Abysmal Ordered Work keeps optional integration only, never a hard dependency (`mod-suite-roadmap.md` L10).
-- **Defend-zone assigner:** owned by Security (`defend-zone-assigner.md` §Suite decision and §Status, currently "future", T2 gated on layering + user approval); considered for v1 only if it is still a good idea after the scope evaluation (owner decision 4; see §7b).
+- **Defend-zone assigner:** owned by Security (`defend-zone-assigner.md` §Suite decision and §Status, currently "future", T2 gated on layering + user approval); considered for v1 only if it is still a good idea after the scope evaluation (owner decision 4); **decided later** by the owner's answer 2 (see `odd/tasks/scope-assessment.md` §4).
 
 ## 2. Explicitly OUT of v1
 
-Alerts, autonomous combat response and guard/patrol stay **out of v1** now; promoting any of them needs a later explicit owner decision. The owner asked that the scope assessment include the own-feature / external-mod / out-of-scope evaluation for them and the other candidate functions (§7a).
+Alerts, autonomous combat response and guard/patrol stay **out of v1** now; promoting any of them needs a later explicit owner decision. The owner asked that the scope assessment include the own-feature / external-mod / out-of-scope evaluation for them and the other candidate functions (done in `odd/tasks/scope-assessment.md` §2).
 
 - `mod-suite-extraction-and-ui-plan.md` §1: "Not committed v1 scope: SecuritySuite README items for alerts, combat response, and guard-patrol are candidate ideas only; they require explicit owner scope confirmation."
 - `mod-suite-roadmap.md` L10 enumerates Security ownership as safe zones, threat evaluation, triggers and response plus the defend-zone assigner; alerts/combat response/guard-patrol are not listed.
@@ -80,19 +80,19 @@ Source token note: the token is caller-defined (`emergency-equipment-intent-api.
 
 ## 6. Shared UI/tab shell direction (Abysmal Framework)
 
-Document only, not implemented; no mod-to-mod hard UI calls (`odd/tasks/workspace-scaffold.md` S10). Per owner decision 5: **Security's own panel first**, but first evaluate which panel it should be (§7c); later evaluate which panels can be unified without forcing dependencies.
+Document only, not implemented; no mod-to-mod hard UI calls (`odd/tasks/workspace-scaffold.md` S10). Per owner decision 5: **Security's own panel first**, but first evaluate which panel it should be (decided: option B, extracted safe-zone dialog + Security ModSettings entry — owner answer 3, `odd/tasks/scope-assessment.md` §5); later evaluate which panels can be unified without forcing dependencies.
 
 - This is a **direction, not an existing Framework capability**: neither `../AbysmalFramework/AGENTS.md` nor `../AbysmalFramework/API.md` describes a tab shell or tab registry. `../AbysmalFramework/README.md` §3.1 lists "Config Mod scaffold: module tab/section shell and settings-row conventions" only as an extraction candidate, and §7.1 item 3 says: "Do not extract the Config Mod shell yet; wait until a second mod actually reuses the tab host (the host is tied to OrderedWork module switches)."
 - Recorded options (`mod-suite-extraction-and-ui-plan.md` §3): A shared UI shell/tab registry in Abysmal Framework (recommended long-term; needs Framework Slice 3/shell work; mods register tabs, Framework host calls providers; standalone fallback when one mod is loaded), B host extension API in Abysmal Ordered Work, C independent panels per mod. Caller order: Framework host loads → mods register → host invokes tab callbacks → mod-to-mod only through optional public API/adapters.
 - Decision: build Security's own panel first; adopt a Framework tab shell or unify panels only after the owner approves and Framework provides the host; never force cross-mod dependencies.
 
-## 7. Remaining scope assessment and open questions
+## 7. Remaining scope assessment (six questions answered)
 
 Owner answers 1-10 are recorded above. Question status: Q1 answered (decision 1: v1 boundary; out-of-v1 stays out, evaluation included), Q2 answered (decision 2: clean break), Q3 answered (decision 3: phase order accepted with key-change approval), Q4 answered as conditional (decision 4: evaluate first, then consider for v1), Q5 answered (decision 5: own panel first, evaluate panel then unification without forcing dependencies), Q6 answered (decision 6: APIs per approved module; no adapter design now), Q7 answered (decision 7: minimum then expand/refactor; no legacy maintenance before publishing), Q8 deferred (decision 8: defer to the user; explicit control and off button), Q9 deferred (decision 9: until the full scope evaluation is done), Q10 answered (decision 10: performance first, safe reading methods).
 
 Decided development rules: minimum first then expand/refactor; hard rule of no legacy maintenance until after publishing; performance always first with safe reading methods; autonomy deferred to the user with an explicit control and off button; credits for ideas with clean-room implementations (never copy code).
 
-Concrete next assessment work (docs only until settled) — deliverable: **`odd/tasks/scope-assessment.md`** (proposal awaiting owner decisions; covers points a-e below):
+Concrete assessment work — deliverable: **`odd/tasks/scope-assessment.md`** (all six open questions answered by the owner, web licence research done; covers points a-e below):
 
 - **a. Function-ownership evaluation** → `odd/tasks/scope-assessment.md` §2: for each candidate function — safe zones, threat detection/API, defend-zone assigner, alerts, combat response, guard/patrol, emergency policies, evacuation profiles — classify as own feature / integration with an external mod / out of scope, with credits and clean-room constraints (owner rule: give credits, never copy code).
 - **b. Defend-zone assigner v1 viability** → `odd/tasks/scope-assessment.md` §4: after (a), decide whether it is still a good idea to include in v1 (decision 4) versus later.
@@ -100,7 +100,7 @@ Concrete next assessment work (docs only until settled) — deliverable: **`odd/
 - **d. Replace-vs-adapters and compatibility targets** → `odd/tasks/scope-assessment.md` §6: owner deferred until the full scope is visible (decision 9); evaluate after (a) and (e).
 - **e. Existing-mods evaluation** → `odd/tasks/scope-assessment.md` §3, the one the owner asked for: AAAA, Search and Destroy variants, MoreAlerts, Better Pawn Control, Achtung!, Defensive Positions, Run and Gun/Tacticowl, Animals S&D, Avoid Friendly Fire — purpose, license status, overlap with v1/candidates, credit/clean-room rule.
 
-Open questions raised by the assessment: `odd/tasks/scope-assessment.md` §7 (asked directly to the owner).
+The six open questions raised by the assessment were answered by the owner and recorded in `odd/tasks/scope-assessment.md` ("Owner decisions on this assessment"; also `odd/tasks/workspace-scaffold.md` T12/L11); its §7 now lists the remaining work after the decisions.
 
 ## 8. Evidence gaps (not stated in the referenced docs)
 
@@ -109,4 +109,4 @@ Open questions raised by the assessment: `odd/tasks/scope-assessment.md` §7 (as
 - External-caller auto-dress via `AbysmalOrderedWork.Services.EquipmentEmergencyApi`: still listed as unverified in `emergency-equipment-intent-api.md` §Status/§Runtime validation; re-checked after the rename and the doc states nothing new about the rename, the new namespace or external-caller auto-dress.
 - Source token spelling: the quoted Ordered Work plan evidence uses `"Abysmal683.Security"`; the token is caller-defined, not a packageId, and the confirmed Security packageId is `Abysmal683.AbysmalSecurity` (see §5 note).
 - Rename coverage in the cited Ordered Work docs is partial: `mod-suite-roadmap.md` and `mod-suite-extraction-and-ui-plan.md` were updated to "Abysmal Ordered Work" / `Source/AbysmalOrderedWork.Core` (`8939d74c`), but `core-extraction-evaluation.md`, `emergency-equipment-intent-api.md` and `safe-zone-assigner.md` still spell pre-rename `Source/OrderedWork.Core`, `OrderedWork.Services`, `OrderedWork.dll`, `Config/OrderedWork` and `Tests/OrderedWork.Tests`; the plan §1 identity also still says `packageId Abysmal683.Security` and `SecuritySuite`, which the owner already superseded (`Abysmal683.AbysmalSecurity`, folder `AbysmalSecurity`).
-- Function-ownership classification, licenses of the listed external mods, and the first panel choice: proposed in `odd/tasks/scope-assessment.md` (§2, §3, §5) and awaiting owner decisions; 9 of 11 evaluated mods still have no local copy and no licence evidence (`odd/tasks/scope-assessment.md` §3, §8).
+- Function-ownership classification, licenses of the listed external mods, and the first panel choice: decided in `odd/tasks/scope-assessment.md` (§2, §3, §5) by the owner's seven answers; web licence research done for the 9 mods without a local copy; remaining licence unknowns (no licence stated for the S&D family, Animals S&D, MoreAlerts, Better Pawn Control, Run and Gun/TacticOwl; 4 mods without a Workshop id) are listed in `odd/tasks/scope-assessment.md` §3, §8.
