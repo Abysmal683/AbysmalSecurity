@@ -1,12 +1,127 @@
-# Map Security Suite — Notes
+# Abysmal Security — workspace README
 
-Status: idea and reference list. No code, not installed.
+Status: workspace scaffold only. Public identity is **provisional pending owner confirmation**.
+No gameplay code exists yet, and the mod is not published (no repository `<url>`, no
+`PublishedFileId.txt`). The workspace folder remains `SecuritySuite` for now; the owner may
+rename it later.
 
-## Vision
+Spec and task context: `odd/tasks/workspace-scaffold.md` (T1-T5, S1-S10).
 
-Make it easier to guide colonists through chaos and make them a little more autonomous, while keeping a focused scope.
+## Provisional identity
 
-Themes:
+- Name: **Abysmal Security**
+- Author: `Abysmal683`
+- packageId: `Abysmal683.Security`
+- modVersion: `0.1.0`
+- supportedVersions: `1.7`
+- About file: `About/About.xml`
+
+## Scope source of truth (S3)
+
+v1 scope is **safe zones / threat evaluation / triggers / response migrated from Ordered Work
+plus the later defend-zone assigner**. Normal zones and hunting stay in Ordered Work. There
+are no hard cross-mod dependencies; optional adapters/APIs only.
+
+The alerts / combat response / guard-patrol material preserved at the bottom of this README
+is **ideas and open questions, not committed v1 scope**.
+
+## Dependencies (S2)
+
+- Hard dependency: `Abysmal683.AbysmalFramework` (displayName `Abysmal Framework`,
+  Workshop `steam://url/CommunityFilePage/3865877972`, GitHub
+  `https://github.com/Abysmal683/AbysmalFramework`) declared in `modDependencies` and
+  `loadAfter`.
+- `loadAfter` also lists `Ludeon.RimWorld`.
+- Harmony (`brrainz.harmony`) is **not** declared yet. Add it to `modDependencies`/`loadAfter`
+  only when Harmony is actually used.
+
+## Source layout and build rules (S4)
+
+- `Source/Abysmal.Security.Core/Abysmal.Security.Core.csproj`: pure `net10.0` project with no
+  RimWorld/Unity/Verse references and no package dependencies. Domain rules will live here when
+  they exist; no behavior code is added in this scaffold.
+- `Source/Abysmal.Security/Abysmal.Security.csproj`: `net10.0` RimWorld mod project.
+  - `ProjectReference` to the pure Core project.
+  - RimWorld references via `$(RimWorldDir)` (`Assembly-CSharp.dll`, `RimWorld.dll`,
+    `UnityStubs.dll`) with `Private=false`. Default `RimWorldDir` is
+    `D:\SteamLibrary\steamapps\common\RimWorld`; override with `-p:RimWorldDir=...`.
+  - Framework reference at exact relative path
+    `..\..\..\AbysmalFramework\Assemblies\Abysmal.Framework.dll` with `Private=false`.
+  - Both projects write to `Assemblies/` (`OutputPath ..\..\Assemblies`, no TFM subfolder, no
+    dependency file), mirroring `OrderedWork`/`AbysmalFramework`.
+  - **Never copy or bundle `Abysmal.Framework.dll` into this workspace's `Assemblies/`.**
+- `Tests/Abysmal.Security.Tests/` is a framework-free console runner that references only the
+  pure Core project and runs without RimWorld assemblies. It prints
+  `All Abysmal Security tests passed.` on success and exits non-zero on failure. Tests are
+  contract/pure tests only (no invented domain behavior).
+
+## Build, test and verify
+
+Run from the workspace root:
+
+- Build sibling framework first (required by the mod reference):
+  `dotnet build ..\AbysmalFramework\Source\Abysmal.Framework.csproj`
+- Build the mod (builds Core too):
+  `dotnet build Source\Abysmal.Security\Abysmal.Security.csproj`
+- Run contract tests:
+  `dotnet run --project Tests\Abysmal.Security.Tests\Abysmal.Security.Tests.csproj`
+  (expected final line: `All Abysmal Security tests passed.`)
+- Verify localization only:
+  `pwsh scripts/verify-localization.ps1`
+- Full verification:
+  `pwsh scripts/verify.ps1`
+  - Parameters: `-Configuration` (default `Release`) and `-RimWorldDir` (default
+    `$env:ABYSMALSECURITY_RIMWORLD_DIR`).
+  - Builds sibling `..\AbysmalFramework\Source\Abysmal.Framework.csproj` first with explicit
+    failure checks (missing directory/project, non-zero build exit, missing
+    `Abysmal.Framework.dll` after build).
+  - Builds `Source\Abysmal.Security\Abysmal.Security.csproj`, runs tests and requires the
+    marker `All Abysmal Security tests passed.`, runs localization verification, fails if
+    `Assemblies\Abysmal.Framework.dll` exists in this workspace, and prints
+    `Verification passed.` only on full success.
+
+`Assemblies/` is build output and is git-ignored (see `.gitignore`).
+
+## Language and artifact conventions (S6, S8)
+
+- Keyed localization lives at:
+  - `Languages/English/Keyed/Abysmal.Security.xml`
+  - `Languages/Spanish/Keyed/Abysmal.Security.xml`
+  - `Languages/SpanishLatin/Keyed/Abysmal.Security.xml`
+- UTF-8 XML declaration must match file bytes; all three languages must have the same key set,
+  no empty values, and no duplicate keys. Keys are `Abysmal.Security.*` only; do not introduce
+  UI keys that no code uses.
+- `.gitignore` mirrors `AbysmalFramework` conventions: `bin/`, `obj/`, `.vs/`, `*.user`,
+  `*.suo`, `*.pdb`, `*.cache`, `Thumbs.db`, `desktop.ini`, `Assemblies/`, `.codegraph/`,
+  `.atl/`.
+- Localization and tests accompany behavior changes; docs stay in sync with contracts.
+
+## UI integration direction (S10 — document only, not implemented)
+
+- No mod-to-mod hard UI calls.
+- Share a Framework/registry tab shell later only if the owner approves.
+- Security may call `OrderedWorkEquipmentEmergencyApi.RequestEmergencyIntent` later as an
+  optional compatibility adapter when Ordered Work is loaded (optional/soft; Ordered Work must
+  not reference Security).
+
+## Blocked / next steps (S9)
+
+Do **not** copy or port safe-zone or any gameplay code from Ordered Work yet. Wait for the
+Ordered Work extraction handoff and owner confirmation of the save migration approach (clean
+break vs bridge). The next work unit (T6) runs `scripts/verify.ps1` and records commit evidence;
+it is owned by the parent orchestrator.
+
+## Ideas and open questions (not committed v1 scope)
+
+The material below is the original idea/reference list kept for context. It is **not committed
+v1 scope**. Committed v1 scope is defined in "Scope source of truth (S3)" above.
+
+### Earlier vision notes (ideas)
+
+Make it easier to guide colonists through chaos and make them a little more autonomous, while
+keeping a focused scope.
+
+Themes (ideas, not committed v1 scope):
 
 1. **Evacuation / allowed-area automation** in response to threats.
 2. **Autonomous combat response** with manual override.
@@ -16,7 +131,7 @@ Themes:
 
 Non-goal: a full combat-AI overhaul or a parallel job system.
 
-## Reference mods
+### Reference mods (ideas / reference only)
 
 | Mod | Workshop | Versions | Role / why it matters |
 |---|---|---|---|
@@ -24,7 +139,7 @@ Non-goal: a full combat-AI overhaul or a parallel job system.
 | **Search and Destroy** (Roolo) | 1467764609 | 1.6 (old) | Toggle auto-attack for drafted pawns; uses vanilla AI; manual orders still possible; separate melee/ranged buttons. Original author allows code/icon use but not exact copies; verify. |
 | **Search and Destroy (Continued)** | 3232242247 | 1.5/1.6 | Continued version; Harmony; no HugsLib. |
 | **Search and Destroy - Reworked** | 3812804328 | 1.6/1.7 | Independent rework; Harmony; API; current 1.7 reference. |
-| **MoreAlerts** | 2324527518 | 1.4/1.6-ish; discontinued | Rich alert taxonomy: hostiles by race, doors, hot/cold, predators, rockets, downed foreigners, escaping prisoners, immunity/fatal conditions, bleed death, rest until healed, building damage, fire, power, etc. **No license** on repo per comments → ideas only, from scratch. |
+| **MoreAlerts** | 2324527518 | 1.4/1.6-ish; discontinued | Rich alert taxonomy: hostiles by race, doors, hot/cold, predators, rockets, downed foreigners, escaping prisoners, immunity/fatal conditions, bleed death, rest until healed, building damage, fire, power, etc. **No license** on repo per comments -> ideas only, from scratch. |
 | **Better Pawn Control** | 1541460369 | 1.6/1.7? | Policies for work/schedule/outfits/areas/drugs/food; emergency button; MIT. Good reference for emergency policies. |
 | **Achtung!** | (verify) | 1.6 | Manual draft/command UX; reference only. |
 | **Defensive Positions** | (verify) | 1.6 | Guard/defensive position assignment; adjacent. |
@@ -32,29 +147,37 @@ Non-goal: a full combat-AI overhaul or a parallel job system.
 | **Animals Search and Destroy** | 2716194645 | 1.6 | Extends S&D to animals; reference. |
 | **Avoid Friendly Fire** | (verify) | 1.6 | Targeting safety; adjacent. |
 
-## Candidate scope
+### Earlier candidate scope list (ideas only, not committed v1 scope)
 
-- **Threat board / alerts**: hostiles by type, downed friendlies, fire, prisoners escaping, temperature, power, immunity/fatal conditions, building damage.
-- **Evacuation profiles**: civilian/child/pet areas; soldier areas; `safe` pairs; restore after threat.
-- **Autonomous response**: toggle for drafted/ranged/melee; manual override always wins; undraft disables.
+- **Threat board / alerts**: hostiles by type, downed friendlies, fire, prisoners escaping,
+  temperature, power, immunity/fatal conditions, building damage.
+- **Evacuation profiles**: civilian/child/pet areas; soldier areas; `safe` pairs; restore
+  after threat.
+- **Autonomous response**: toggle for drafted/ranged/melee; manual override always wins;
+  undraft disables.
 - **Emergency policies**: optional BPC integration; do not duplicate its policy engine.
 - **Guard/patrol**: only if it stays lightweight; assign positions/areas, no full tactical AI.
-- **Integration**: Ordered Work roles (security/guard/doctor), MedicineSuite (triage/rescue), but no hard dependencies.
+- **Integration**: Ordered Work roles (security/guard/doctor), MedicineSuite (triage/rescue),
+  but no hard dependencies.
 
-## Key questions
+### Open questions
 
-1. Is the scope **combat/evacuation + alerts**, or **integral map safety** (fire, infestations, temperature, prisoners, animals, health)?
+1. Is the scope **combat/evacuation + alerts**, or **integral map safety** (fire, infestations,
+   temperature, prisoners, animals, health)?
 2. Autonomy levels: Observe / Suggest / Semi / Auto? Manual override always wins.
 3. Replace AAAA/S&D/MoreAlerts, or provide a hub/adapters?
-4. Which vanilla systems are the substrate: allowed areas, alerts, lord/job system, drafting, think trees?
+4. Which vanilla systems are the substrate: allowed areas, alerts, lord/job system, drafting,
+   think trees?
 5. UI: alert board, response profiles, area pairs, patrol/guard posts, map overlays?
-6. Compatibility: AAAA, S&D, MoreAlerts, Better Pawn Control, Achtung!, Combat Extended, Tacticowl.
+6. Compatibility: AAAA, S&D, MoreAlerts, Better Pawn Control, Achtung!, Combat Extended,
+   Tacticowl.
 7. Relation to Ordered Work and MedicineSuite: separate mods with optional bridges.
 8. Performance: event-driven, no per-tick scans; cache threats; avoid full-map scans.
 
-## Principles
+### Principles
 
-- From scratch. No code copying from AAAA/MoreAlerts (license unclear/no license), S&D (permission limits), or others.
+- From scratch. No code copying from AAAA/MoreAlerts (license unclear/no license), S&D
+  (permission limits), or others.
 - Vanilla substrate; no parallel AI/job system.
 - Manual override always wins; no forced actions without opt-in.
 - Additive first: alert board/evacuation profiles; no vanilla tab replacement.
@@ -62,7 +185,7 @@ Non-goal: a full combat-AI overhaul or a parallel job system.
 - Performance: threat events, caches, no per-tick full-map scans.
 - Credits for ideas; clean-room implementations.
 
-## Licensing notes
+### Licensing notes
 
 - AAAA: license not confirmed; verify before reuse; likely patterns only.
 - Search and Destroy (Roolo): code/icon use allowed with restrictions; no exact copies; verify.
@@ -71,7 +194,7 @@ Non-goal: a full combat-AI overhaul or a parallel job system.
 - Better Pawn Control: MIT.
 - Others: verify; clean-room preferred.
 
-## Next steps
+### Earlier next-step ideas (not committed v1 scope)
 
 - Read local downloads' `About.xml`, source/Defs, and licenses.
 - Decide scope: combat/evacuation + alerts first vs integral map safety.

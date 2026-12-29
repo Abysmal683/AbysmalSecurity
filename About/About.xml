@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ModMetaData>
+  <name>Abysmal Security</name>
+  <author>Abysmal683</author>
+  <packageId>Abysmal683.Security</packageId>
+  <modVersion>0.1.0</modVersion>
+  <supportedVersions>
+    <li>1.7</li>
+  </supportedVersions>
+  <description>Abysmal Security: safe zones, threat evaluation, triggers and response for your colony. Requires RimWorld 1.7 and Abysmal Framework. Provisional scaffold; no gameplay code yet.</description>
+  <modDependencies>
+    <li>
+      <packageId>Abysmal683.AbysmalFramework</packageId>
+      <displayName>Abysmal Framework</displayName>
+      <steamWorkshopUrl>steam://url/CommunityFilePage/3865877972</steamWorkshopUrl>
+      <downloadUrl>https://github.com/Abysmal683/AbysmalFramework</downloadUrl>
+    </li>
+  </modDependencies>
+  <loadAfter>
+    <li>Abysmal683.AbysmalFramework</li>
+    <li>Ludeon.RimWorld</li>
+  </loadAfter>
+</ModMetaData>
