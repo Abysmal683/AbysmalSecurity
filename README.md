@@ -1,13 +1,13 @@
 # Abysmal Security — workspace README
 
-Status: workspace scaffold done (committed on `feat/workspace-scaffold`); expected-scope
-proposal awaiting owner decisions in `odd/tasks/scope-discussion.md`. Public identity is
+Status: workspace scaffold done (committed on `feat/workspace-scaffold`); owner scope decisions
+recorded in `odd/tasks/scope-discussion.md`, remaining scope assessment pending. Public identity is
 **confirmed by the owner**. No gameplay code exists yet, and the mod is not uploaded/published
 to Steam Workshop (no repository `<url>` in About.xml, no `PublishedFileId.txt`; a public
 GitHub repository now exists as source, see below). The workspace folder is
 `AbysmalSecurity` (renamed by the owner from `SecuritySuite`).
 
-Spec and task context: `odd/tasks/workspace-scaffold.md` (T1-T9, S1-S10).
+Spec and task context: `odd/tasks/workspace-scaffold.md` (T1-T10, S1-S10).
 
 ## Mod identity
 
@@ -25,12 +25,18 @@ Spec and task context: `odd/tasks/workspace-scaffold.md` (T1-T9, S1-S10).
 
 ## Scope source of truth (S3)
 
-v1 scope is **safe zones / threat evaluation / triggers / response migrated from Abysmal
-Ordered Work plus the later defend-zone assigner**. Normal zones and hunting stay in Abysmal
-Ordered Work. There are no hard cross-mod dependencies; optional adapters/APIs only.
+Per the owner's recorded scope decisions (`odd/tasks/scope-discussion.md`), v1 is **safe zones +
+logical threat detection and API + the function-ownership evaluation** (own feature / external
+mod / out of scope). Save migration is a **clean break**. The defend-zone assigner is considered
+for v1 only if it is still a good idea after the scope evaluation. Security gets its **own panel
+first** (panel choice evaluated first; panel unification later only if it does not force
+dependencies). There are **no hard cross-mod dependencies**, and APIs emerge only as each module
+is approved. Normal zones and hunting stay in Abysmal Ordered Work. **No legacy maintenance
+before publishing**; performance first with safe reading methods.
 
-The alerts / combat response / guard-patrol material preserved at the bottom of this README
-is **ideas and open questions, not committed v1 scope**.
+The alerts / combat response / guard-patrol material preserved at the bottom of this README is
+**ideas and open questions, not committed v1 scope**; promoting any of it needs a later explicit
+owner decision.
 
 ## Dependencies (S2)
 
@@ -117,10 +123,13 @@ Run from the workspace root:
 ## Blocked / next steps (S9)
 
 Do **not** copy or port safe-zone or any gameplay code from Abysmal Ordered Work yet. Wait for
-the Abysmal Ordered Work extraction handoff and owner confirmation of the save migration
-approach (clean break vs bridge). The scaffold, mod identity and GitHub backup are done; the
-next step is the owner answering the scope questions in `odd/tasks/scope-discussion.md` §7
-(Q1-Q4 block any extraction). No safe-zone or gameplay code is copied until then.
+the Abysmal Ordered Work extraction handoff (save migration is already decided as a clean break,
+see S3). The scaffold, mod identity and GitHub backup are done; the
+next step is the remaining scope assessment in `odd/tasks/scope-discussion.md` §7
+(function-ownership evaluation, first panel choice, existing-mods evaluation). Save migration is
+settled as a clean break and the extraction phase order is accepted with the condition that any
+key change must be approved by the owner before continuing. No safe-zone or gameplay code is
+copied until the assessment is settled.
 
 ## Ideas and open questions (not committed v1 scope)
 
