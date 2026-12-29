@@ -34,6 +34,10 @@ dependencies). There are **no hard cross-mod dependencies**, and APIs emerge onl
 is approved. Normal zones and hunting stay in Abysmal Ordered Work. **No legacy maintenance
 before publishing**; performance first with safe reading methods.
 
+The function-ownership evaluation, existing-mods evaluation (credits and clean-room rules),
+defend-zone viability and first-panel evaluation the owner asked for are in
+`odd/tasks/scope-assessment.md` (proposal awaiting owner decisions, with its open questions).
+
 The alerts / combat response / guard-patrol material preserved at the bottom of this README is
 **ideas and open questions, not committed v1 scope**; promoting any of it needs a later explicit
 owner decision.
@@ -124,12 +128,12 @@ Run from the workspace root:
 
 Do **not** copy or port safe-zone or any gameplay code from Abysmal Ordered Work yet. Wait for
 the Abysmal Ordered Work extraction handoff (save migration is already decided as a clean break,
-see S3). The scaffold, mod identity and GitHub backup are done; the
-next step is the remaining scope assessment in `odd/tasks/scope-discussion.md` §7
-(function-ownership evaluation, first panel choice, existing-mods evaluation). Save migration is
-settled as a clean break and the extraction phase order is accepted with the condition that any
-key change must be approved by the owner before continuing. No safe-zone or gameplay code is
-copied until the assessment is settled.
+see S3). The scaffold, mod identity and GitHub backup are done, and the scope assessment is
+produced as a proposal in `odd/tasks/scope-assessment.md` (function-ownership evaluation, first
+panel choice, existing-mods evaluation, defend-zone viability) with open questions for the owner.
+Save migration is settled as a clean break and the extraction phase order is accepted with the
+condition that any key change must be approved by the owner before continuing. No safe-zone or
+gameplay code is copied until the assessment is settled.
 
 ## Ideas and open questions (not committed v1 scope)
 

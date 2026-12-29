@@ -1,10 +1,10 @@
 # Abysmal Security — scope discussion and assessment
 
-Status: Scope decisions recorded; remaining scope assessment pending (docs only, no code).
+Status: Scope decisions recorded; the scope assessment is now produced as a proposal in `odd/tasks/scope-assessment.md` (awaiting owner decisions; docs only, no code).
 
-**Ordered Work rename applied (peer FYI):** the owner chose a full technical rename of Ordered Work. Final identifiers on sibling `main` (`dabbc087`, `8939d74c`, `3e865a6b`, plus docs commit `f584cc42`): display name **Abysmal Ordered Work**; packageId `Abysmal683.AbysmalOrderedWork`; assemblies `AbysmalOrderedWork.dll` / `AbysmalOrderedWork.Core.dll`; namespace root `AbysmalOrderedWork`; optional emergency intent API full name `AbysmalOrderedWork.Services.EquipmentEmergencyApi`; Config folder `Config/AbysmalOrderedWork`; install folder `AbysmalOrderedWork`. The sibling workspace folder on disk is still `../OrderedWork`, so the relative doc paths below are unchanged. **Security identity stays Abysmal Security / packageId `Abysmal683.AbysmalSecurity`** per the owner's explicit choice in this workspace (committed as `b1b6619`); the peer rename message said "Abysmal683.Security unchanged", which was already outdated — that packageId is not reverted. No hard dependency is added.
+**Ordered Work rename applied (peer FYI):** the owner chose a full technical rename of Ordered Work. Final identifiers on sibling `main` (`dabbc087`, `8939d74c`, `3e865a6b`, plus docs commit `f584cc42`): display name **Abysmal Ordered Work**; packageId `Abysmal683.AbysmalOrderedWork`; assemblies `AbysmalOrderedWork.dll` / `AbysmalOrderedWork.Core.dll`; namespace root `AbysmalOrderedWork`; optional emergency intent API full name `AbysmalOrderedWork.Services.EquipmentEmergencyApi`; Config folder `Config/AbysmalOrderedWork`; install folder `AbysmalOrderedWork`. The sibling workspace folder on disk is now `../AbysmalOrderedWork` (renamed with the technical rename), so the relative doc paths below point at `../../AbysmalOrderedWork/...`. **Security identity stays Abysmal Security / packageId `Abysmal683.AbysmalSecurity`** per the owner's explicit choice in this workspace (committed as `b1b6619`); the peer rename message said "Abysmal683.Security unchanged", which was already outdated — that packageId is not reverted. No hard dependency is added.
 
-Related: `odd/tasks/workspace-scaffold.md` (S1, S3, S8, S9, S10), `../../OrderedWork/odd/tasks/mod-suite-roadmap.md`, `../../OrderedWork/odd/tasks/core-extraction-evaluation.md`, `../../OrderedWork/odd/tasks/mod-suite-extraction-and-ui-plan.md`, `../../OrderedWork/odd/tasks/defend-zone-assigner.md`, `../../OrderedWork/odd/tasks/emergency-equipment-intent-api.md`.
+Related: `odd/tasks/workspace-scaffold.md` (S1, S3, S8, S9, S10), `../../AbysmalOrderedWork/odd/tasks/mod-suite-roadmap.md`, `../../AbysmalOrderedWork/odd/tasks/core-extraction-evaluation.md`, `../../AbysmalOrderedWork/odd/tasks/mod-suite-extraction-and-ui-plan.md`, `../../AbysmalOrderedWork/odd/tasks/defend-zone-assigner.md`, `../../AbysmalOrderedWork/odd/tasks/emergency-equipment-intent-api.md`.
 
 ## Owner decisions (recorded)
 
@@ -92,13 +92,15 @@ Owner answers 1-10 are recorded above. Question status: Q1 answered (decision 1:
 
 Decided development rules: minimum first then expand/refactor; hard rule of no legacy maintenance until after publishing; performance always first with safe reading methods; autonomy deferred to the user with an explicit control and off button; credits for ideas with clean-room implementations (never copy code).
 
-Concrete next assessment work (docs only until settled):
+Concrete next assessment work (docs only until settled) — deliverable: **`odd/tasks/scope-assessment.md`** (proposal awaiting owner decisions; covers points a-e below):
 
-- **a. Function-ownership evaluation:** for each candidate function — safe zones, threat detection/API, defend-zone assigner, alerts, combat response, guard/patrol, emergency policies, evacuation profiles — classify as own feature / integration with an external mod / out of scope, with credits and clean-room constraints (owner rule: give credits, never copy code).
-- **b. Defend-zone assigner v1 viability:** after (a), decide whether it is still a good idea to include in v1 (decision 4) versus later.
-- **c. First panel:** which panel Security should have first (safe-zone manager, threat board, profiles, overlays, etc.) and which panels could later unify without forcing dependencies (decision 5).
-- **d. Replace-vs-adapters and compatibility targets:** owner deferred until the full scope is visible (decision 9); evaluate after (a) and (e).
-- **e. Existing-mods evaluation** the owner asked for: AAAA, Search and Destroy variants, MoreAlerts, Better Pawn Control, Achtung!, Defensive Positions, Run and Gun/Tacticowl, Animals S&D, Avoid Friendly Fire — purpose, license status, overlap with v1/candidates, credit/clean-room rule.
+- **a. Function-ownership evaluation** → `odd/tasks/scope-assessment.md` §2: for each candidate function — safe zones, threat detection/API, defend-zone assigner, alerts, combat response, guard/patrol, emergency policies, evacuation profiles — classify as own feature / integration with an external mod / out of scope, with credits and clean-room constraints (owner rule: give credits, never copy code).
+- **b. Defend-zone assigner v1 viability** → `odd/tasks/scope-assessment.md` §4: after (a), decide whether it is still a good idea to include in v1 (decision 4) versus later.
+- **c. First panel** → `odd/tasks/scope-assessment.md` §5: which panel Security should have first (safe-zone manager, threat board, profiles, overlays, etc.) and which panels could later unify without forcing dependencies (decision 5).
+- **d. Replace-vs-adapters and compatibility targets** → `odd/tasks/scope-assessment.md` §6: owner deferred until the full scope is visible (decision 9); evaluate after (a) and (e).
+- **e. Existing-mods evaluation** → `odd/tasks/scope-assessment.md` §3, the one the owner asked for: AAAA, Search and Destroy variants, MoreAlerts, Better Pawn Control, Achtung!, Defensive Positions, Run and Gun/Tacticowl, Animals S&D, Avoid Friendly Fire — purpose, license status, overlap with v1/candidates, credit/clean-room rule.
+
+Open questions raised by the assessment: `odd/tasks/scope-assessment.md` §7 (asked directly to the owner).
 
 ## 8. Evidence gaps (not stated in the referenced docs)
 
@@ -107,4 +109,4 @@ Concrete next assessment work (docs only until settled):
 - External-caller auto-dress via `AbysmalOrderedWork.Services.EquipmentEmergencyApi`: still listed as unverified in `emergency-equipment-intent-api.md` §Status/§Runtime validation; re-checked after the rename and the doc states nothing new about the rename, the new namespace or external-caller auto-dress.
 - Source token spelling: the quoted Ordered Work plan evidence uses `"Abysmal683.Security"`; the token is caller-defined, not a packageId, and the confirmed Security packageId is `Abysmal683.AbysmalSecurity` (see §5 note).
 - Rename coverage in the cited Ordered Work docs is partial: `mod-suite-roadmap.md` and `mod-suite-extraction-and-ui-plan.md` were updated to "Abysmal Ordered Work" / `Source/AbysmalOrderedWork.Core` (`8939d74c`), but `core-extraction-evaluation.md`, `emergency-equipment-intent-api.md` and `safe-zone-assigner.md` still spell pre-rename `Source/OrderedWork.Core`, `OrderedWork.Services`, `OrderedWork.dll`, `Config/OrderedWork` and `Tests/OrderedWork.Tests`; the plan §1 identity also still says `packageId Abysmal683.Security` and `SecuritySuite`, which the owner already superseded (`Abysmal683.AbysmalSecurity`, folder `AbysmalSecurity`).
-- Function-ownership classification, licenses of the listed external mods, and the first panel choice: to be produced by the §7 assessment; not yet established.
+- Function-ownership classification, licenses of the listed external mods, and the first panel choice: proposed in `odd/tasks/scope-assessment.md` (§2, §3, §5) and awaiting owner decisions; 9 of 11 evaluated mods still have no local copy and no licence evidence (`odd/tasks/scope-assessment.md` §3, §8).
