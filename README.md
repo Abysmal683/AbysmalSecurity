@@ -7,7 +7,7 @@ to Steam Workshop (no repository `<url>` in About.xml, no `PublishedFileId.txt`;
 GitHub repository now exists as source, see below). The workspace folder is
 `AbysmalSecurity` (renamed by the owner from `SecuritySuite`).
 
-Spec and task context: `odd/tasks/workspace-scaffold.md` (T1-T8, S1-S10).
+Spec and task context: `odd/tasks/workspace-scaffold.md` (T1-T9, S1-S10).
 
 ## Mod identity
 
@@ -25,9 +25,9 @@ Spec and task context: `odd/tasks/workspace-scaffold.md` (T1-T8, S1-S10).
 
 ## Scope source of truth (S3)
 
-v1 scope is **safe zones / threat evaluation / triggers / response migrated from Ordered Work
-plus the later defend-zone assigner**. Normal zones and hunting stay in Ordered Work. There
-are no hard cross-mod dependencies; optional adapters/APIs only.
+v1 scope is **safe zones / threat evaluation / triggers / response migrated from Abysmal
+Ordered Work plus the later defend-zone assigner**. Normal zones and hunting stay in Abysmal
+Ordered Work. There are no hard cross-mod dependencies; optional adapters/APIs only.
 
 The alerts / combat response / guard-patrol material preserved at the bottom of this README
 is **ideas and open questions, not committed v1 scope**.
@@ -55,7 +55,8 @@ is **ideas and open questions, not committed v1 scope**.
   - Framework reference at exact relative path
     `..\..\..\AbysmalFramework\Assemblies\Abysmal.Framework.dll` with `Private=false`.
   - Both projects write to `Assemblies/` (`OutputPath ..\..\Assemblies`, no TFM subfolder, no
-    dependency file), mirroring `OrderedWork`/`AbysmalFramework`.
+    dependency file), mirroring Abysmal Ordered Work / Abysmal Framework
+    (`AbysmalOrderedWork`/`AbysmalFramework` assembly and project naming).
   - **Never copy or bundle `Abysmal.Framework.dll` into this workspace's `Assemblies/`.**
 - `Tests/Abysmal.Security.Tests/` is a framework-free console runner that references only the
   pure Core project and runs without RimWorld assemblies. It prints
@@ -107,16 +108,18 @@ Run from the workspace root:
 
 - No mod-to-mod hard UI calls.
 - Share a Framework/registry tab shell later only if the owner approves.
-- Security may call `OrderedWorkEquipmentEmergencyApi.RequestEmergencyIntent` later as an
-  optional compatibility adapter when Ordered Work is loaded (optional/soft; Ordered Work must
-  not reference Security).
+- Security may call
+  `AbysmalOrderedWork.Services.EquipmentEmergencyApi.RequestEmergencyIntent(pawn, "Abysmal683.AbysmalSecurity")`
+  later as an optional compatibility adapter when Abysmal Ordered Work is loaded (optional/soft
+  adapter only; Abysmal Ordered Work must never reference Abysmal Security; no hard
+  dependency).
 
 ## Blocked / next steps (S9)
 
-Do **not** copy or port safe-zone or any gameplay code from Ordered Work yet. Wait for the
-Ordered Work extraction handoff and owner confirmation of the save migration approach (clean
-break vs bridge). The next work unit (T6) runs `scripts/verify.ps1` and records commit evidence;
-it is owned by the parent orchestrator.
+Do **not** copy or port safe-zone or any gameplay code from Abysmal Ordered Work yet. Wait for
+the Abysmal Ordered Work extraction handoff and owner confirmation of the save migration
+approach (clean break vs bridge). The next work unit (T6) runs `scripts/verify.ps1` and
+records commit evidence; it is owned by the parent orchestrator.
 
 ## Ideas and open questions (not committed v1 scope)
 
@@ -164,7 +167,7 @@ Non-goal: a full combat-AI overhaul or a parallel job system.
   undraft disables.
 - **Emergency policies**: optional BPC integration; do not duplicate its policy engine.
 - **Guard/patrol**: only if it stays lightweight; assign positions/areas, no full tactical AI.
-- **Integration**: Ordered Work roles (security/guard/doctor), MedicineSuite (triage/rescue),
+- **Integration**: Abysmal Ordered Work roles (security/guard/doctor), MedicineSuite (triage/rescue),
   but no hard dependencies.
 
 ### Open questions
@@ -178,7 +181,7 @@ Non-goal: a full combat-AI overhaul or a parallel job system.
 5. UI: alert board, response profiles, area pairs, patrol/guard posts, map overlays?
 6. Compatibility: AAAA, S&D, MoreAlerts, Better Pawn Control, Achtung!, Combat Extended,
    Tacticowl.
-7. Relation to Ordered Work and MedicineSuite: separate mods with optional bridges.
+7. Relation to Abysmal Ordered Work and MedicineSuite: separate mods with optional bridges.
 8. Performance: event-driven, no per-tick scans; cache threats; avoid full-map scans.
 
 ### Principles
