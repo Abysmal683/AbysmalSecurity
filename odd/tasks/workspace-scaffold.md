@@ -1,6 +1,6 @@
 # Abysmal Security — workspace scaffold
 
-Status: In progress — large ODD implementation for the Security mod workspace. Public identity is provisional pending owner confirmation; no gameplay code yet.
+Status: Done — scaffold committed as `bfbef4a` on `feat/workspace-scaffold`; no gameplay code yet (S9 still intentionally blocked). Public identity is provisional pending owner confirmation; no gameplay code yet.
 Related: `../../OrderedWork/odd/tasks/mod-suite-roadmap.md`, `../../OrderedWork/odd/tasks/core-extraction-evaluation.md`, `../../AbysmalFramework/AGENTS.md`, `../../AbysmalFramework/API.md`
 
 ## Specs
@@ -27,12 +27,12 @@ S10. UI integration direction (document only, do not implement): no mod-to-mod h
 
 ## Tasks
 
-- T1 — About.xml identity/dependencies and repo hygiene/docs per S1, S2, S3, S8, S9, S10; route: writer; commit: pending
-- T2 — Source projects per S4 (pure Core + RimWorld project, Framework reference, no duplicate DLL); route: writer; commit: pending
-- T3 — Tests project and contract/pure tests per S5; route: writer; commit: pending
-- T4 — EN/ES/ESLat keyed parity and localization verifier per S6; route: writer; commit: pending
-- T5 — `scripts/verify.ps1` with sibling Framework build-first failure checks per S7; route: writer; commit: pending
-- T6 — Run `scripts/verify.ps1`, commit the scaffold work unit on the feature branch, record commit evidence; route: parent; commit: pending
+- T1 — About.xml identity/dependencies and repo hygiene/docs per S1, S2, S3, S8, S9, S10; route: writer; commit: bfbef4a — Done
+- T2 — Source projects per S4 (pure Core + RimWorld project, Framework reference, no duplicate DLL); route: writer; commit: bfbef4a — Done
+- T3 — Tests project and contract/pure tests per S5; route: writer; commit: bfbef4a — Done
+- T4 — EN/ES/ESLat keyed parity and localization verifier per S6; route: writer; commit: bfbef4a — Done
+- T5 — `scripts/verify.ps1` with sibling Framework build-first failure checks per S7; route: writer; commit: bfbef4a — Done
+- T6 — Run `scripts/verify.ps1`, commit the scaffold work unit on the feature branch, record commit evidence; route: parent; commit: bfbef4a — Done
 
 ## Log
 
@@ -43,3 +43,5 @@ Owner asked me to evaluate your workspace name/scope and order the initial scaff
 ```
 
 - L2: Parent decision: `SecuritySuite` initialized as a local Git repository with baseline `README.md` commit on `main` and feature branch `feat/workspace-scaffold` for the scaffold work unit. Identity remains provisional pending owner confirmation; no publish/push.
+
+- L3: Evidence (writer `my98jmz9-1-8vwv`, parent spot check): RED `dotnet run --project Tests/Abysmal.Security.Tests/Abysmal.Security.Tests.csproj` exit 1 with 3 contract failures (missing About/About.xml, Languages English keyed file, Source/Abysmal.Security csproj) before artifacts existed; GREEN `pwsh scripts/verify.ps1` exit 0 — sibling Abysmal Framework built, Abysmal Security Core + mod built (0 warnings/0 errors), `All Abysmal Security tests passed.`, `Localization verification passed: 3 languages, 1 keys each, 0 code key(s) checked, 0 errors, 0 warning(s).`, `Verification passed.` Parent re-ran `pwsh -NoProfile scripts/verify.ps1`: exit 0, same marker lines; `Assemblies/` contains only `Abysmal.Security.dll`, `Abysmal.Security.Core.dll` and pdbs (no `Abysmal.Framework.dll`). Work unit committed as `bfbef4aeca37f550e9d7ef659ac93fe19a6ee9e2` (`bfbef4a`) on `feat/workspace-scaffold`. Risk: none. Not pushed, not published; owner confirmation of provisional identity and of the save-migration approach (clean break vs bridge) plus the Ordered Work extraction handoff remain open before any safe-zone code is copied.
