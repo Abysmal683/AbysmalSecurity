@@ -1,6 +1,6 @@
 # Abysmal Security — workspace scaffold
 
-Status: Done — scaffold committed as `bfbef4a` on `feat/workspace-scaffold`; T7 docs committed as `8178c4e` on `feat/workspace-scaffold`; no gameplay code yet (S9 still intentionally blocked). Public identity is confirmed by the owner (workspace folder `AbysmalSecurity`, renamed from `SecuritySuite`); scope decisions recorded in `odd/tasks/scope-discussion.md` (remaining scope assessment pending). packageId aligned to `Abysmal683.AbysmalSecurity` for the public GitHub repository `Abysmal683/AbysmalSecurity` (T8 committed as `b1b6619` on `feat/workspace-scaffold`); T9 Abysmal Ordered Work rename references committed as `f5cfec3` on `feat/workspace-scaffold`; the owner answered the 10 scope questions (T10, decisions recorded in `odd/tasks/scope-discussion.md` and L8) and Security owns remaining scope questions directly with the owner.
+Status: Done — scaffold committed as `bfbef4a` on `feat/workspace-scaffold`; T7 docs committed as `8178c4e` on `feat/workspace-scaffold`; no gameplay code yet (S9 still intentionally blocked). Public identity is confirmed by the owner (workspace folder `AbysmalSecurity`, renamed from `SecuritySuite`); scope decisions recorded in `odd/tasks/scope-discussion.md` (remaining scope assessment pending). packageId aligned to `Abysmal683.AbysmalSecurity` for the public GitHub repository `Abysmal683/AbysmalSecurity` (T8 committed as `b1b6619` on `feat/workspace-scaffold`); T9 Abysmal Ordered Work rename references committed as `f5cfec3` on `feat/workspace-scaffold`; the owner answered the 10 scope questions (T10, decisions recorded in `odd/tasks/scope-discussion.md` and L8) and Security owns remaining scope questions directly with the owner; T10 scope decisions and proposal update committed as `a66cdfb` on `feat/workspace-scaffold`.
 Related: `../../OrderedWork/odd/tasks/mod-suite-roadmap.md`, `../../OrderedWork/odd/tasks/core-extraction-evaluation.md`, `../../AbysmalFramework/AGENTS.md`, `../../AbysmalFramework/API.md`
 
 ## Specs
@@ -36,7 +36,7 @@ S10. UI integration direction (document only, do not implement): no mod-to-mod h
 - T7 — Documentation update per S1, S3, S8, S10 and the owner scope request: README confirmed identity/workspace folder/status wording, `odd/tasks/scope-discussion.md` expected-scope discussion proposal, About.xml description wording, Log L4; route: writer; commit: 8178c4e — Done
 - T8 — packageId alignment to `Abysmal683.AbysmalSecurity` (About.xml, tests, README, task doc) for the rename/GitHub prep work unit; route: writer; commit: b1b6619 — Done
 - T9 — Update Abysmal Ordered Work rename references in README and scope docs (S3/S10); route: writer; commit: f5cfec3 — Done
-- T10 — Record the owner's 10 scope decisions and update the scope proposal (`odd/tasks/scope-discussion.md`, S3, S8, README); route: writer; commit: pending until the parent commits — Open
+- T10 — Record the owner's 10 scope decisions and update the scope proposal (`odd/tasks/scope-discussion.md`, S3, S8, README); route: writer; commit: a66cdfb — Done
 
 ## Log
 
@@ -115,3 +115,5 @@ Continue docs-only scope evaluation for now, no code extraction until scope ques
 ```
 
 - L8 note: owner decisions recorded in `odd/tasks/scope-discussion.md` (new section "Owner decisions (recorded)", plus §1-§7 updated and the function-ownership / panel / replace-vs-adapters / existing-mods assessment work listed); scope ownership rule recorded (ask the owner directly instead of routing scope discussion through session `01a26103`; notify session `01a26103` only when the safe-zone extraction cut starts or a key change needs owner approval before continuing); README S3 updated to the decided boundary; no code extracted, no About.xml/tests/scripts changes; docs-only, so the test-first policy does not apply to gameplay behavior.
+
+- L8 evidence: T10 committed as `a66cdfb` (`a66cdfb3c4b8661e0c8b1b4877bcc491c1621660`) on `feat/workspace-scaffold`; native assessment reported passive risk (reviewDue false, docs only); parent spot check `pwsh -NoProfile scripts/verify.ps1` exit 0 (`All Abysmal Security tests passed.` / `Localization verification passed ...` / `Verification passed.`); Risk: none; pushed with `main` and `feat/workspace-scaffold` to origin `https://github.com/Abysmal683/AbysmalSecurity`; no code extracted.
