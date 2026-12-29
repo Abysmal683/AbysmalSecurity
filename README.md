@@ -9,7 +9,7 @@ to Steam Workshop (no repository `<url>` in About.xml, no `PublishedFileId.txt`;
 GitHub repository now exists as source, see below). The workspace folder is
 `AbysmalSecurity` (renamed by the owner from `SecuritySuite`).
 
-Spec and task context: `odd/tasks/workspace-scaffold.md` (T1-T12, S1-S10).
+Spec and task context: `odd/tasks/workspace-scaffold.md` (T1-T13, S1-S10).
 
 ## Mod identity
 
@@ -158,14 +158,15 @@ Run from the workspace root:
 
 ## Blocked / next steps (S9)
 
-Do **not** copy or port safe-zone or any gameplay code from Abysmal Ordered Work yet: the scope
+The next step is the **safe-zone extraction cut** (phases 2-4 of the extraction plan); its
+ready-to-run task document is `odd/tasks/safe-zone-extraction.md`, and it starts **on the owner's
+go** (the owner set the order: extraction first, other scope evaluations come after). The scope
 assessment decisions are recorded in `odd/tasks/scope-assessment.md` (function-ownership
 evaluation, first panel choice, existing-mods evaluation, defend-zone viability, plus the owner's
-answers), and the extraction cut can start on the owner's go (phases 2-4 of the extraction plan;
-any key change needs owner approval before continuing; notify session `01a26103` when the
-safe-zone cut starts). Save migration is settled as a clean break and the extraction phase order
-is accepted with that key-change approval condition. The scaffold, mod identity and GitHub backup
-are done. No safe-zone or gameplay code is copied until that go.
+answers). Any key change needs owner approval before continuing; notify session `01a26103` when
+the safe-zone cut starts. Save migration is settled as a clean break and the extraction phase
+order is accepted with that key-change approval condition. The scaffold, mod identity and GitHub
+backup are done. No safe-zone or gameplay code is copied until that go.
 
 ## Ideas and open questions (not committed v1 scope)
 
