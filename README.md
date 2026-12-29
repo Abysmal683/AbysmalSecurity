@@ -118,8 +118,9 @@ Run from the workspace root:
 
 Do **not** copy or port safe-zone or any gameplay code from Abysmal Ordered Work yet. Wait for
 the Abysmal Ordered Work extraction handoff and owner confirmation of the save migration
-approach (clean break vs bridge). The next work unit (T6) runs `scripts/verify.ps1` and
-records commit evidence; it is owned by the parent orchestrator.
+approach (clean break vs bridge). The scaffold, mod identity and GitHub backup are done; the
+next step is the owner answering the scope questions in `odd/tasks/scope-discussion.md` §7
+(Q1-Q4 block any extraction). No safe-zone or gameplay code is copied until then.
 
 ## Ideas and open questions (not committed v1 scope)
 

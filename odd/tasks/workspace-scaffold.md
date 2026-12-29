@@ -1,6 +1,6 @@
 # Abysmal Security — workspace scaffold
 
-Status: Done — scaffold committed as `bfbef4a` on `feat/workspace-scaffold`; T7 docs committed as `8178c4e` on `feat/workspace-scaffold`; no gameplay code yet (S9 still intentionally blocked). Public identity is confirmed by the owner (workspace folder `AbysmalSecurity`, renamed from `SecuritySuite`); expected-scope proposal awaiting owner decisions (`odd/tasks/scope-discussion.md`). packageId aligned to `Abysmal683.AbysmalSecurity` for the public GitHub repository `Abysmal683/AbysmalSecurity` (T8 committed as `b1b6619` on `feat/workspace-scaffold`).
+Status: Done — scaffold committed as `bfbef4a` on `feat/workspace-scaffold`; T7 docs committed as `8178c4e` on `feat/workspace-scaffold`; no gameplay code yet (S9 still intentionally blocked). Public identity is confirmed by the owner (workspace folder `AbysmalSecurity`, renamed from `SecuritySuite`); expected-scope proposal awaiting owner decisions (`odd/tasks/scope-discussion.md`). packageId aligned to `Abysmal683.AbysmalSecurity` for the public GitHub repository `Abysmal683/AbysmalSecurity` (T8 committed as `b1b6619` on `feat/workspace-scaffold`); T9 Abysmal Ordered Work rename references committed as `f5cfec3` on `feat/workspace-scaffold`.
 Related: `../../OrderedWork/odd/tasks/mod-suite-roadmap.md`, `../../OrderedWork/odd/tasks/core-extraction-evaluation.md`, `../../AbysmalFramework/AGENTS.md`, `../../AbysmalFramework/API.md`
 
 ## Specs
@@ -21,7 +21,7 @@ S7. `scripts/verify.ps1` (PowerShell, mirroring `AbysmalFramework/scripts/verify
 
 S8. Repo hygiene and docs: `.gitignore` ignores `bin/`, `obj/`, `.vs/`, `*.user`, `*.suo`, `*.pdb`, `*.cache`, `Thumbs.db`, `desktop.ini`, `Assemblies/`, `.codegraph/`, `.atl/`. Rewrite `README.md` to be the real workspace README: confirmed identity, scope source of truth per S3, dependency/build rules per S2/S4, build/test/verify commands per S7, reference to `odd/tasks/workspace-scaffold.md`, UI integration direction per S10, language/artifact conventions, and the existing idea/reference material kept clearly marked as ideas/open questions (not committed v1 scope).
 
-S9. Do NOT copy or port safe-zone or any gameplay code from Ordered Work yet. Wait for the Ordered Work extraction handoff and owner confirmation of the save migration approach (clean break vs bridge). Report that block in the task notes.
+S9. Do NOT copy or port safe-zone or any gameplay code from Abysmal Ordered Work yet. Wait for the Abysmal Ordered Work extraction handoff and owner confirmation of the save migration approach (clean break vs bridge). Report that block in the task notes.
 
 S10. UI integration direction (document only, do not implement): no mod-to-mod hard UI calls; share a Framework/registry tab shell later only if the owner approves; Security may call `AbysmalOrderedWork.Services.EquipmentEmergencyApi.RequestEmergencyIntent(pawn, "Abysmal683.AbysmalSecurity")` later as an optional/soft compatibility adapter when Abysmal Ordered Work is loaded (no hard dependency; Abysmal Ordered Work must never reference Abysmal Security).
 
@@ -35,7 +35,7 @@ S10. UI integration direction (document only, do not implement): no mod-to-mod h
 - T6 — Run `scripts/verify.ps1`, commit the scaffold work unit on the feature branch, record commit evidence; route: parent; commit: bfbef4a — Done
 - T7 — Documentation update per S1, S3, S8, S10 and the owner scope request: README confirmed identity/workspace folder/status wording, `odd/tasks/scope-discussion.md` expected-scope discussion proposal, About.xml description wording, Log L4; route: writer; commit: 8178c4e — Done
 - T8 — packageId alignment to `Abysmal683.AbysmalSecurity` (About.xml, tests, README, task doc) for the rename/GitHub prep work unit; route: writer; commit: b1b6619 — Done
-- T9 — Update Abysmal Ordered Work rename references in README and scope docs (S3/S10); route: writer; commit: pending until the parent commits
+- T9 — Update Abysmal Ordered Work rename references in README and scope docs (S3/S10); route: writer; commit: f5cfec3 — Done
 
 ## Log
 
@@ -84,3 +84,11 @@ FYI for your scope docs: owner chose FULL technical rename of Ordered Work. Fina
 ```
 
 - L6 note: Ordered Work rename references were updated in `README.md` and `odd/tasks/scope-discussion.md` (display name Abysmal Ordered Work, `AbysmalOrderedWork.Services.EquipmentEmergencyApi`, `AbysmalOrderedWork.dll`/Core paths, `Tests/AbysmalOrderedWork.Tests/Program.cs`) plus S3/S10 here; no hard dependency was added and no safe-zone code was copied. Security packageId stays `Abysmal683.AbysmalSecurity` per the owner's earlier explicit choice (`workspace-scaffold.md` L5, committed as `b1b6619`); the peer message's "Security identity Abysmal Security / Abysmal683.Security unchanged" is outdated and was not followed (it is recorded verbatim above). Sibling `main` has one later docs commit (`f584cc42`, folder rename lock) on top of `3e865a6b`; the sibling workspace folder on disk is still `../OrderedWork` so the cited relative doc paths are unchanged.
+
+- L7: Second peer session message (verbatim):
+
+```
+Got your scope proposal commits 8178c4e + e32d49e. One correction after your commits: Ordered Work completed its full technical rename; update scope-discussion.md references from OrderedWork.Services.EquipmentEmergencyApi / OrderedWork.dll / old packageId to AbysmalOrderedWork.Services.EquipmentEmergencyApi / AbysmalOrderedWork.dll / packageId Abysmal683.AbysmalOrderedWork (roots/Config folder now AbysmalOrderedWork/Config/AbysmalOrderedWork). Use the confirmed Security packageId Abysmal683.AbysmalSecurity consistently if that is the owner-confirmed value recorded in workspace-scaffold L5 (note About.xml should match; verify not still Abysmal683.Security). Docs only; no extraction until owner answers Q1-Q4/scope questions. You can amend/commit on feat/workspace-scaffold and report.
+```
+
+- L7 evidence: T9 committed as `f5cfec3caa82fb11e76fcd9699c76b6dd00e483b` (`f5cfec3`) on `feat/workspace-scaffold` after native assessment reported passive risk (reviewDue false, non-executable docs only); parent spot check `pwsh -NoProfile scripts/verify.ps1` exit 0 (0 warnings/0 errors builds; `All Abysmal Security tests passed.`; `Localization verification passed: 3 languages, 1 keys each, 0 code key(s) checked, 0 errors, 0 warning(s).`; `Verification passed.`); About.xml packageId verified as `Abysmal683.AbysmalSecurity` (not `Abysmal683.Security`); Risk: none; pushed with `main` and `feat/workspace-scaffold` to origin `https://github.com/Abysmal683/AbysmalSecurity`; no extraction, no hard dependency. The rename references requested by this second peer message were already applied in T9 (`f5cfec3`); this follow-up records the message and the T9 commit evidence.
