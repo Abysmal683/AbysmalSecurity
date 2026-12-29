@@ -212,10 +212,10 @@ namespace Abysmal.Security.Tests
 
             AssertEqual("Abysmal Security", ElementValue(root, "name"));
             AssertEqual("Abysmal683", ElementValue(root, "author"));
-            AssertEqual("Abysmal683.Security", ElementValue(root, "packageId"));
+            AssertEqual("Abysmal683.AbysmalSecurity", ElementValue(root, "packageId"));
             AssertEqual("0.1.0", ElementValue(root, "modVersion"));
             Assert(ElementValue(root, "url") == null,
-                "About.xml must not declare a repository <url> yet (identity is provisional and unpublished)");
+                "About.xml must not declare a repository <url> yet (no Workshop page is published)");
 
             XElement versions = root.Elements().FirstOrDefault(e => e.Name.LocalName == "supportedVersions");
             Assert(versions != null, "supportedVersions missing");

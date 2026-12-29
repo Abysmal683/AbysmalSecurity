@@ -2,20 +2,26 @@
 
 Status: workspace scaffold done (committed on `feat/workspace-scaffold`); expected-scope
 proposal awaiting owner decisions in `odd/tasks/scope-discussion.md`. Public identity is
-**confirmed by the owner**. No gameplay code exists yet, and the mod is not published, pushed
-or uploaded (no repository `<url>`, no `PublishedFileId.txt`). The workspace folder is
+**confirmed by the owner**. No gameplay code exists yet, and the mod is not uploaded/published
+to Steam Workshop (no repository `<url>` in About.xml, no `PublishedFileId.txt`; a public
+GitHub repository now exists as source, see below). The workspace folder is
 `AbysmalSecurity` (renamed by the owner from `SecuritySuite`).
 
-Spec and task context: `odd/tasks/workspace-scaffold.md` (T1-T7, S1-S10).
+Spec and task context: `odd/tasks/workspace-scaffold.md` (T1-T8, S1-S10).
 
 ## Mod identity
 
 - Name: **Abysmal Security**
 - Author: `Abysmal683`
-- packageId: `Abysmal683.Security`
+- packageId: `Abysmal683.AbysmalSecurity` — aligned to the Abysmal family convention
+  `packageId = Abysmal683.<full mod name without spaces>` (like `Abysmal683.AbysmalFramework`
+  and `Abysmal683.AbysmalOrderedWork`)
 - modVersion: `0.1.0`
 - supportedVersions: `1.7`
 - About file: `About/About.xml`
+- Source repository (public): `https://github.com/Abysmal683/AbysmalSecurity` — no Steam
+  Workshop page exists yet (unpublished), so About.xml keeps no `<url>` and no
+  `PublishedFileId.txt` exists
 
 ## Scope source of truth (S3)
 

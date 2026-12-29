@@ -1,11 +1,11 @@
 # Abysmal Security — workspace scaffold
 
-Status: Done — scaffold committed as `bfbef4a` on `feat/workspace-scaffold`; T7 docs committed as `8178c4e` on `feat/workspace-scaffold`; no gameplay code yet (S9 still intentionally blocked). Public identity is confirmed by the owner (workspace folder `AbysmalSecurity`, renamed from `SecuritySuite`); expected-scope proposal awaiting owner decisions (`odd/tasks/scope-discussion.md`).
+Status: Done — scaffold committed as `bfbef4a` on `feat/workspace-scaffold`; T7 docs committed as `8178c4e` on `feat/workspace-scaffold`; no gameplay code yet (S9 still intentionally blocked). Public identity is confirmed by the owner (workspace folder `AbysmalSecurity`, renamed from `SecuritySuite`); expected-scope proposal awaiting owner decisions (`odd/tasks/scope-discussion.md`). packageId aligned to `Abysmal683.AbysmalSecurity` for the public GitHub repository `Abysmal683/AbysmalSecurity` (T8, pending parent commit).
 Related: `../../OrderedWork/odd/tasks/mod-suite-roadmap.md`, `../../OrderedWork/odd/tasks/core-extraction-evaluation.md`, `../../AbysmalFramework/AGENTS.md`, `../../AbysmalFramework/API.md`
 
 ## Specs
 
-S1. Confirmed mod identity (owner-confirmed): About.xml `<name>Abysmal Security</name>`, `<author>Abysmal683</author>`, `<packageId>Abysmal683.Security</packageId>`, `<modVersion>0.1.0</modVersion>`, `<supportedVersions><li>1.7</li></supportedVersions>`. Workspace folder is `AbysmalSecurity` (renamed by the owner from `SecuritySuite`). Do not add a repository `<url>` or `PublishedFileId.txt` (no repository/Workshop page exists yet; not published, not pushed).
+S1. Confirmed mod identity (owner-confirmed): About.xml `<name>Abysmal Security</name>`, `<author>Abysmal683</author>`, `<packageId>Abysmal683.AbysmalSecurity</packageId>`, `<modVersion>0.1.0</modVersion>`, `<supportedVersions><li>1.7</li></supportedVersions>`. Workspace folder is `AbysmalSecurity` (renamed by the owner from `SecuritySuite`). The packageId is aligned by owner decision to the Abysmal family convention `packageId = Abysmal683.<full mod name without spaces>` (as `Abysmal683.AbysmalFramework` and `Abysmal683.AbysmalOrderedWork`). Do not add a repository `<url>` or `PublishedFileId.txt` (the source repository is public at `https://github.com/Abysmal683/AbysmalSecurity`, but no Workshop page exists yet; not published).
 
 S2. About.xml dependency: add `Abysmal683.AbysmalFramework` to `modDependencies` with `<displayName>Abysmal Framework</displayName>`, `<steamWorkshopUrl>steam://url/CommunityFilePage/3865877972</steamWorkshopUrl>`, `<downloadUrl>https://github.com/Abysmal683/AbysmalFramework</downloadUrl>`, and list `Abysmal683.AbysmalFramework` plus `Ludeon.RimWorld` in `loadAfter` (mirror `OrderedWork/About/About.xml` structure). Add Harmony (`brrainz.harmony`) dependency/loadAfter only if/when Harmony is used — not now; record that note in the README.
 
@@ -34,6 +34,7 @@ S10. UI integration direction (document only, do not implement): no mod-to-mod h
 - T5 — `scripts/verify.ps1` with sibling Framework build-first failure checks per S7; route: writer; commit: bfbef4a — Done
 - T6 — Run `scripts/verify.ps1`, commit the scaffold work unit on the feature branch, record commit evidence; route: parent; commit: bfbef4a — Done
 - T7 — Documentation update per S1, S3, S8, S10 and the owner scope request: README confirmed identity/workspace folder/status wording, `odd/tasks/scope-discussion.md` expected-scope discussion proposal, About.xml description wording, Log L4; route: writer; commit: 8178c4e — Done
+- T8 — packageId alignment to `Abysmal683.AbysmalSecurity` (About.xml, tests, README, task doc) for the rename/GitHub prep work unit; route: writer; commit: pending until the parent commits
 
 ## Log
 
@@ -54,3 +55,21 @@ Owner renamed your workspace folder to D:/RimWorld_ModProjects/AbysmalSecurity a
 ```
 
 - L4 note: T7 documentation-only update applied (README confirmed identity and workspace folder `AbysmalSecurity`, About.xml description wording, new `odd/tasks/scope-discussion.md` expected-scope proposal); no SafeZone/Ordered Work code copied or extracted; S1 rewritten to confirmed identity, S8 identity wording adjusted to confirmed identity; L1-L3 kept verbatim as historical record; work unit committed as `8178c4ea4c4a1d55d2a673b16c5edfa815c6d24b` (`8178c4e`) on `feat/workspace-scaffold`; parent spot check `pwsh -NoProfile scripts/verify.ps1` exit 0 with `All Abysmal Security tests passed.` / `Localization verification passed ...` / `Verification passed.`; Risk: none; not pushed, not published.
+
+- L5: Owner-session messages (verbatim, owner's Spanish). Request:
+
+```
+vale actualiza aqui todo lo necesario para el renombramiento y subilo al github para ya tenerlo asegurado. despues haremos una evaluacion del alcanze del mod.
+```
+
+Owner answers to the two decisions:
+
+```
+Alinear a Abysmal683.AbysmalSecurity
+```
+
+```
+Público (AbysmalSecurity)
+```
+
+- L5 note: The owner confirmed the public GitHub repository `Abysmal683/AbysmalSecurity` (parent creates the remote and pushes) and chose to align the packageId to the Abysmal family convention: About.xml `<packageId>Abysmal683.AbysmalSecurity</packageId>`. Applied as T8 (About.xml, Tests expectation and stale message wording where the assertion stays unchanged, README identity/source repository, task doc); the existing contract test still forbids a repository `<url>` in About.xml and forbids `PublishedFileId.txt` because no Steam Workshop page exists. No gameplay or Ordered Work code copied; no changes to `Source/`, `scripts/` or `Languages/` (no script or keyed file compared the literal packageId; `Abysmal.Security.*` is the localization key prefix, unchanged).

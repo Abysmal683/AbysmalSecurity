@@ -74,6 +74,8 @@ Limits to respect (`emergency-equipment-intent-api.md` §Constraints, §Runtime 
 
 Owner decision: whether this adapter is part of the first Security slice or a later version (Q6).
 
+Note on the source token: the token is caller-defined (`emergency-equipment-intent-api.md` §Specs S2 / §Constraints: multiple source tokens are independent, and the caller passes its own stable token). The confirmed packageId is now `Abysmal683.AbysmalSecurity` (owner decision in `workspace-scaffold.md` L5), so the adapter proposal would use `"Abysmal683.AbysmalSecurity"` as the source token (or any stable token); the earlier `"Abysmal683.Security"` spelling above is quoted plan evidence kept verbatim.
+
 ## 6. Shared UI/tab shell direction (Abysmal Framework)
 
 Document only, not implemented; no mod-to-mod hard UI calls (`odd/tasks/workspace-scaffold.md` S10).
@@ -102,3 +104,4 @@ Document only, not implemented; no mod-to-mod hard UI calls (`odd/tasks/workspac
 - Localization key files/names and test file/names for the safe-zone extraction: not itemized in `mod-suite-extraction-and-ui-plan.md` §2 (only "~75 localization keys, ~50 tests").
 - Abysmal Framework tab shell/registry: not described in `AGENTS.md` or `API.md`; only a candidate in `README.md` §3.1 and explicitly deferred in §7.1.
 - External-caller auto-dress via `EquipmentEmergencyApi`: listed as unverified in `emergency-equipment-intent-api.md` §Status/§Runtime validation.
+- Source token spelling: the quoted Ordered Work plan evidence uses `"Abysmal683.Security"`; the token is caller-defined, not a packageId, and the confirmed packageId is now `Abysmal683.AbysmalSecurity` (see §5 note).

@@ -2,7 +2,7 @@
 <ModMetaData>
   <name>Abysmal Security</name>
   <author>Abysmal683</author>
-  <packageId>Abysmal683.Security</packageId>
+  <packageId>Abysmal683.AbysmalSecurity</packageId>
   <modVersion>0.1.0</modVersion>
   <supportedVersions>
     <li>1.7</li>
