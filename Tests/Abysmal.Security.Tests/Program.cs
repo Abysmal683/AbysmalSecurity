@@ -63,6 +63,18 @@ namespace Abysmal.Security.Tests
             Run("Safe zone switches: module and functions default enabled", TestSafeZoneSwitchesDefaultEnabled);
             Run("Safe zone switches: disabling module cascades dependents first", TestSafeZoneSwitchesDisableModuleCascades);
             Run("Safe zone switches: enable refused while dependency disabled", TestSafeZoneSwitchesEnableGuard);
+            Run("Safe zone scope control resolves linked and override states and labels", TestSafeZoneScopeControlRules);
+            Run("Safe zone scope picker omits source heirs and keeps reset actions", TestSafeZoneScopeMenuEntries);
+            Run("Safe zone scope reset options cover all pawns and maps layers", TestSafeZoneScopeResetOptionSet);
+            Run("Safe zone edit scope edits shared config while linked and isolates unlinked maps", TestSafeZoneEditScope);
+            Run("Safe zone follow map view moves only when enabled and panel map differs", TestSafeZoneFollowMapView);
+            Run("Safe zone enabled switch follows the same uniform inheritance scope", TestSafeZoneSwitchScopeRules);
+            Run("Pawn zone switches mirror per-map overrides and toggle modes", TestPawnZoneSwitchRules);
+            Run("Safe zone candidate names aggregate deduped across maps with map details", TestSafeZoneAggregatedCandidates);
+            Run("Safe zone names normalize trims dedupes caps and canonicalizes Home", TestSafeZoneKeyNormalization);
+            Run("Safe zone name resolution matches area labels trimmed case-insensitively", TestSafeZoneNameResolution);
+            Run("Safe zone rename follows a renamed area name", TestSafeZoneRenameName);
+            Run("Safe zone toggle removes present names and adds missing names up to five", TestSafeZoneToggle);
 
             if (failures > 0)
             {
@@ -1611,6 +1623,357 @@ namespace Abysmal.Security.Tests
                 "Ticks moving backwards invalidate the snapshot");
             Assert(!SafeZoneRules.IsThreatSnapshotFresh(100, 101, 0),
                 "Zero TTL never keeps a snapshot fresh");
+        }
+
+        private static void TestSafeZoneScopeControlRules()
+        {
+            Assert(SafeZoneRules.ResolveScopeControlState(false, false)
+                    == SafeZoneScopeControlState.Unavailable,
+                "No map has an unavailable scope control");
+            Assert(SafeZoneRules.ResolveScopeControlState(true, false)
+                    == SafeZoneScopeControlState.Inherits,
+                "Linked map shows the shared state");
+            Assert(SafeZoneRules.ResolveScopeControlState(true, true)
+                    == SafeZoneScopeControlState.Override,
+                "Unlinked map override shows the unique state");
+            AssertEqual("Shared", SafeZoneRules.ScopeControlLabel(
+                SafeZoneScopeControlState.Inherits, " Shared ", "Unique", "No map"));
+            AssertEqual("Unique", SafeZoneRules.ScopeControlLabel(
+                SafeZoneScopeControlState.Override, "Shared", "Unique", "No map"));
+            Assert(SafeZoneRules.ScopeControlLabel(SafeZoneScopeControlState.Override,
+                    "Shared", "Unique", "No map") != "Shared",
+                "Override control label never displays the shared label");
+            AssertEqual("No map", SafeZoneRules.ScopeControlLabel(
+                SafeZoneScopeControlState.Unavailable, "Shared", "Unique", "No map"));
+        }
+
+        private static void TestSafeZoneScopeMenuEntries()
+        {
+            string[] expectedKinds =
+            {
+                SafeZoneScopeMenuEntryKind.ToggleOverride.ToString(),
+                SafeZoneScopeMenuEntryKind.ResetAllOverrides.ToString(),
+                SafeZoneScopeMenuEntryKind.ResetAllPawnOverrides.ToString(),
+                SafeZoneScopeMenuEntryKind.ResetPawnOverridesOnMap.ToString(),
+                SafeZoneScopeMenuEntryKind.ResetAllMapOverrides.ToString()
+            };
+            List<SafeZoneScopeMenuEntry> linked = SafeZoneRules.BuildScopeMenuEntries(
+                SafeZoneScopeControlState.Inherits, true, true, true, true);
+            AssertEqual(5, linked.Count);
+            AssertSequence(expectedKinds, linked.Select(entry => entry.Kind.ToString()));
+            Assert(linked[0].Kind == SafeZoneScopeMenuEntryKind.ToggleOverride
+                    && linked[0].Enabled && !linked[0].Selected,
+                "Linked picker first offers unlinking the map (unique override)");
+            Assert(linked[1].Kind == SafeZoneScopeMenuEntryKind.ResetAllOverrides
+                    && linked[1].Enabled,
+                "Combined reset follows the map and pawn override layers");
+            Assert(linked[2].Kind == SafeZoneScopeMenuEntryKind.ResetAllPawnOverrides
+                    && linked[2].Enabled,
+                "Pawn reset is enabled by pawn overrides");
+            Assert(linked[3].Kind == SafeZoneScopeMenuEntryKind.ResetPawnOverridesOnMap
+                    && linked[3].Enabled,
+                "Map-scoped pawn reset is enabled by overrides on this map");
+            Assert(linked[4].Kind == SafeZoneScopeMenuEntryKind.ResetAllMapOverrides
+                    && linked[4].Enabled,
+                "Map reset is enabled when any map override exists");
+
+            List<SafeZoneScopeMenuEntry> over = SafeZoneRules.BuildScopeMenuEntries(
+                SafeZoneScopeControlState.Override, true, true, false, false);
+            AssertEqual(5, over.Count);
+            AssertSequence(expectedKinds, over.Select(entry => entry.Kind.ToString()));
+            Assert(over[0].Kind == SafeZoneScopeMenuEntryKind.ToggleOverride
+                    && over[0].Enabled && over[0].Selected,
+                "Override picker first offers linking back to the shared config");
+            Assert(over[1].Kind == SafeZoneScopeMenuEntryKind.ResetAllOverrides
+                    && over[1].Enabled,
+                "Override picker still offers resetting all overrides");
+            Assert(over[2].Kind == SafeZoneScopeMenuEntryKind.ResetAllPawnOverrides
+                    && !over[2].Enabled,
+                "Pawn reset stays disabled without pawn overrides");
+            Assert(over[3].Kind == SafeZoneScopeMenuEntryKind.ResetPawnOverridesOnMap
+                    && !over[3].Enabled,
+                "Map-scoped pawn reset stays disabled without overrides on this map");
+            Assert(over[4].Kind == SafeZoneScopeMenuEntryKind.ResetAllMapOverrides
+                    && over[4].Enabled,
+                "Map reset stays enabled by the active map override");
+
+            List<SafeZoneScopeMenuEntry> noMap = SafeZoneRules.BuildScopeMenuEntries(
+                SafeZoneScopeControlState.Unavailable, false, false, false, false);
+            AssertEqual(5, noMap.Count);
+            AssertSequence(expectedKinds, noMap.Select(entry => entry.Kind.ToString()));
+            Assert(!noMap[0].Enabled,
+                "Unavailable map override toggle is disabled");
+            Assert(!noMap[1].Enabled && !noMap[2].Enabled && !noMap[3].Enabled
+                    && !noMap[4].Enabled,
+                "All reset actions are disabled without overrides");
+        }
+
+        private static void TestSafeZoneScopeResetOptionSet()
+        {
+            List<SafeZoneScopeMenuEntry> none = SafeZoneRules.BuildScopeMenuEntries(
+                SafeZoneScopeControlState.Inherits, true, false, false, false);
+            AssertEqual(5, none.Count);
+            Assert(none[1].Kind == SafeZoneScopeMenuEntryKind.ResetAllOverrides
+                    && !none[1].Enabled,
+                "Reset all overrides is disabled with no overrides");
+            Assert(none[2].Kind == SafeZoneScopeMenuEntryKind.ResetAllPawnOverrides
+                    && !none[2].Enabled,
+                "Reset pawns is disabled with no pawn overrides");
+            Assert(none[3].Kind == SafeZoneScopeMenuEntryKind.ResetPawnOverridesOnMap
+                    && !none[3].Enabled,
+                "Reset pawns on this map is disabled with no map pawn overrides");
+            Assert(none[4].Kind == SafeZoneScopeMenuEntryKind.ResetAllMapOverrides
+                    && !none[4].Enabled,
+                "Reset maps is disabled with no map overrides");
+
+            List<SafeZoneScopeMenuEntry> pawnOnly = SafeZoneRules.BuildScopeMenuEntries(
+                SafeZoneScopeControlState.Inherits, true, false, true, false);
+            AssertEqual(5, pawnOnly.Count);
+            Assert(pawnOnly[1].Kind == SafeZoneScopeMenuEntryKind.ResetAllOverrides
+                    && pawnOnly[1].Enabled,
+                "Reset all overrides follows a pawn override");
+            Assert(pawnOnly[2].Kind == SafeZoneScopeMenuEntryKind.ResetAllPawnOverrides
+                    && pawnOnly[2].Enabled,
+                "Reset pawns follows a pawn override");
+            Assert(pawnOnly[3].Kind == SafeZoneScopeMenuEntryKind.ResetPawnOverridesOnMap
+                    && !pawnOnly[3].Enabled,
+                "Reset pawns on this map ignores overrides on other maps");
+            Assert(pawnOnly[4].Kind == SafeZoneScopeMenuEntryKind.ResetAllMapOverrides
+                    && !pawnOnly[4].Enabled,
+                "Reset maps ignores pawn-only overrides");
+
+            List<SafeZoneScopeMenuEntry> mapOnly = SafeZoneRules.BuildScopeMenuEntries(
+                SafeZoneScopeControlState.Inherits, true, true, false, true);
+            AssertEqual(5, mapOnly.Count);
+            Assert(mapOnly[1].Kind == SafeZoneScopeMenuEntryKind.ResetAllOverrides
+                    && mapOnly[1].Enabled,
+                "Reset all overrides follows a map override");
+            Assert(mapOnly[2].Kind == SafeZoneScopeMenuEntryKind.ResetAllPawnOverrides
+                    && !mapOnly[2].Enabled,
+                "Reset pawns ignores map-only overrides");
+            Assert(mapOnly[3].Kind == SafeZoneScopeMenuEntryKind.ResetPawnOverridesOnMap
+                    && mapOnly[3].Enabled,
+                "Map-scoped pawn reset follows overrides on this map");
+            Assert(mapOnly[4].Kind == SafeZoneScopeMenuEntryKind.ResetAllMapOverrides
+                    && mapOnly[4].Enabled,
+                "Reset maps follows a map override");
+
+            List<SafeZoneScopeMenuEntry> both = SafeZoneRules.BuildScopeMenuEntries(
+                SafeZoneScopeControlState.Override, true, true, true, true);
+            AssertEqual(5, both.Count);
+            Assert(both[1].Enabled && both[2].Enabled && both[3].Enabled && both[4].Enabled,
+                "All reset options are enabled with map and pawn overrides");
+            Assert(both[1].Kind == SafeZoneScopeMenuEntryKind.ResetAllOverrides
+                    && both[2].Kind == SafeZoneScopeMenuEntryKind.ResetAllPawnOverrides
+                    && both[3].Kind == SafeZoneScopeMenuEntryKind.ResetPawnOverridesOnMap
+                    && both[4].Kind == SafeZoneScopeMenuEntryKind.ResetAllMapOverrides,
+                "Reset option set never includes reset current map override");
+        }
+
+        private static void TestSafeZoneEditScope()
+        {
+            Assert(SafeZoneRules.ResolveEditScope(true) == SafeZoneEditScope.MapOverride,
+                "Unlinked map edits its isolated override");
+            Assert(SafeZoneRules.ResolveEditScope(false) == SafeZoneEditScope.GlobalDefault,
+                "R47 S73: a linked map edits the shared global config, no auto-isolation");
+        }
+
+        private static void TestSafeZoneFollowMapView()
+        {
+            Assert(!SafeZoneRules.ShouldFollowMapView(false, 1, 2, true),
+                "OFF never moves the map view");
+            Assert(SafeZoneRules.ShouldFollowMapView(true, 1, 2, true),
+                "ON moves when the panel map differs from the current map");
+            Assert(!SafeZoneRules.ShouldFollowMapView(true, 2, 2, true),
+                "ON does not move when already viewing the panel map");
+            Assert(!SafeZoneRules.ShouldFollowMapView(true, 1, 2, false),
+                "No panel map selected never moves");
+            Assert(!SafeZoneRules.ShouldFollowMapView(true, 1,
+                    SafeZoneRules.UnsetMapUniqueId, true),
+                "Unset panel map never moves");
+            Assert(SafeZoneRules.ShouldFollowMapView(true,
+                    SafeZoneRules.UnsetMapUniqueId, 2, true),
+                "No current map still allows jumping to the panel map");
+            Assert(SafeZoneRules.CanToggleMapOverride(true),
+                "A concrete map can toggle its override");
+            Assert(!SafeZoneRules.CanToggleMapOverride(false),
+                "No map selected cannot toggle an override");
+        }
+
+        private static void TestSafeZoneSwitchScopeRules()
+        {
+            Assert(SafeZoneRules.ResolveEnabledSwitchScope(true)
+                    == SafeZoneEditScope.MapOverride,
+                "Unlinked map edits its override enabled default");
+            Assert(SafeZoneRules.ResolveEnabledSwitchScope(false)
+                    == SafeZoneEditScope.GlobalDefault,
+                "R47 S73: a linked map edits the shared global default on switch edit");
+        }
+
+        private static void TestPawnZoneSwitchRules()
+        {
+            Assert(!SafeZoneRules.ResolvePawnSafeZoneOwnSwitch(false, false)
+                    && !SafeZoneRules.ResolvePawnSafeZoneOwnSwitch(false, true),
+                "No map never turns the safe-zone own switch on");
+            Assert(!SafeZoneRules.ResolvePawnSafeZoneOwnSwitch(true, false)
+                    && SafeZoneRules.ResolvePawnSafeZoneOwnSwitch(true, true),
+                "Safe-zone own switch mirrors the per-map pawn override");
+            Assert(SafeZoneRules.TogglePawnSafeZoneMode(false) == SafeZoneMode.Own
+                    && SafeZoneRules.TogglePawnSafeZoneMode(true) == SafeZoneMode.Inherit,
+                "Toggling the safe-zone own switch flips between inherit and own");
+            Assert(!SafeZoneRules.ResolveNormalZoneOverrideSwitch(false, true)
+                    && !SafeZoneRules.ResolveNormalZoneOverrideSwitch(false, false),
+                "No map never turns the normal-zone override switch on");
+            Assert(!SafeZoneRules.ResolveNormalZoneOverrideSwitch(true, true)
+                    && SafeZoneRules.ResolveNormalZoneOverrideSwitch(true, false),
+                "Normal-zone override switch is on only while the map is unlinked");
+            AssertEqual("Own override: On", SafeZoneRules.FormatSwitchLabel(
+                "Own override: {0}", true, "On", "Off"));
+            AssertEqual("Own override: Off", SafeZoneRules.FormatSwitchLabel(
+                "Own override: {0}", false, "On", "Off"));
+            AssertEqual("On", SafeZoneRules.FormatSwitchLabel("", true, "On", "Off"));
+        }
+
+        private static void TestSafeZoneAggregatedCandidates()
+        {
+            List<SafeZoneZoneSource> sources = new List<SafeZoneZoneSource>
+            {
+                new SafeZoneZoneSource
+                {
+                    Name = "home",
+                    Label = "Hogar",
+                    MapLabel = "Colony"
+                },
+                new SafeZoneZoneSource
+                {
+                    Name = "Barn",
+                    Label = "Barn",
+                    MapLabel = "Colony"
+                },
+                new SafeZoneZoneSource
+                {
+                    Name = "Docs",
+                    Label = "Docs",
+                    MapLabel = "Colony"
+                },
+                new SafeZoneZoneSource
+                {
+                    Name = "Home",
+                    Label = "Home",
+                    MapLabel = "Outpost"
+                },
+                new SafeZoneZoneSource
+                {
+                    Name = "barn",
+                    Label = "barn",
+                    MapLabel = "Outpost"
+                },
+                new SafeZoneZoneSource
+                {
+                    Name = "Farm",
+                    Label = "Farm",
+                    MapLabel = "Outpost"
+                },
+                new SafeZoneZoneSource
+                {
+                    Name = " barn ",
+                    Label = "Barn",
+                    MapLabel = "Colony"
+                },
+                new SafeZoneZoneSource
+                {
+                    Name = "",
+                    Label = "Blank",
+                    MapLabel = "Ignored"
+                },
+                new SafeZoneZoneSource
+                {
+                    Name = "Docs",
+                    Label = "Docs",
+                    MapLabel = "Outpost"
+                },
+                null
+            };
+            List<SafeZoneZoneName> names = SafeZoneRules.AggregateZoneNames(
+                sources, new[] { "docs" });
+            AssertEqual(3, names.Count);
+            AssertSequence(new[] { "Home", "Barn", "Farm" },
+                names.Select(entry => entry.Name));
+            AssertEqual("Hogar", names[0].Label);
+            AssertSequence(new[] { "Colony", "Outpost" }, names[0].MapLabels);
+            AssertEqual("Barn", names[1].Label);
+            AssertSequence(new[] { "Colony", "Outpost" }, names[1].MapLabels);
+            AssertEqual("Farm", names[2].Label);
+            AssertSequence(new[] { "Outpost" }, names[2].MapLabels);
+            AssertEqual(0, SafeZoneRules.AggregateZoneNames(null).Count);
+            AssertEqual(0, SafeZoneRules.AggregateZoneNames(sources,
+                new[] { "Home", "Barn", "Farm", "Docs" }).Count);
+        }
+
+        private static void TestSafeZoneKeyNormalization()
+        {
+            List<string> names = SafeZoneRules.NormalizeNames(new[]
+            {
+                " a ", "A", "", null, "home", "b", "c", "d", "e", "f"
+            });
+            AssertSequence(new[] { "a", "Home", "b", "c", "d" }, names);
+            AssertEqual(SafeZoneRules.MaxZones, names.Count);
+        }
+
+        private static void TestSafeZoneNameResolution()
+        {
+            Assert(SafeZoneRules.MatchesAreaName("Barn", " barn ", false),
+                "Allowed area label matches trimmed case-insensitively");
+            Assert(SafeZoneRules.MatchesAreaName("Home", "Home", true),
+                "Home name matches the Home area");
+            Assert(SafeZoneRules.MatchesAreaName("home", "Hogar", true),
+                "Reserved Home name matches the Home area regardless of its label");
+            Assert(!SafeZoneRules.MatchesAreaName("Barn", "Farm", false),
+                "Different area labels do not match");
+            Assert(!SafeZoneRules.MatchesAreaName("Home", "Barn", false),
+                "Home name does not match an allowed area");
+            Assert(!SafeZoneRules.MatchesAreaName("", "Barn", false),
+                "Empty names never match");
+            Assert(!SafeZoneRules.MatchesAreaName(null, "Barn", false),
+                "Null names never match");
+        }
+
+        private static void TestSafeZoneRenameName()
+        {
+            AssertSequence(new[] { "Home", "Barn" },
+                SafeZoneRules.RenameName(new[] { "Home", "Docs" }, "docs", "Barn"));
+            AssertSequence(new[] { "Home", "Barn" },
+                SafeZoneRules.RenameName(new[] { "Home", "Barn", "Yard" }, "Yard", "Barn"));
+            AssertSequence(new[] { "Home" },
+                SafeZoneRules.RenameName(new[] { "Home" }, "missing", "Barn"));
+            AssertSequence(Array.Empty<string>(),
+                SafeZoneRules.RenameName(null, "Docs", "Barn"));
+        }
+
+        private static void TestSafeZoneToggle()
+        {
+            List<string> names = new List<string>
+            {
+                SafeZoneRules.HomeName,
+                "Docs"
+            };
+            Assert(SafeZoneRules.ContainsName(names, "docs"),
+                "Contains name ignores case and trims");
+            Assert(!SafeZoneRules.ContainsName(names, "Farm"),
+                "Unknown name is not in the list");
+            List<string> removed = SafeZoneRules.ToggleName(names, "docs");
+            AssertSequence(new[] { "Home" }, removed);
+            List<string> added = SafeZoneRules.ToggleName(removed, "Farm");
+            AssertSequence(new[] { "Home", "Farm" }, added);
+            List<string> full = new List<string>();
+            for (int i = 0; i < SafeZoneRules.MaxZones; i++)
+            {
+                full.Add("z" + i);
+            }
+            List<string> capped = SafeZoneRules.ToggleName(full, "overflow");
+            AssertEqual(SafeZoneRules.MaxZones, capped.Count);
+            Assert(!SafeZoneRules.ContainsName(capped, "overflow"),
+                "Toggle does not exceed the five-zone cap");
         }
     }
 }
