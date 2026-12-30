@@ -1,7 +1,14 @@
 # Abysmal Security — mod analysis: Rules of Engagement (3809985752)
 
-Status: Mod analysis — Rules of Engagement (3809985752); documentation only, no code, no integration decided.
-Related: `odd/tasks/workspace-scaffold.md` (S3, S8, T16, L15), `odd/tasks/scope-prisoners-and-areas.md` (candidate 10, Q6 combat evaluation), `odd/tasks/scope-assessment.md`, `README.md`.
+Status: Mod analysis decisions recorded (owner answered Q1-Q4); documentation only, no code.
+Related: `odd/tasks/workspace-scaffold.md` (S3, S8, T16, T17, L15, L16), `odd/tasks/scope-prisoners-and-areas.md` (candidate 10, Q6 combat evaluation), `odd/tasks/scope-assessment.md`, `README.md`.
+
+## Owner decisions (recorded)
+
+- **Q1 — No duplicar RoE:** `Confirmar: no duplicar` — Security does not do stances, loadouts, squads, guards, bodyguards, dual-wield, walk-and-fire or overwatch; those stay Rules of Engagement's job.
+- **Q2 — Defend-zone assigner:** `Mantener como candidato` — the defend-zone assigner stays a complementary later candidate, to be re-evaluated later as already decided.
+- **Q3 — RoE adapter:** `Dejarlo independiente (recomendado)` — no hard dependency, no Harmony added by Security, no reflection adapter; Rules of Engagement stays fully independent.
+- **Q4 — Combat level:** `Confirmar: zonas y órdenes` — the combat complement stays at zones / evacuation / orders level, with no own combat AI.
 
 ## Sources
 
@@ -57,7 +64,7 @@ native system. It is a self-contained mod, **not** a framework other mods call.
 |---|---|---|---|
 | Auto-engage / combat behaviour | Covered (stances, Engage/Overwatch, walk-and-fire, dual-wield) | Any combat AI, auto-attack toggle, stances, walk-and-fire | Orders-level complements only (zone/evacuation/orders) |
 | Guard positions | Covered (posts + patrol routes, mechanoid posts) | Guard posts and patrol routes for player pawns | — |
-| Defend-zone assigner | No — RoE guards are posts/patrols for player pawns, not zone assignment for allied mechs/combat pawns | Nothing; overlap is adjacent, so the assigner stays **complementary, less necessary** | Zone-value scoring + zone assignment to allied mechs/combat pawns (owner question 2) |
+| Defend-zone assigner | No — RoE guards are posts/patrols for player pawns, not zone assignment for allied mechs/combat pawns | Nothing; overlap is adjacent, so the assigner stays **complementary, less necessary** | Zone-value scoring + zone assignment to allied mechs/combat pawns (owner Q2: kept as a later candidate) |
 | Safe zones / evacuation | No | Nothing | Safe zones + threat-triggered area switching and restore, evacuation automation |
 | Autonomous zones for defense | No (roving squads/overwatch areas are combat micro, not allowed-area logic) | Squad-level stance spreads | Allowed-area automation for defense |
 | Dressing (prisoners) | No | Nothing | Prisoner dressing via `Pawn_ApparelTracker` |
@@ -70,22 +77,28 @@ native system. It is a self-contained mod, **not** a framework other mods call.
 - Real value stays in: safe zones + threat-triggered area switching/restore and evacuation automation;
   optional defend-zone assignment for allied mechs/combat pawns; the prisoner/anomaly control panel (capture
   without a cell, anomaly containment view, warnings); prisoner dressing via vanilla APIs.
-- No hard dependency and no Harmony requirement added by Security unless a later module actually needs it.
-- Optional compatibility only: RoE publishes no API, so any adapter would be reflection-based or would not
-  exist at all — decide later (owner question 3).
-- Combat complement work stays at zone/evacuation/orders level (README non-goal: no full combat-AI overhaul).
+- No hard dependency and no Harmony requirement added by Security unless a later module actually needs it
+  (owner Q3: RoE stays fully independent, no adapter).
+- No adapter with RoE: RoE publishes no API, and the owner decided to leave it independent (Q3).
+- Combat complement work stays at zone/evacuation/orders level (owner Q4; README non-goal: no full combat-AI
+  overhaul).
 
-## Open questions for the owner
+## Remaining work after the decisions
 
-1. Confirm Security does **not** duplicate RoE features and treats stances, loadouts, squads, guards and
-   bodyguards as covered: (a) yes, treat them as covered (recommended); (b) no, revisit part of that list.
-2. Given RoE guards/patrols: (a) keep the defend-zone assigner candidate as later work (recommended — it
-   assigns zones to allied mechs/combat pawns, which RoE does not); (b) drop it to "out of scope for Security".
-3. RoE adapter: (a) leave RoE fully independent, no adapter (recommended, since there is no API); (b) attempt a
-   reflection-based optional adapter later.
-4. Confirm Security's combat complement stays at zone/evacuation/orders level and adds no own combat AI, with
-   RoE requiring Harmony and being incompatible with the classic S&D / Run-and-Gun / Dual Wield mods:
-   (a) confirm (recommended); (b) no, reconsider.
+- **No RoE duplication (Q1 `Confirmar: no duplicar`):** Security does not implement stances, loadouts,
+  squads, guards, bodyguards, dual-wield, walk-and-fire or overwatch; Rules of Engagement stays the mod
+  that covers them.
+- **RoE stays independent (Q3 `Dejarlo independiente (recomendado)`):** no hard dependency, no Harmony
+  added by Security, no reflection adapter. The two mods can be installed side by side and never call
+  each other.
+- **Defend-zone assigner stays a later candidate (Q2 `Mantener como candidato`):** kept as a
+  complementary candidate (zone-value scoring and zone assignment for allied mechs/combat pawns, which
+  RoE does not do), re-evaluated later as already decided.
+- **Combat complement stays at zones/orders level (Q4 `Confirmar: zonas y órdenes`):** zones,
+  evacuation and orders only; no own combat AI (README non-goal).
+- **Next:** the **safe-zone extraction cut** (`odd/tasks/safe-zone-extraction.md`) starts on the owner's
+  go; after it, the **prisoner/anomaly panel design** (`odd/tasks/scope-prisoners-and-areas.md`,
+  Q1 `Safe zones primero`, Q3 own Security tab). No code, no extraction, no integration yet.
 
 ## Unverified claims (flagged)
 

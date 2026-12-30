@@ -9,7 +9,7 @@ to Steam Workshop (no repository `<url>` in About.xml, no `PublishedFileId.txt`;
 GitHub repository now exists as source, see below). The workspace folder is
 `AbysmalSecurity` (renamed by the owner from `SecuritySuite`).
 
-Spec and task context: `odd/tasks/workspace-scaffold.md` (T1-T16, S1-S10).
+Spec and task context: `odd/tasks/workspace-scaffold.md` (T1-T17, S1-S10).
 
 ## Mod identity
 
@@ -42,12 +42,14 @@ details: first cut stays the safe-zone extraction (`odd/tasks/safe-zone-extracti
 the owner's go), then the prisoner/anomaly panel as an own Security tab with Work-tab-style search
 and one-click locate; capture is a site arrest action requiring the target to be incapacitated or
 non-aggressive with transport only if someone is available (vanilla prison behaviour unchanged);
-combat complement stays undecided until Rules of Engagement 3809985752, Drafted AI 3546814024,
-AutoCombat 3677058122 and Drafted Auto-Combat 3546270076 are evaluated in detail (the combat area
-is being scoped against Rules of Engagement — analysis, overlap table and open questions in
-`odd/tasks/analysis-rules-of-engagement.md`: Security does not duplicate its
-stances/loadouts/squads/guards/bodyguards and value stays in zones/evacuation/orders plus
-prisoner/anomaly/dressing); Prisoner
+combat complement is **decided** against Rules of Engagement 3809985752 (analysis, overlap table and
+recorded owner answers Q1-Q4 in `odd/tasks/analysis-rules-of-engagement.md`): RoE covers stances,
+loadouts, squads, guards, bodyguards, dual-wield, walk-and-fire and overwatch, so Security **does not
+duplicate** it, RoE stays **independent** (no adapter, no Harmony added by Security), the combat
+complement stays at **zones/evacuation/orders** level with no own combat AI, and the defend-zone
+assigner stays a later candidate; Drafted AI 3546814024, AutoCombat 3677058122 and Drafted
+Auto-Combat 3546270076 remain under detailed evaluation; value stays in zones/evacuation/orders plus
+prisoner/anomaly/dressing; Prisoner
 Management Panel 3523828989 is investigated feature-by-feature first before deciding
 own/complement/own+interop, leaning to an own panel plus optional interop.
 
@@ -103,10 +105,13 @@ clean-room (same rule as Abysmal Ordered Work). Licence notes are from the web c
   AutoCombat, Avoid Friendly Fire. No licence stated for the newly listed mods in the review;
   Avoid Friendly Fire is GPL-3.0 as recorded above.
 - **Rules of Engagement** (asunib/AsuRim, Workshop 3809985752): combat/organisation overhaul of
-  player-controlled pawn AI (stances, loadouts, squads, guards, bodyguards). Credited for **ideas
-  only**; **no licence stated** (DLL only, no source); it recodes Run-and-Gun / Search-and-Destroy /
-  Dual-Wield functionality (plus Simple Sidearms/Guarding Pawns inspiration) and is **incompatible
-  with those mods**; analysis in `odd/tasks/analysis-rules-of-engagement.md`.
+  player-controlled pawn AI (stances, loadouts, squads, guards, bodyguards, dual-wield,
+  walk-and-fire, overwatch). Credited for **ideas only**; **no licence stated** (DLL only, no
+  source); it recodes Run-and-Gun / Search-and-Destroy / Dual-Wield functionality (plus Simple
+  Sidearms/Guarding Pawns inspiration) and is **incompatible with those mods**. It stays **fully
+  independent** of Abysmal Security (owner decision: no adapter, no hard dependency, and Security
+  adds **no Harmony** dependency for it) and Security does not duplicate its features; analysis in
+  `odd/tasks/analysis-rules-of-engagement.md`.
 
 ## Dependencies (S2)
 
