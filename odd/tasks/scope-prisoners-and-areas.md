@@ -1,7 +1,17 @@
 # Abysmal Security — scope definition proposal (prisoners, anomalies, areas, dressing, combat)
 
-Status: Scope definition proposal (new areas) — awaiting owner decisions; documentation only, no code.
-Related: `odd/tasks/workspace-scaffold.md` (S3, T14, L13), `odd/tasks/scope-assessment.md`, `odd/tasks/scope-discussion.md`, `odd/tasks/safe-zone-extraction.md`, `../../AbysmalOrderedWork/odd/tasks/defend-zone-assigner.md`, `README.md`.
+Status: Scope definition decisions recorded (owner answered Q1-Q7); documentation only, no code.
+Related: `odd/tasks/workspace-scaffold.md` (S3, T14, T15, L13, L14), `odd/tasks/scope-assessment.md`, `odd/tasks/scope-discussion.md`, `odd/tasks/safe-zone-extraction.md`, `../../AbysmalOrderedWork/odd/tasks/defend-zone-assigner.md`, `README.md`.
+
+## Owner decisions (recorded)
+
+- **Q1 — Order / first cut:** `Safe zones primero` — the previous decision stands: extract the safe-zone module first, then the prisoner/anomaly panel.
+- **Q2 — Prisoner Management Panel 3523828989:** verbatim: `primero investigar todo lo que ofrece, de ahi decidir si hacer uno propio mas famili friendly, o complementarlo o tener uno propio y permitir agregar ese. posiblemente la ultima para asi dar libertad si hay mejores opciones.` — investigate its full feature set first, then decide own panel / complement / own panel plus optional interop, leaning to an own panel with optional interop.
+- **Q3 — Panel shape:** `Pestaña propia con búsqueda` — own Security tab (`MainButtonDef` + `MainTabWindow`) with a Work-tab-style list of prisoners and anomalies, search and one-click locate.
+- **Q4 — Capture without a prison cell:** verbatim: `basandome en un mod, arrestas en el sitio con una accion. y despues se traslada si hay alguien disponible. para arrestrarlo debe cumplir el requerimiento minimo "estar incapacitado o no agresivo". esto permite capturar gente derribada o si estan calmadas sin llevarlas directa a la prision, esta ultima tiene su comportamiento vanilla, si un prisionero capaz de caminar esta suelto, tratara de uir.` — a site arrest action whose minimum requirement is that the target is incapacitated or non-aggressive; transport afterwards only if someone is available; captures downed or calm people without taking them straight to prison; the prison keeps its vanilla behaviour (a loose prisoner able to walk tries to escape).
+- **Q5 — Anomalies scope:** `Vista + estado + avisos (recomendado)` — list entities by type, show containment/study/platform status, adapted actions except feeding, warn when transport to a cell is needed; read-only vanilla state, no new structures.
+- **Q6 — Combat complement:** `Evaluar primero` — no decision yet; evaluate the combat mods in detail before deciding what to complement.
+- **Q7 — Dressing scope:** `Solo prisioneros` — prisoners only; vanilla `Pawn_ApparelTracker` `Wear`/`TryDrop`; remove the faction penalty when forcing wear.
 
 ## Mod objective
 
@@ -33,15 +43,15 @@ Owner list, verbatim:
 > los exclavos no entran en esta categoria, son equivalente a colonos que se pueden rebelar, pero son controlables.
 > si notas, la mayoria de problemas que yo considere esta relacionado al sistema mas util de rimworld para obtener recursos y poblacion, pero esta escazamente controlado.
 
-Candidate requirements (proposals, awaiting owner decisions):
+Candidate requirements (owner decisions Q2-Q7 recorded above):
 
-- **P1 — Combined panel by type:** list prisoners and anomalies separately, by type; view them and unlock actions.
-- **P2 — Treatment actions:** manage treatment (food, basic medical, how they are treated); show basic health status for each prisoner.
-- **P3 — Anomaly panel:** same as prisoners adapted to anomalies, except feeding (owner wording above).
-- **P4 — Fast search and locate:** Work-tab-style quick search; one touch locates the pawn/entity on the map.
-- **P5 — Capture prisoners without a cell:** capture without first building or assigning a prison cell.
-- **P6 — Anomaly capture/handling by behaviour:** handle anomalies according to their behaviour; decide whether they must be carried to a cell.
-- **P7 — Dress prisoners comfortably:** make dressing prisoners easy to manage to ease their care.
+- **P1 — Combined panel by type (Q3):** own Security tab (`MainButtonDef` + `MainTabWindow`) listing prisoners and anomalies separately, by type; view them and unlock actions.
+- **P2 — Treatment actions (Q2):** manage treatment (food, basic medical, how they are treated); show basic health status for each prisoner. Prisoner Management Panel 3523828989 handling per Q2: investigate its full feature set first, then decide own panel / complement / own panel plus optional interop, leaning to an own panel with optional interop.
+- **P3 — Anomaly panel (Q5):** view + state + warnings only: list anomalies by type, show containment/study/platform status, adapted actions except feeding, warn when transport to a cell is needed; read-only vanilla state, no new structures.
+- **P4 — Fast search and locate (Q3):** Work-tab-style quick search in the own Security tab; one touch locates the pawn/entity on the map.
+- **P5 — Capture prisoners without a cell (Q4):** site arrest action whose minimum requirement is that the target is incapacitated or non-aggressive; transport afterwards only if someone is available; captures downed or calm people without taking them straight to prison; the prison keeps its vanilla behaviour (a loose prisoner able to walk tries to escape).
+- **P6 — Anomaly capture/handling by behaviour (Q5):** view + state + warnings only; warn when transport to a cell is needed; adapted actions except feeding; no new structures.
+- **P7 — Dress prisoners comfortably (Q7):** prisoners only; vanilla `Pawn_ApparelTracker` `Wear`/`TryDrop`; remove the faction penalty when forcing wear.
 - **P8 — Slaves excluded:** slaves are NOT in this category; they are colonist-equivalents that can rebel but are controllable. The UI must keep the prisoner/slave distinction explicit.
 
 Owner's note on why this matters: most of his concerns relate to RimWorld's most useful system for obtaining resources and population, which is barely controlled (quoted above). Owner also asked: "si podes investigar mas elementos que podria entrar en security sin agrgar estructura ni objecto seria util. y mods que podriamos complementar para un mejor comportamiento." — see the researched candidates and mods review below.
@@ -59,18 +69,18 @@ Owner's note on why this matters: most of his concerns relate to RimWorld's most
 
 ## Additional candidate elements (researched, no new structures/objects)
 
-All are **[P] proposals**, not committed scope, and must respect performance first (owner decision 10): event-driven, cached, **no per-tick full-map scans**.
+All are **[P] proposals**; the owner decisions recorded above narrow some of them (Q4, Q5, Q7) and the rest remain proposals/design work. All must respect performance first (owner decision 10): event-driven, cached, **no per-tick full-map scans**.
 
-1. **[P] Prisoner overview filters/columns + locate-camera action:** Work-tab-style list with search, sorting and one-click camera jump. Vanilla: `MainTabWindow`, `Pawn_GuestTracker`, camera jump. (Covers P1/P2/P4.)
-2. **[P] Treatment presets and per-prisoner overrides:** presets for food restriction, medical care, interaction mode and surgery policy, with per-prisoner overrides. Vanilla: `FoodRestrictionDatabase`, `MedicalCareCategory`, `PrisonerInteractionMode`, surgery/bill policy. Duplicate risk: Prisoner Management Panel 3523828989.
+1. **[P] Prisoner overview filters/columns + locate-camera action (Q3):** own Security tab with Work-tab-style list, search, sorting and one-click camera jump. Vanilla: `MainTabWindow`, `MainButtonDef`, `Pawn_GuestTracker`, camera jump. (Covers P1/P2/P4.)
+2. **[P] Treatment presets and per-prisoner overrides:** presets for food restriction, medical care, interaction mode and surgery policy, with per-prisoner overrides. Vanilla: `FoodRestrictionDatabase`, `MedicalCareCategory`, `PrisonerInteractionMode`, surgery/bill policy. Duplicate risk: Prisoner Management Panel 3523828989; per Q2 investigate its full feature set first, then decide own/complement/own+interop, leaning to an own panel plus optional interop.
 3. **[P] Basic health summary:** bleeding, immunity, downed, disease/conditions in the list without duplicating AbysmalMedicine. Vanilla: `Pawn_HealthTracker`, `HediffSet` read-only.
-4. **[P] Capture without a prison cell:** downed-arrest order and temporary sleeping spot/anesthesia handling, no cell required first. Vanilla: arrest float option/job, `Building_Bed`, `Pawn_GuestTracker`. Reference/duplicate risk: Arrest Here 2563157350.
-5. **[P] Prisoner dress/apparel control:** force-wear apparel via vanilla `Pawn_ApparelTracker` (`Wear`/`TryDrop`), remove/soften the faction penalty when forcing wear, store displaced apparel in inventory. Reference/duplicate risk: I'm Trying To Save You! 3534863993, dye policy 3847556088.
-6. **[P] Anomaly containment overview:** entity type, containment strength, study progress, holding-platform/inhibitor status. Vanilla Anomaly DLC: holding platforms, `CompHoldingPlatformTarget`, inhibitor/study bench. No dedicated anomaly panel found on Steam (opportunity).
-7. **[P] Anomaly treatment-like actions except feeding:** containment/study/handling actions adapted per entity type; no feeding action. Vanilla Anomaly DLC entity comps (exact names to verify at design time).
+4. **[P] Capture without a prison cell (Q4 decided):** site arrest action requiring the target to be incapacitated or non-aggressive; transport afterwards only if someone is available; no cell required first; vanilla prison behaviour unchanged. Vanilla: arrest float option/job, `Building_Bed`, `Pawn_GuestTracker`. Reference/duplicate risk: Arrest Here 2563157350.
+5. **[P] Prisoner dress/apparel control (Q7 decided):** prisoners only; force-wear apparel via vanilla `Pawn_ApparelTracker` (`Wear`/`TryDrop`), remove the faction penalty when forcing wear, store displaced apparel in inventory. Reference/duplicate risk: I'm Trying To Save You! 3534863993, dye policy 3847556088.
+6. **[P] Anomaly containment overview (Q5 decided):** view + state + warnings only: entity type, containment strength, study progress, holding-platform/inhibitor status; read-only vanilla state, no new structures. Vanilla Anomaly DLC: holding platforms, `CompHoldingPlatformTarget`, inhibitor/study bench (verify exact APIs at design time). No dedicated anomaly panel found on Steam (opportunity).
+7. **[P] Anomaly treatment-like actions except feeding (Q5 decided):** adapted actions except feeding; warn when transport to a cell is needed; containment/study/handling actions adapted per entity type; no new structures. Vanilla Anomaly DLC entity comps (exact names to verify at design time).
 8. **[P] Allowed-area automation for defense/evacuation:** threat detected -> assign area; threat cleared -> restore, reusing the safe-zone module extracted from Abysmal Ordered Work. Vanilla: `AreaManager`, `Area_Allowed`, safe-zone triggers/API. Duplicate risk: AAAA 3264193512, Amazing Areas 3673117691, Don't Put Yourself in Danger! 3562094770.
 9. **[P] Defense-zone assignment concept (later candidate):** from `defend-zone-assigner.md`, zone-value scoring and assignment for combat pawns/mechs; kept later per owner answer 2 and still gated on safe-zone layering.
-10. **[P] Combat behaviour complements via optional adapters:** drafted auto-engage toggle, guard positions, friendly-fire avoidance, implemented as optional compatibility adapters/orders only when a module is approved (owner decision 6); no combat AI (README non-goal). References: Rules of Engagement 3809985752, Drafted AI 3546814024, AutoCombat 3677058122, Avoid Friendly Fire 1134165362/3532871145.
+10. **[P] Combat behaviour complements via optional adapters (Q6 deferred):** no decision yet; evaluate Rules of Engagement 3809985752, Drafted AI 3546814024, AutoCombat 3677058122 and Drafted Auto-Combat 3546270076 in detail before deciding what to complement; drafted auto-engage toggle, guard positions, friendly-fire avoidance as optional compatibility adapters/orders only when a module is approved (owner decision 6); no combat AI (README non-goal). References: Rules of Engagement 3809985752, Drafted AI 3546814024, AutoCombat 3677058122, Drafted Auto-Combat 3546270076, Avoid Friendly Fire 1134165362/3532871145.
 11. **[P] Explicit prisoner/slave distinction in UI:** separate labels/filters so controllable slaves are never mixed into the prisoner category. Vanilla: `Pawn.IsSlave`/`GuestStatus` (verify exact API).
 
 ## Existing mods review (local + Steam)
@@ -104,20 +114,20 @@ Scan scope: RimWorld 1.7.5041 rev1065 with Anomaly DLC present; ~216 installed m
 | Drafted AI | Steam | 3546814024 | not stated | no licence stated | drafted AI | duplicate risk for combat complements |
 | AutoCombat | Steam | 3677058122 | not stated | no licence stated | full auto draft/engage/position/retreat/undraft, formations | duplicate risk for combat complements |
 
-Duplicate rule: **complement, never duplicate** — optional compatibility/adapters, credits and clean-room implementations only; no code copied; mods with "no licence stated" are ideas only. Duplicates to avoid: Prisoner Management Panel 3523828989 (already covers the prisoner policy panel), Prison Labor, Prison Expanded, AAAA, Amazing Areas, Don't Put Yourself in Danger!, and the combat mods (Rules of Engagement, Drafted AI, AutoCombat, Drafted Auto-Combat).
+Duplicate rule: **complement, never duplicate** — optional compatibility/adapters, credits and clean-room implementations only; no code copied; mods with "no licence stated" are ideas only. Duplicates to avoid: Prison Labor, Prison Expanded, AAAA, Amazing Areas, Don't Put Yourself in Danger!, and the combat mods (Rules of Engagement, Drafted AI, AutoCombat, Drafted Auto-Combat). Prisoner Management Panel 3523828989 handling per Q2: investigate its full feature set first, then decide own panel / complement / own panel plus optional interop, leaning to an own panel with optional interop; combat complements per Q6 are deferred pending detailed evaluation of Rules of Engagement 3809985752, Drafted AI 3546814024, AutoCombat 3677058122 and Drafted Auto-Combat 3546270076.
 
 ## Impact on previous scope decisions
 
-The earlier decision set v1 = the whole safe-zone module and "safe-zone extraction first" (owner L12; `odd/tasks/safe-zone-extraction.md`, ready but not started). This new-day message widens the areas under investigation (prisoners, anomalies, autonomous zones, dressing APIs, combat complements) and **does not state the order**. Recorded: the extraction task stays ready and unchanged; the order (safe-zone extraction first vs prisoner/anomaly panel first) is an **open owner question (Q1)**. All earlier recorded decisions (clean break, clean-room/credits README only, no hard cross-mod deps, APIs per approved module, performance first, no legacy maintenance before publishing) still apply.
+The earlier decision set v1 = the whole safe-zone module and "safe-zone extraction first" (owner L12; `odd/tasks/safe-zone-extraction.md`, ready but not started). This new-day message widens the areas under investigation (prisoners, anomalies, autonomous zones, dressing APIs, combat complements). Recorded: the extraction task stays ready and unchanged; Q1 is decided (`Safe zones primero`): the safe-zone extraction comes first, then the prisoner/anomaly panel (Q3 own Security tab with search/locate; Q4 site arrest action with minimum requirement; Q5 anomalies view + state + warnings only; Q6 combat complement deferred pending mod evaluation; Q7 dressing prisoners only; Q2 Prisoner Management Panel investigated feature-by-feature first). All earlier recorded decisions (clean break, clean-room/credits README only, no hard cross-mod deps, APIs per approved module, performance first, no legacy maintenance before publishing) still apply.
 
-## Open questions for the owner
+## Remaining work after the decisions
 
-1. **Q1 — Order / first cut:** (a) safe-zone extraction first as decided before, then prisoner/anomaly panel; (b) prisoner/anomaly panel first; (c) parallel bounded slices.
-2. **Q2 — Prisoner Management Panel 3523828989:** complement it (optional adapter/compat, not duplicate) or ignore it?
-3. **Q3 — Panel shape:** own main tab like Work tab with search+locate, or a dialog window? Note: the earlier decision chose the extracted safe-zone dialog + ModSettings for safe zones; this new panel likely needs its own tab (revisits owner answer 3).
-4. **Q4 — "Capture without a prison cell" scope:** arrest order + carry to a temporary spot, or full cell-less custody?
-5. **Q5 — Anomaly scope:** overview/containment/study status only, or also transport/behaviour control?
-6. **Q6 — Combat mods and dressing scope:** which combat mods to complement first (Rules of Engagement, Drafted AI, AutoCombat)? Is dressing via API for prisoners only or all pawns?
+- **(a) First cut stays the safe-zone extraction:** `odd/tasks/safe-zone-extraction.md` stays ready and starts on the owner's go (Q1: `Safe zones primero`); no code extracted yet.
+- **(b) Then the prisoner/anomaly panel design (own tab, P1-P8):** own Security tab (`MainButtonDef` + `MainTabWindow`) with Work-tab-style list of prisoners and anomalies by type, search and one-click locate (Q3); treatment actions and basic health (P2); slaves excluded (P8).
+- **(c) Investigate Prisoner Management Panel 3523828989 feature-by-feature before designing:** compare its full feature set (food, blood/hemogen, interaction, surgery presets/auto-assign and anything else it offers) before deciding own panel / complement / own panel plus optional interop, leaning to an own panel with optional interop (Q2).
+- **(d) Evaluate the combat mods before any combat complement (Q6):** Rules of Engagement 3809985752, Drafted AI 3546814024, AutoCombat 3677058122, Drafted Auto-Combat 3546270076 — detailed evaluation first; no combat complement decision yet.
+- **(e) Capture-without-cell design details (Q4):** site arrest action, minimum requirement (target incapacitated or non-aggressive), transport only if someone is available, vanilla prison behaviour unchanged (a loose prisoner able to walk tries to escape).
+- **(f) Anomaly panel design details (Q5):** view + state + warnings only; adapted actions except feeding; warn when transport to a cell is needed; read-only vanilla state, no new structures; verify exact vanilla containment/study/platform APIs at design time.
 
 ## Evidence gaps
 
@@ -125,4 +135,4 @@ The earlier decision set v1 = the whole safe-zone module and "safe-zone extracti
 - No dedicated anomaly management/containment panel found on Steam (opportunity, not proof of absence).
 - Local scan limited to `About.xml` (no source read; S&D Continued `Source/` stays unread); version fields not recorded for several local mods.
 - Exact vanilla API names (e.g. `Pawn_GuestTracker`, `Pawn_ApparelTracker`, anomaly comps, `AreaManager`) are hints from exploration and must be verified at design time.
-- Feature list is unordered owner input; P1-P8 and the researched candidates are **proposals** awaiting the owner's decisions Q1-Q6.
+- Feature list is unordered owner input; P1-P8 and the researched candidates are proposals, now scoped by the owner's answers Q1-Q7 (recorded above); exact vanilla API names (anomaly containment/study comps, `Pawn_ApparelTracker`, `Pawn_GuestTracker`, `AreaManager`) still need verification at design time.

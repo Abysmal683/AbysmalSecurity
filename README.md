@@ -9,7 +9,7 @@ to Steam Workshop (no repository `<url>` in About.xml, no `PublishedFileId.txt`;
 GitHub repository now exists as source, see below). The workspace folder is
 `AbysmalSecurity` (renamed by the owner from `SecuritySuite`).
 
-Spec and task context: `odd/tasks/workspace-scaffold.md` (T1-T14, S1-S10).
+Spec and task context: `odd/tasks/workspace-scaffold.md` (T1-T15, S1-S10).
 
 ## Mod identity
 
@@ -27,18 +27,25 @@ Spec and task context: `odd/tasks/workspace-scaffold.md` (T1-T14, S1-S10).
 
 ## Scope source of truth (S3)
 
-Per the owner's new-day re-scoping message (`odd/tasks/workspace-scaffold.md` L13) and the proposal
-`odd/tasks/scope-prisoners-and-areas.md`, the mod objective is to improve the **interface and
-logic without adding new objects, structures or entities**, complementing vanilla without breaking
-it: a control/interface/logic layer over existing vanilla systems plus optional compatibility
-adapters, not new buildings, items, pawns or world objects. Areas under investigation: **prisoners**
-(everything about them), **anomalies** (in the same panel, adapted except feeding), **autonomous
-zones for defense and evacuation**, **dressing pawns via APIs** and **complementing mods for better
-combat behaviour**. Explicit exclusions: **slaves** are not in the prisoner/anomaly category
-(colonist-equivalents who can rebel but are controllable); **medical/hospital extras only with
-AbysmalMedicine**; no new structures/objects/entities. The new-areas scope definition and the local
-+ Steam mods review are a **proposal awaiting owner decisions** (Q1-Q6 in
-`odd/tasks/scope-prisoners-and-areas.md`); the order of the first cut is open (Q1).
+Per the owner's new-day re-scoping message (`odd/tasks/workspace-scaffold.md` L13) and the decided
+scope definition `odd/tasks/scope-prisoners-and-areas.md` (owner answered Q1-Q7), the mod objective
+is to improve the **interface and logic without adding new objects, structures or entities**,
+complementing vanilla without breaking it: a control/interface/logic layer over existing vanilla
+systems plus optional compatibility adapters, not new buildings, items, pawns or world objects.
+Areas under investigation: **prisoners** (everything about them), **anomalies** (view + status +
+warnings only, adapted actions except feeding, no new structures), **autonomous zones for defense
+and evacuation**, **dressing via APIs** (prisoners only) and **complementing mods for better combat
+behaviour** (deferred pending evaluation). Explicit exclusions: **slaves** are not in the
+prisoner/anomaly category (colonist-equivalents who can rebel but are controllable);
+**medical/hospital extras only with AbysmalMedicine**; no new structures/objects/entities. Decided
+details: first cut stays the safe-zone extraction (`odd/tasks/safe-zone-extraction.md`, starts on
+the owner's go), then the prisoner/anomaly panel as an own Security tab with Work-tab-style search
+and one-click locate; capture is a site arrest action requiring the target to be incapacitated or
+non-aggressive with transport only if someone is available (vanilla prison behaviour unchanged);
+combat complement stays undecided until Rules of Engagement 3809985752, Drafted AI 3546814024,
+AutoCombat 3677058122 and Drafted Auto-Combat 3546270076 are evaluated in detail; Prisoner
+Management Panel 3523828989 is investigated feature-by-feature first before deciding
+own/complement/own+interop, leaning to an own panel plus optional interop.
 
 The earlier recorded decisions (`odd/tasks/scope-discussion.md`, `odd/tasks/scope-assessment.md`
 "Owner decisions on this assessment") still apply: v1 starts from **the whole safe-zone module**
