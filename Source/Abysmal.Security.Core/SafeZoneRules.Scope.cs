@@ -58,9 +58,7 @@ namespace Abysmal.Security.Core
             {
                 return SafeZoneScopeControlState.Unavailable;
             }
-            // E1b: UseMapOverride lives in SafeZoneRules.Effective.cs; E1c restores
-            // UseMapOverride(hasMapOverride), which is identity.
-            return hasMapOverride
+            return UseMapOverride(hasMapOverride)
                 ? SafeZoneScopeControlState.Override
                 : SafeZoneScopeControlState.Inherits;
         }

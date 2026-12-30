@@ -368,7 +368,7 @@ namespace Abysmal.Security.Core
         public static bool IsEnabled(bool globalDefault, bool hasMapOverride,
             bool mapEnabledDefault, SafeZoneEnabledOverride pawnOverride)
         {
-            bool inherited = hasMapOverride
+            bool inherited = UseMapOverride(hasMapOverride)
                 ? mapEnabledDefault
                 : globalDefault;
             return IsEnabled(inherited, pawnOverride);
