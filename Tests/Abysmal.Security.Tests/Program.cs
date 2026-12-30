@@ -35,6 +35,11 @@ namespace Abysmal.Security.Tests
             Run("Contract: slice-3 SafeZoneApi exposes service forwarders and no normal-zone methods", TestContractSecuritySafeZoneSlice3Api);
             Run("Contract: slice-3 component wires reset, triggers and 250-tick loop", TestContractSecuritySafeZoneSlice3Component);
             Run("Contract: slice-3 runtime has no Ordered Work references or Harmony", TestContractSecuritySafeZoneSlice3NoCrossModOrHarmony);
+            Run("Contract: UI dialogs extracted without cross-mod or Harmony tokens", TestContractSecurityUiNoCrossModOrHarmony);
+            Run("Contract: safe-zone dialog, pickers and settings entry are Security-owned", TestContractSecurityUiDialogsExtracted);
+            Run("Contract: no Security main tab and no normal-zone dialog ports", TestContractSecurityUiNoMainTabOrNormalZonePort);
+            Run("Contract: settings entry opens safe-zone dialog and tracks module switch", TestContractSecuritySettingsEntryOpensDialogAndUsesModuleSwitch);
+            Run("Contract: UI localization keys exist in all languages and none are unused", TestContractSecurityUiLocalizationParityAndUnusedKeys);
             Run("Switches: nodes default enabled", TestSwitchesDefaultEnabled);
             Run("Switches: disable cascades dependents first", TestSwitchesDisableCascadesDependentsFirst);
             Run("Switches: disabling already-disabled node is a no-op", TestSwitchesDisableAlreadyDisabledIsNoOp);
@@ -1046,6 +1051,192 @@ namespace Abysmal.Security.Tests
                     relative + " must not reference HarmonyLib");
                 Assert(!source.Contains("brrainz.harmony", StringComparison.OrdinalIgnoreCase),
                     relative + " must not reference Harmony");
+            }
+        }
+
+        private static readonly string[] RequiredSecurityUiFiles =
+        {
+            "UI/AbysmalSecurityText.cs",
+            "UI/SafeZoneUi.cs",
+            "UI/Dialog_SafeZoneManager.cs",
+            "UI/Dialog_SafeZoneCandidatePicker.cs",
+            "UI/Dialog_SafeZoneScopePicker.cs",
+            "AbysmalSecurityMod.SettingsWindow.cs"
+        };
+
+        private static List<string> CollectSecurityUiFiles()
+        {
+            string directory = Path.Combine(RepoRoot(), "Source", "Abysmal.Security", "UI");
+            Assert(Directory.Exists(directory), "Source/Abysmal.Security/UI missing: " + directory);
+            List<string> files = new List<string>();
+            CollectFiles(directory, "*.cs", files);
+            return files;
+        }
+
+        private static void TestContractSecurityUiNoCrossModOrHarmony()
+        {
+            foreach (string relativePath in RequiredSecurityUiFiles) { ReadSecurityRuntimeFile(relativePath); }
+            foreach (string file in CollectSecurityRuntimeFiles())
+            {
+                string source = File.ReadAllText(file);
+                string name = file.Replace(RepoRoot(), "").TrimStart('\\', '/');
+                Assert(!source.Contains("AbysmalOrderedWork", StringComparison.Ordinal), name + " must not reference AbysmalOrderedWork");
+                Assert(!source.Contains("Abysmal Ordered Work", StringComparison.Ordinal), name + " must not mention Abysmal Ordered Work");
+                Assert(!source.Contains("Abysmal.OrderedWork", StringComparison.Ordinal), name + " must not use the Ordered Work namespace");
+                Assert(!source.Contains("HarmonyLib", StringComparison.Ordinal), name + " must not reference HarmonyLib");
+                Assert(!source.Contains("brrainz.harmony", StringComparison.OrdinalIgnoreCase), name + " must not reference Harmony");
+                Assert(!MatchesSourcePattern(source, @"\bclass\s+\w*Harmony\w*\b"), name + " must not declare a Harmony patch class");
+            }
+            foreach (string file in CollectSecurityUiFiles())
+            {
+                string source = File.ReadAllText(file);
+                Assert(!source.Contains("AbysmalOrderedWorkText", StringComparison.Ordinal), Path.GetFileName(file) + " must not use Ordered Work text helpers");
+                Assert(MatchesSourcePattern(source, @"\bnamespace\s+Abysmal\.Security\.UI\b") || file.EndsWith("AbysmalSecurityText.cs", StringComparison.Ordinal),
+                    Path.GetFileName(file) + " must live in Abysmal.Security.UI");
+            }
+        }
+
+        private static void TestContractSecurityUiDialogsExtracted()
+        {
+            foreach (string relativePath in RequiredSecurityUiFiles) { ReadSecurityRuntimeFile(relativePath); }
+            string dialog = StripComments(ReadSecurityRuntimeFile("UI/Dialog_SafeZoneManager.cs"));
+            Assert(MatchesSourcePattern(dialog, @"\bclass\s+Dialog_SafeZoneManager\s*:\s*Window\b"), "Dialog_SafeZoneManager must be a Window");
+            foreach (string token in new[]
+            {
+                "SafeZoneStore", "SafeZoneAssignmentService.SafeZoneCandidates", "SafeZoneService", "SafeZoneTriggers", "SafeZoneRules",
+                "AbysmalSecurityMod.SafeZoneUiEnabled", "AbysmalSecurityText.T", "SafeZoneRules.BuildScopeMenuEntries",
+                "SafeZoneService.HasAnyMapOverrides", "SafeZoneService.HasAnyPawnOverrides", "SafeZoneService.HasPawnOverridesOnMap",
+                "SafeZoneService.ResetAllOverrides", "SafeZoneService.ResetAllPawnOverrides", "SafeZoneService.ResetAllMapOverrides",
+                "SafeZoneService.ResetAllPawnOverridesOnMap"
+            })
+            {
+                Assert(dialog.Contains(token, StringComparison.Ordinal), "Dialog_SafeZoneManager must use " + token);
+            }
+            string candidate = StripComments(ReadSecurityRuntimeFile("UI/Dialog_SafeZoneCandidatePicker.cs"));
+            Assert(MatchesSourcePattern(candidate, @"\bclass\s+Dialog_SafeZoneCandidatePicker\s*:\s*Window\b"), "Dialog_SafeZoneCandidatePicker must be a Window");
+            foreach (string token in new[] { "SafeZoneRules.CandidateMatchesSearch", "SafeZoneRules.CandidateRowLabel", "SafeZoneRules.CandidateMapsDetail", "SafeZoneRules.CandidateTooltip" })
+            {
+                Assert(candidate.Contains(token, StringComparison.Ordinal), "Dialog_SafeZoneCandidatePicker must use " + token);
+            }
+            string scope = StripComments(ReadSecurityRuntimeFile("UI/Dialog_SafeZoneScopePicker.cs"));
+            Assert(MatchesSourcePattern(scope, @"\bclass\s+Dialog_SafeZoneScopePicker\s*:\s*Window\b"), "Dialog_SafeZoneScopePicker must be a Window");
+            foreach (string token in new[] { "SafeZoneScopeMenuEntry", "ResetConfirmSeconds", "armedReset" })
+            {
+                Assert(scope.Contains(token, StringComparison.Ordinal), "Dialog_SafeZoneScopePicker must keep " + token);
+            }
+            Assert(!File.Exists(Path.Combine(RepoRoot(), "Source", "Abysmal.Security", "UI", "Dialog_WorkControlDetails.Zone.Safe.cs")),
+                "Per-pawn safe-zone UI is deferred to E3b and must not be moved in E3a");
+        }
+
+        private static void TestContractSecurityUiNoMainTabOrNormalZonePort()
+        {
+            string rootDir = RepoRoot();
+            List<string> runtimeFiles = CollectSecurityRuntimeFiles();
+            foreach (string file in runtimeFiles)
+            {
+                string source = StripComments(File.ReadAllText(file));
+                Assert(!MatchesSourcePattern(source, @"\bMainButtonDef\b"),
+                    Path.GetFileName(file) + " must not add a Security main tab");
+                Assert(!MatchesSourcePattern(source, @"\bMainTabWindow\w*\b"),
+                    Path.GetFileName(file) + " must not add a Security main tab window");
+            }
+            string defsDir = Path.Combine(rootDir, "Defs");
+            if (Directory.Exists(defsDir))
+            {
+                List<string> defFiles = new List<string>();
+                CollectFiles(defsDir, "*.xml", defFiles);
+                foreach (string defFile in defFiles)
+                {
+                    Assert(!File.ReadAllText(defFile).Contains("MainButtonDef", StringComparison.Ordinal),
+                        "Defs must not add a Security MainButtonDef: " + defFile);
+                }
+            }
+            foreach (string file in CollectSecurityUiFiles())
+            {
+                string source = StripComments(File.ReadAllText(file));
+                foreach (string forbidden in new[]
+                {
+                    "Dialog_ZonePicker", "Dialog_WorkControlDetails", "ZoneListEntry",
+                    "ZoneAreaInfo", "ZonePolicyRules", "ApplyAllNormal", "NormalZone",
+                    "ResolveEntryArea", "DescribeMapAreas", "TryCreateZoneArea",
+                    "PawnSafeZoneTooltip", "Dialog_ZoneManager"
+                })
+                {
+                    Assert(!MatchesSourcePattern(source, @"\b" + forbidden + @"\b"),
+                        Path.GetFileName(file) + " must not port normal-zone dialog code " + forbidden);
+                }
+            }
+        }
+
+        private static void TestContractSecuritySettingsEntryOpensDialogAndUsesModuleSwitch()
+        {
+            string settingsWindow = StripComments(ReadSecurityRuntimeFile("AbysmalSecurityMod.SettingsWindow.cs"));
+            string mod = StripComments(ReadSecurityRuntimeFile("AbysmalSecurityMod.cs"));
+            string combined = settingsWindow + "\n" + mod + "\n" + StripComments(ReadSecurityRuntimeFile("UI/SafeZoneUi.cs"));
+            Assert(settingsWindow.Contains("SafeZoneUi.WeightSlider", StringComparison.Ordinal), "Settings entry must use Security weight sliders");
+            Assert(MatchesSourcePattern(settingsWindow, @"override\s+void\s+DoSettingsWindowContents\s*\(\s*Rect\s+inRect\s*\)"), "Security Mod must override DoSettingsWindowContents");
+            Assert(MatchesSourcePattern(settingsWindow, @"Find\.WindowStack\.Add\s*\(\s*new\s+Dialog_SafeZoneManager"), "Settings entry must open Dialog_SafeZoneManager");
+            foreach (string token in new[]
+            {
+                "Settings.zoneSystemEnabled", "Settings.safeZoneModuleEnabled", "SafeZoneStore.CopyDefaultEnabled", "SafeZoneStore.SaveDefaultEnabled",
+                "SafeZoneService.ReconcileFeatureState", "SafeZoneTriggers.Notify", "ApplySafeZoneModuleSwitch", "SafeZoneSwitches.ModuleId",
+                "SafeZoneWeights.Clamp", "AbysmalSecurityText.T"
+            })
+            {
+                Assert(combined.Contains(token, StringComparison.Ordinal), "Settings entry and module must use " + token);
+            }
+            Assert(MatchesSourcePattern(mod, @"\bSafeZoneSwitches\.Register\s*\(\s*graph\s*\)"), "Mod must register the safe-zone switch nodes");
+            Assert(MatchesSourcePattern(combined, @"\b(?:Switches\.(?:SetEnabled|Enable|Disable)|ApplySafeZoneModuleSwitch)\s*\("), "Settings/module must drive the Core switch graph state");
+            Assert(MatchesSourcePattern(combined, @"\bSafeZoneModuleSwitchEnabled\b"), "Safe-zone UI must honour the Core module switch state");
+        }
+
+        private static void TestContractSecurityUiLocalizationParityAndUnusedKeys()
+        {
+            HashSet<string> codeKeys = new HashSet<string>(StringComparer.Ordinal);
+            Regex keyPattern = new Regex(@"""(Abysmal\.Security\.[A-Za-z0-9_.]+)""");
+            foreach (string file in CollectSecurityRuntimeFiles())
+            {
+                string source = File.ReadAllText(file);
+                foreach (Match match in keyPattern.Matches(source))
+                {
+                    codeKeys.Add(match.Groups[1].Value);
+                }
+            }
+            string[] requiredKeys =
+            {
+                "Abysmal.Security.Zone.Manager.SafeZonesTitle", "Abysmal.Security.Zone.Manager.SafeZoneAdd",
+                "Abysmal.Security.Zone.Manager.ScopePickerTitle", "Abysmal.Security.Zone.SafeZoneCandidatePickerTitle",
+                "Abysmal.Security.Zone.SafeZones.Home", "Abysmal.Security.Common.NoMatches",
+                "Abysmal.Security.Config.General.ZoneSystemEnabled", "Abysmal.Security.Config.General.SafeZoneSection",
+                "Abysmal.Security.Config.General.SafeZonesEnabled", "Abysmal.Security.Config.General.SafeZonesOpen"
+            };
+            foreach (string key in requiredKeys) { Assert(codeKeys.Contains(key), "UI code must reference localization key " + key); }
+            foreach (string language in new[] { "English", "Spanish", "SpanishLatin" })
+            {
+                string path = Path.Combine(RepoRoot(), "Languages", language, "Keyed", "Abysmal.Security.xml");
+                List<string> keys;
+                List<string> errors = CollectLocalizationErrors(path, out keys);
+                Assert(errors.Count == 0, language + ": " + string.Join("; ", errors));
+                HashSet<string> languageKeys = new HashSet<string>(keys, StringComparer.Ordinal);
+                foreach (string key in codeKeys)
+                {
+                    Assert(languageKeys.Contains(key),
+                        language + " is missing code key " + key);
+                }
+                foreach (string key in requiredKeys)
+                {
+                    Assert(languageKeys.Contains(key),
+                        language + " is missing required key " + key);
+                }
+                foreach (string key in languageKeys)
+                {
+                    if (string.Equals(key, "Abysmal.Security.ModName", StringComparison.Ordinal))
+                    {
+                        continue;
+                    }
+                    Assert(codeKeys.Contains(key),
+                        language + " has unused localization key " + key);
+                }
             }
         }
 

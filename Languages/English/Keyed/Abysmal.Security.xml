@@ -1,4 +1,87 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
+  <Abysmal.Security.Common.Map>Map</Abysmal.Security.Common.Map>
+  <Abysmal.Security.Common.NoMatches>No matches</Abysmal.Security.Common.NoMatches>
+  <Abysmal.Security.Config.General.DiagnosticsSection>Diagnostics</Abysmal.Security.Config.General.DiagnosticsSection>
+  <Abysmal.Security.Config.General.LogSafeZone>Safe zones</Abysmal.Security.Config.General.LogSafeZone>
+  <Abysmal.Security.Config.General.LogSafeZoneVerbose>Safe-zone verbose diagnostics</Abysmal.Security.Config.General.LogSafeZoneVerbose>
+  <Abysmal.Security.Config.General.LogSafeZoneVerboseTip>Logs detailed per-pawn safe-zone diagnostics to Player.log; enable only while diagnosing.</Abysmal.Security.Config.General.LogSafeZoneVerboseTip>
+  <Abysmal.Security.Config.General.SafeZoneComfortWeight>Comfort weight: {0}</Abysmal.Security.Config.General.SafeZoneComfortWeight>
+  <Abysmal.Security.Config.General.SafeZoneComfortWeightTip>Weight of area size and contents (buildings, beds, items and food).</Abysmal.Security.Config.General.SafeZoneComfortWeightTip>
+  <Abysmal.Security.Config.General.SafeZoneDangerWeight>Danger weight: {0}</Abysmal.Security.Config.General.SafeZoneDangerWeight>
+  <Abysmal.Security.Config.General.SafeZoneDangerWeightTip>Weight of hostile enemies and manhunters near or inside the zone.</Abysmal.Security.Config.General.SafeZoneDangerWeightTip>
+  <Abysmal.Security.Config.General.SafeZoneDistanceWeight>Distance weight: {0}</Abysmal.Security.Config.General.SafeZoneDistanceWeight>
+  <Abysmal.Security.Config.General.SafeZoneDistanceWeightTip>Weight of the distance between the pawn and the zone.</Abysmal.Security.Config.General.SafeZoneDistanceWeightTip>
+  <Abysmal.Security.Config.General.SafeZoneEnvironmentWeight>Environment weight: {0}</Abysmal.Security.Config.General.SafeZoneEnvironmentWeight>
+  <Abysmal.Security.Config.General.SafeZoneEnvironmentWeightTip>Weight of roof cover, light and walkable terrain in the zone.</Abysmal.Security.Config.General.SafeZoneEnvironmentWeightTip>
+  <Abysmal.Security.Config.General.SafeZoneInactive>Safe zones are disabled. Normal zones stay active; safe-zone UI and evaluation are paused and active safe assignments are released. Stored safe-zone config and lists stay saved.</Abysmal.Security.Config.General.SafeZoneInactive>
+  <Abysmal.Security.Config.General.SafeZoneModuleEnabled>Enable safe zones</Abysmal.Security.Config.General.SafeZoneModuleEnabled>
+  <Abysmal.Security.Config.General.SafeZoneModuleEnabledTip>Off: normal zones stay active; safe-zone UI, evaluation, triggers and application are suspended and active safe assignments return to their remembered area or normal zone. Stored safe-zone config and lists stay saved.</Abysmal.Security.Config.General.SafeZoneModuleEnabledTip>
+  <Abysmal.Security.Config.General.SafeZoneSection>Safe zones</Abysmal.Security.Config.General.SafeZoneSection>
+  <Abysmal.Security.Config.General.SafeZonesEnabled>Enable safe zones (inheriting default)</Abysmal.Security.Config.General.SafeZonesEnabled>
+  <Abysmal.Security.Config.General.SafeZonesEnabledTip>Inheriting default for new and current pawns without an explicit per-map or per-pawn override. Off: inheriting pawns pause safe-zone evaluations, triggers and restores without deleting the zone lists. Pawns with an explicit Enabled/Disabled override keep their choice.</Abysmal.Security.Config.General.SafeZonesEnabledTip>
+  <Abysmal.Security.Config.General.SafeZonesOpen>Open safe-zone manager</Abysmal.Security.Config.General.SafeZonesOpen>
+  <Abysmal.Security.Config.General.SafeZonesOpenTip>Open the safe-zone manager dialog to edit the shared safe-zone list, per-map overrides and the enabled default.</Abysmal.Security.Config.General.SafeZonesOpenTip>
+  <Abysmal.Security.Config.General.SafeZoneTemperatureWeight>Temperature weight: {0}</Abysmal.Security.Config.General.SafeZoneTemperatureWeight>
+  <Abysmal.Security.Config.General.SafeZoneTemperatureWeightTip>Weight of the zone temperature compared with the pawn's comfort range.</Abysmal.Security.Config.General.SafeZoneTemperatureWeightTip>
+  <Abysmal.Security.Config.General.SafeZoneWeightsInfo>Weights are normalized into a 0..1 safety score (0..100 each).</Abysmal.Security.Config.General.SafeZoneWeightsInfo>
+  <Abysmal.Security.Config.General.ZoneSystemEnabled>Enable zones system</Abysmal.Security.Config.General.ZoneSystemEnabled>
+  <Abysmal.Security.Config.General.ZoneSystemEnabledTip>Off: suspends normal and safe zones, hides zone UI entry points, columns and modules and releases managed restrictions without deleting stored zones, bindings or safe-zone config.</Abysmal.Security.Config.General.ZoneSystemEnabledTip>
+  <Abysmal.Security.Config.General.ZoneSystemInactive>Zones system is disabled. Normal and safe-zone behavior is suspended and zone UI is hidden; stored zones, bindings and safe-zone config stay saved.</Abysmal.Security.Config.General.ZoneSystemInactive>
+  <Abysmal.Security.Zone.Manager.FollowMapLabel>Follow map view: {0}</Abysmal.Security.Zone.Manager.FollowMapLabel>
+  <Abysmal.Security.Zone.Manager.FollowMapTip>When on, selecting another map in this panel moves the game view/camera to that map. Turning it on jumps to the currently selected panel map when it is not already the current map. Off leaves the camera untouched.</Abysmal.Security.Zone.Manager.FollowMapTip>
+  <Abysmal.Security.Zone.Manager.NoMapTip>No map is available.</Abysmal.Security.Zone.Manager.NoMapTip>
+  <Abysmal.Security.Zone.Manager.SafeZoneAdd>Add</Abysmal.Security.Zone.Manager.SafeZoneAdd>
+  <Abysmal.Security.Zone.Manager.SafeZoneAddTip>Add a safe zone from any map to the edited safe-zone list (this map's unique config when unlinked, otherwise the shared config).</Abysmal.Security.Zone.Manager.SafeZoneAddTip>
+  <Abysmal.Security.Zone.Manager.SafeZoneAllAdded>Every zone from all maps is already in the safe-zone list.</Abysmal.Security.Zone.Manager.SafeZoneAllAdded>
+  <Abysmal.Security.Zone.Manager.SafeZoneMax>Safe-zone list is full (5 zones).</Abysmal.Security.Zone.Manager.SafeZoneMax>
+  <Abysmal.Security.Zone.Manager.SafeZoneNameLine>Stored name: {0}</Abysmal.Security.Zone.Manager.SafeZoneNameLine>
+  <Abysmal.Security.Zone.Manager.SafeZoneSaveFailed>Could not save the safe-zone list.</Abysmal.Security.Zone.Manager.SafeZoneSaveFailed>
+  <Abysmal.Security.Zone.Manager.SafeZoneScopeGlobalDefault>Editing: shared config (used by every linked map).</Abysmal.Security.Zone.Manager.SafeZoneScopeGlobalDefault>
+  <Abysmal.Security.Zone.Manager.SafeZoneScopeInherited>No map selected: safe-zone edits are unavailable.</Abysmal.Security.Zone.Manager.SafeZoneScopeInherited>
+  <Abysmal.Security.Zone.Manager.SafeZoneScopeMapOverride>Editing: this map's unique config (isolated to this map).</Abysmal.Security.Zone.Manager.SafeZoneScopeMapOverride>
+  <Abysmal.Security.Zone.Manager.SafeZonesDefaultLabel>Safe zones: {0}</Abysmal.Security.Zone.Manager.SafeZonesDefaultLabel>
+  <Abysmal.Security.Zone.Manager.SafeZonesResetAll>Reset everything</Abysmal.Security.Zone.Manager.SafeZonesResetAll>
+  <Abysmal.Security.Zone.Manager.SafeZonesResetAllArmed>Click the same reset option again within 5 seconds to reset all map and pawn overrides.</Abysmal.Security.Zone.Manager.SafeZonesResetAllArmed>
+  <Abysmal.Security.Zone.Manager.SafeZonesResetAllConfirm>Confirm reset everything</Abysmal.Security.Zone.Manager.SafeZonesResetAllConfirm>
+  <Abysmal.Security.Zone.Manager.SafeZonesResetDone>Reset {0} safe-zone override(s) to the shared config.</Abysmal.Security.Zone.Manager.SafeZonesResetDone>
+  <Abysmal.Security.Zone.Manager.SafeZonesResetMaps>Reset all map overrides</Abysmal.Security.Zone.Manager.SafeZonesResetMaps>
+  <Abysmal.Security.Zone.Manager.SafeZonesResetMapsArmed>Click the same reset option again within 5 seconds to reset all map overrides.</Abysmal.Security.Zone.Manager.SafeZonesResetMapsArmed>
+  <Abysmal.Security.Zone.Manager.SafeZonesResetMapsConfirm>Confirm reset all map overrides</Abysmal.Security.Zone.Manager.SafeZonesResetMapsConfirm>
+  <Abysmal.Security.Zone.Manager.SafeZonesResetPawnMap>Reset pawn overrides on this map</Abysmal.Security.Zone.Manager.SafeZonesResetPawnMap>
+  <Abysmal.Security.Zone.Manager.SafeZonesResetPawnMapArmed>Click the same reset option again within 5 seconds to reset every pawn's overrides on this map.</Abysmal.Security.Zone.Manager.SafeZonesResetPawnMapArmed>
+  <Abysmal.Security.Zone.Manager.SafeZonesResetPawnMapConfirm>Confirm reset pawn overrides on this map</Abysmal.Security.Zone.Manager.SafeZonesResetPawnMapConfirm>
+  <Abysmal.Security.Zone.Manager.SafeZonesResetPawns>Reset all pawn overrides</Abysmal.Security.Zone.Manager.SafeZonesResetPawns>
+  <Abysmal.Security.Zone.Manager.SafeZonesResetPawnsArmed>Click the same reset option again within 5 seconds to reset all pawn overrides on every map.</Abysmal.Security.Zone.Manager.SafeZonesResetPawnsArmed>
+  <Abysmal.Security.Zone.Manager.SafeZonesResetPawnsConfirm>Confirm reset all pawn overrides</Abysmal.Security.Zone.Manager.SafeZonesResetPawnsConfirm>
+  <Abysmal.Security.Zone.Manager.SafeZonesSwitchOff>Off</Abysmal.Security.Zone.Manager.SafeZonesSwitchOff>
+  <Abysmal.Security.Zone.Manager.SafeZonesSwitchOn>On</Abysmal.Security.Zone.Manager.SafeZonesSwitchOn>
+  <Abysmal.Security.Zone.Manager.SafeZonesSwitchTip>Edits the shared enabled default used by every linked map and pawn (current panel map: {0}). On: linked maps and pawns use safe zones. Off: they pause evaluations, triggers and restores without deleting zone lists. Explicit per-map and per-pawn overrides keep their value.</Abysmal.Security.Zone.Manager.SafeZonesSwitchTip>
+  <Abysmal.Security.Zone.Manager.SafeZonesSwitchTipMap>Edits {0}'s unique enabled default. On: inheriting pawns on this map use safe zones. Off: they pause evaluations, triggers and restores without deleting zone lists. Explicit per-pawn overrides keep their value.</Abysmal.Security.Zone.Manager.SafeZonesSwitchTipMap>
+  <Abysmal.Security.Zone.Manager.SafeZoneStateMissingZone>Missing zone: no area named "{0}" exists on this map.</Abysmal.Security.Zone.Manager.SafeZoneStateMissingZone>
+  <Abysmal.Security.Zone.Manager.SafeZoneStateNoSpace>The area for "{0}" on this map has no cells (no space).</Abysmal.Security.Zone.Manager.SafeZoneStateNoSpace>
+  <Abysmal.Security.Zone.Manager.SafeZoneStateOk>Area "{0}" exists on this map ({1} cell(s)); list entry OK.</Abysmal.Security.Zone.Manager.SafeZoneStateOk>
+  <Abysmal.Security.Zone.Manager.SafeZoneStateTip>Default = area exists on this map. Red = no area with this name exists on this map.</Abysmal.Security.Zone.Manager.SafeZoneStateTip>
+  <Abysmal.Security.Zone.Manager.SafeZonesTip>Safe-zone list for the selected map (up to 5). Linked maps use the shared config: edits change the shared list and enabled default for every linked map. Unlink this map (unique) to isolate edits to this map. When the current zone becomes unsafe, undrafted free colonists move to the best safe zone. Ties favor more food, then more comfort, then this order.</Abysmal.Security.Zone.Manager.SafeZonesTip>
+  <Abysmal.Security.Zone.Manager.SafeZonesTitle>Safe zones</Abysmal.Security.Zone.Manager.SafeZonesTitle>
+  <Abysmal.Security.Zone.Manager.ScopeDisableOverride>Link this map to shared config</Abysmal.Security.Zone.Manager.ScopeDisableOverride>
+  <Abysmal.Security.Zone.Manager.ScopeEnableOverride>Unlink this map (unique for this map)</Abysmal.Security.Zone.Manager.ScopeEnableOverride>
+  <Abysmal.Security.Zone.Manager.ScopeNoMapOption>No map selected</Abysmal.Security.Zone.Manager.ScopeNoMapOption>
+  <Abysmal.Security.Zone.Manager.ScopeOverride>Unique for this map</Abysmal.Security.Zone.Manager.ScopeOverride>
+  <Abysmal.Security.Zone.Manager.ScopeOverrideTip>Unique for this map: this map uses its own safe-zone list and enabled default; edits stay isolated. Click to open the scope picker to link it back to the shared config or reset overrides.</Abysmal.Security.Zone.Manager.ScopeOverrideTip>
+  <Abysmal.Security.Zone.Manager.ScopePickerResetTip>Requires a second click within 5 seconds to confirm.</Abysmal.Security.Zone.Manager.ScopePickerResetTip>
+  <Abysmal.Security.Zone.Manager.ScopePickerTitle>Safe zone scope</Abysmal.Security.Zone.Manager.ScopePickerTitle>
+  <Abysmal.Security.Zone.Manager.ScopeResetDisabledTip>There is nothing to reset.</Abysmal.Security.Zone.Manager.ScopeResetDisabledTip>
+  <Abysmal.Security.Zone.Manager.ScopeShared>Shared</Abysmal.Security.Zone.Manager.ScopeShared>
+  <Abysmal.Security.Zone.Manager.ScopeSharedTip>Shared (linked): this map uses the shared safe-zone list and enabled default; edits change the shared config for every linked map. Click to open the scope picker to unlink this map or reset overrides.</Abysmal.Security.Zone.Manager.ScopeSharedTip>
+  <Abysmal.Security.Zone.Manager.ScopeUnavailable>No map</Abysmal.Security.Zone.Manager.ScopeUnavailable>
+  <Abysmal.Security.Zone.Manager.Title>Zone Manager</Abysmal.Security.Zone.Manager.Title>
+  <Abysmal.Security.Zone.SafeZoneCandidateMapsTip>Maps with this zone:</Abysmal.Security.Zone.SafeZoneCandidateMapsTip>
+  <Abysmal.Security.Zone.SafeZoneCandidatePickerTitle>Add safe zone</Abysmal.Security.Zone.SafeZoneCandidatePickerTitle>
+  <Abysmal.Security.Zone.SafeZoneCandidateSearchTip>Search safe zones by name or map.</Abysmal.Security.Zone.SafeZoneCandidateSearchTip>
+  <Abysmal.Security.Zone.SafeZones.DragTip>Left-drag to reorder; right-click to remove.</Abysmal.Security.Zone.SafeZones.DragTip>
+  <Abysmal.Security.Zone.SafeZones.Home>Home</Abysmal.Security.Zone.SafeZones.Home>
+  <Abysmal.Security.Zone.SafeZones.HomeTip>Home is the map's home area; removing it leaves the list empty until you add another zone.</Abysmal.Security.Zone.SafeZones.HomeTip>
+  <Abysmal.Security.Zone.SelectMapTip>Choose the map whose zones you want to manage.</Abysmal.Security.Zone.SelectMapTip>
   <Abysmal.Security.ModName>Abysmal Security</Abysmal.Security.ModName>
 </LanguageData>

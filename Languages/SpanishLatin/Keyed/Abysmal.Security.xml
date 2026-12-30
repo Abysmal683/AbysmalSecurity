@@ -1,4 +1,87 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
+  <Abysmal.Security.Common.Map>Mapa</Abysmal.Security.Common.Map>
+  <Abysmal.Security.Common.NoMatches>Sin coincidencias</Abysmal.Security.Common.NoMatches>
+  <Abysmal.Security.Config.General.DiagnosticsSection>Diagnóstico</Abysmal.Security.Config.General.DiagnosticsSection>
+  <Abysmal.Security.Config.General.LogSafeZone>Zonas seguras</Abysmal.Security.Config.General.LogSafeZone>
+  <Abysmal.Security.Config.General.LogSafeZoneVerbose>Diagnósticos detallados de zonas seguras</Abysmal.Security.Config.General.LogSafeZoneVerbose>
+  <Abysmal.Security.Config.General.LogSafeZoneVerboseTip>Registra diagnósticos detallados por colono de zonas seguras en Player.log; actívalo solo mientras diagnosticas.</Abysmal.Security.Config.General.LogSafeZoneVerboseTip>
+  <Abysmal.Security.Config.General.SafeZoneComfortWeight>Peso de confort: {0}</Abysmal.Security.Config.General.SafeZoneComfortWeight>
+  <Abysmal.Security.Config.General.SafeZoneComfortWeightTip>Peso del tamaño y contenido del área (edificios, camas, objetos y comida).</Abysmal.Security.Config.General.SafeZoneComfortWeightTip>
+  <Abysmal.Security.Config.General.SafeZoneDangerWeight>Peso de peligro: {0}</Abysmal.Security.Config.General.SafeZoneDangerWeight>
+  <Abysmal.Security.Config.General.SafeZoneDangerWeightTip>Peso de enemigos hostiles y manhunters cerca o dentro de la zona.</Abysmal.Security.Config.General.SafeZoneDangerWeightTip>
+  <Abysmal.Security.Config.General.SafeZoneDistanceWeight>Peso de distancia: {0}</Abysmal.Security.Config.General.SafeZoneDistanceWeight>
+  <Abysmal.Security.Config.General.SafeZoneDistanceWeightTip>Peso de la distancia entre el colono y la zona.</Abysmal.Security.Config.General.SafeZoneDistanceWeightTip>
+  <Abysmal.Security.Config.General.SafeZoneEnvironmentWeight>Peso de entorno: {0}</Abysmal.Security.Config.General.SafeZoneEnvironmentWeight>
+  <Abysmal.Security.Config.General.SafeZoneEnvironmentWeightTip>Peso de techo, luz y terreno transitable en la zona.</Abysmal.Security.Config.General.SafeZoneEnvironmentWeightTip>
+  <Abysmal.Security.Config.General.SafeZoneInactive>Las zonas seguras están desactivadas. Las zonas normales siguen activas; la interfaz y evaluación de zonas seguras se pausan y las asignaciones seguras activas se liberan. La configuración y listas de zonas seguras guardadas se conservan.</Abysmal.Security.Config.General.SafeZoneInactive>
+  <Abysmal.Security.Config.General.SafeZoneModuleEnabled>Activar zonas seguras</Abysmal.Security.Config.General.SafeZoneModuleEnabled>
+  <Abysmal.Security.Config.General.SafeZoneModuleEnabledTip>Desactivado: las zonas normales siguen activas; la interfaz, evaluación, disparadores y aplicación de zonas seguras se suspenden y las asignaciones seguras activas vuelven a su área recordada o zona normal. La configuración y listas de zonas seguras guardadas se conservan.</Abysmal.Security.Config.General.SafeZoneModuleEnabledTip>
+  <Abysmal.Security.Config.General.SafeZoneSection>Zonas seguras</Abysmal.Security.Config.General.SafeZoneSection>
+  <Abysmal.Security.Config.General.SafeZonesEnabled>Activar zonas seguras (valor heredado)</Abysmal.Security.Config.General.SafeZonesEnabled>
+  <Abysmal.Security.Config.General.SafeZonesEnabledTip>Valor heredado para colonos nuevos y actuales sin una anulación explícita por mapa o por colono. Desactivado: los colonos que heredan pausan evaluaciones, disparadores y restauraciones de zonas seguras sin borrar las listas de zonas. Los colonos con anulación explícita Activado/Desactivado conservan su elección.</Abysmal.Security.Config.General.SafeZonesEnabledTip>
+  <Abysmal.Security.Config.General.SafeZonesOpen>Abrir gestor de zonas seguras</Abysmal.Security.Config.General.SafeZonesOpen>
+  <Abysmal.Security.Config.General.SafeZonesOpenTip>Abre el diálogo del gestor de zonas seguras para editar la lista compartida de zonas seguras, las anulaciones por mapa y el activado predeterminado.</Abysmal.Security.Config.General.SafeZonesOpenTip>
+  <Abysmal.Security.Config.General.SafeZoneTemperatureWeight>Peso de temperatura: {0}</Abysmal.Security.Config.General.SafeZoneTemperatureWeight>
+  <Abysmal.Security.Config.General.SafeZoneTemperatureWeightTip>Peso de la temperatura de la zona respecto al rango de confort del colono.</Abysmal.Security.Config.General.SafeZoneTemperatureWeightTip>
+  <Abysmal.Security.Config.General.SafeZoneWeightsInfo>Los pesos se normalizan en una puntuación de seguridad 0..1 (0..100 cada uno).</Abysmal.Security.Config.General.SafeZoneWeightsInfo>
+  <Abysmal.Security.Config.General.ZoneSystemEnabled>Activar sistema de zonas</Abysmal.Security.Config.General.ZoneSystemEnabled>
+  <Abysmal.Security.Config.General.ZoneSystemEnabledTip>Desactivado: suspende las zonas normales y seguras, oculta los accesos, columnas y módulos de zonas y libera las restricciones gestionadas sin borrar las zonas, vínculos ni la configuración de zonas seguras guardados.</Abysmal.Security.Config.General.ZoneSystemEnabledTip>
+  <Abysmal.Security.Config.General.ZoneSystemInactive>El sistema de zonas está desactivado. El comportamiento de zonas normales y seguras está suspendido y la interfaz de zonas está oculta; las zonas, vínculos y la configuración de zonas seguras guardados se conservan.</Abysmal.Security.Config.General.ZoneSystemInactive>
+  <Abysmal.Security.Zone.Manager.FollowMapLabel>Seguir vista del mapa: {0}</Abysmal.Security.Zone.Manager.FollowMapLabel>
+  <Abysmal.Security.Zone.Manager.FollowMapTip>Activado: al seleccionar otro mapa en este panel, la vista/cámara del juego se mueve a ese mapa. Al activarlo salta al mapa seleccionado en el panel si no es ya el mapa actual. Desactivado: la cámara no se mueve.</Abysmal.Security.Zone.Manager.FollowMapTip>
+  <Abysmal.Security.Zone.Manager.NoMapTip>No hay ningún mapa disponible.</Abysmal.Security.Zone.Manager.NoMapTip>
+  <Abysmal.Security.Zone.Manager.SafeZoneAdd>Añadir</Abysmal.Security.Zone.Manager.SafeZoneAdd>
+  <Abysmal.Security.Zone.Manager.SafeZoneAddTip>Añade una zona segura de cualquier mapa a la lista de zonas seguras editada (configuración única de este mapa si está desvinculado; si no, configuración compartida).</Abysmal.Security.Zone.Manager.SafeZoneAddTip>
+  <Abysmal.Security.Zone.Manager.SafeZoneAllAdded>Todas las zonas de todos los mapas ya están en la lista de zonas seguras.</Abysmal.Security.Zone.Manager.SafeZoneAllAdded>
+  <Abysmal.Security.Zone.Manager.SafeZoneMax>La lista de zonas seguras está llena (5 zonas).</Abysmal.Security.Zone.Manager.SafeZoneMax>
+  <Abysmal.Security.Zone.Manager.SafeZoneNameLine>Nombre guardado: {0}</Abysmal.Security.Zone.Manager.SafeZoneNameLine>
+  <Abysmal.Security.Zone.Manager.SafeZoneSaveFailed>No se pudo guardar la lista de zonas seguras.</Abysmal.Security.Zone.Manager.SafeZoneSaveFailed>
+  <Abysmal.Security.Zone.Manager.SafeZoneScopeGlobalDefault>Editando: configuración compartida (usada por todos los mapas vinculados).</Abysmal.Security.Zone.Manager.SafeZoneScopeGlobalDefault>
+  <Abysmal.Security.Zone.Manager.SafeZoneScopeInherited>Ningún mapa seleccionado: las ediciones de zonas seguras no están disponibles.</Abysmal.Security.Zone.Manager.SafeZoneScopeInherited>
+  <Abysmal.Security.Zone.Manager.SafeZoneScopeMapOverride>Editando: configuración única de este mapa (aislada en este mapa).</Abysmal.Security.Zone.Manager.SafeZoneScopeMapOverride>
+  <Abysmal.Security.Zone.Manager.SafeZonesDefaultLabel>Zonas seguras: {0}</Abysmal.Security.Zone.Manager.SafeZonesDefaultLabel>
+  <Abysmal.Security.Zone.Manager.SafeZonesResetAll>Restablecer todo</Abysmal.Security.Zone.Manager.SafeZonesResetAll>
+  <Abysmal.Security.Zone.Manager.SafeZonesResetAllArmed>Haz clic de nuevo en la misma opción de restablecer en 5 segundos para restablecer todas las anulaciones de mapas y colonos.</Abysmal.Security.Zone.Manager.SafeZonesResetAllArmed>
+  <Abysmal.Security.Zone.Manager.SafeZonesResetAllConfirm>Confirmar restablecer todo</Abysmal.Security.Zone.Manager.SafeZonesResetAllConfirm>
+  <Abysmal.Security.Zone.Manager.SafeZonesResetDone>Se restablecieron {0} anulación(es) de zonas seguras a la configuración compartida.</Abysmal.Security.Zone.Manager.SafeZonesResetDone>
+  <Abysmal.Security.Zone.Manager.SafeZonesResetMaps>Restablecer todas las anulaciones de mapa</Abysmal.Security.Zone.Manager.SafeZonesResetMaps>
+  <Abysmal.Security.Zone.Manager.SafeZonesResetMapsArmed>Haz clic de nuevo en la misma opción de restablecer en 5 segundos para restablecer todas las anulaciones de mapa.</Abysmal.Security.Zone.Manager.SafeZonesResetMapsArmed>
+  <Abysmal.Security.Zone.Manager.SafeZonesResetMapsConfirm>Confirmar restablecer todas las anulaciones de mapa</Abysmal.Security.Zone.Manager.SafeZonesResetMapsConfirm>
+  <Abysmal.Security.Zone.Manager.SafeZonesResetPawnMap>Restablecer anulaciones de colonos en este mapa</Abysmal.Security.Zone.Manager.SafeZonesResetPawnMap>
+  <Abysmal.Security.Zone.Manager.SafeZonesResetPawnMapArmed>Haz clic de nuevo en la misma opción de restablecer en 5 segundos para restablecer todas las anulaciones de cada colono en este mapa.</Abysmal.Security.Zone.Manager.SafeZonesResetPawnMapArmed>
+  <Abysmal.Security.Zone.Manager.SafeZonesResetPawnMapConfirm>Confirmar restablecer anulaciones de colonos en este mapa</Abysmal.Security.Zone.Manager.SafeZonesResetPawnMapConfirm>
+  <Abysmal.Security.Zone.Manager.SafeZonesResetPawns>Restablecer todas las anulaciones de colonos</Abysmal.Security.Zone.Manager.SafeZonesResetPawns>
+  <Abysmal.Security.Zone.Manager.SafeZonesResetPawnsArmed>Haz clic de nuevo en la misma opción de restablecer en 5 segundos para restablecer todas las anulaciones de colonos en todos los mapas.</Abysmal.Security.Zone.Manager.SafeZonesResetPawnsArmed>
+  <Abysmal.Security.Zone.Manager.SafeZonesResetPawnsConfirm>Confirmar restablecer todas las anulaciones de colonos</Abysmal.Security.Zone.Manager.SafeZonesResetPawnsConfirm>
+  <Abysmal.Security.Zone.Manager.SafeZonesSwitchOff>No</Abysmal.Security.Zone.Manager.SafeZonesSwitchOff>
+  <Abysmal.Security.Zone.Manager.SafeZonesSwitchOn>Sí</Abysmal.Security.Zone.Manager.SafeZonesSwitchOn>
+  <Abysmal.Security.Zone.Manager.SafeZonesSwitchTip>Edita el activado predeterminado compartido que usan todos los mapas vinculados y colonos (mapa del panel actual: {0}). Sí: los mapas vinculados y colonos usan zonas seguras. No: pausan evaluaciones, disparadores y restauraciones sin borrar las listas de zonas. Las anulaciones explícitas por mapa y por colono conservan su valor.</Abysmal.Security.Zone.Manager.SafeZonesSwitchTip>
+  <Abysmal.Security.Zone.Manager.SafeZonesSwitchTipMap>Edita el activado predeterminado único de {0}. Sí: los colonos que heredan en este mapa usan zonas seguras. No: pausan evaluaciones, disparadores y restauraciones sin borrar las listas de zonas. Las anulaciones explícitas por colono conservan su valor.</Abysmal.Security.Zone.Manager.SafeZonesSwitchTipMap>
+  <Abysmal.Security.Zone.Manager.SafeZoneStateMissingZone>Zona ausente: no existe un área llamada "{0}" en este mapa.</Abysmal.Security.Zone.Manager.SafeZoneStateMissingZone>
+  <Abysmal.Security.Zone.Manager.SafeZoneStateNoSpace>El área de "{0}" en este mapa no tiene celdas (sin espacio).</Abysmal.Security.Zone.Manager.SafeZoneStateNoSpace>
+  <Abysmal.Security.Zone.Manager.SafeZoneStateOk>El área "{0}" existe en este mapa ({1} celda(s)); entrada de la lista correcta.</Abysmal.Security.Zone.Manager.SafeZoneStateOk>
+  <Abysmal.Security.Zone.Manager.SafeZoneStateTip>Predeterminado = el área existe en este mapa. Rojo = no existe un área con este nombre en este mapa.</Abysmal.Security.Zone.Manager.SafeZoneStateTip>
+  <Abysmal.Security.Zone.Manager.SafeZonesTip>Lista de zonas seguras del mapa seleccionado (hasta 5). Los mapas vinculados usan la configuración compartida: las ediciones cambian la lista y el activado compartidos de todos los mapas vinculados. Desvincula este mapa (único) para aislar las ediciones en este mapa. Cuando la zona actual deja de ser segura, los colonos libres no reclutados pasan a la mejor zona segura. Los empates favorecen más comida, después más comodidad y luego este orden.</Abysmal.Security.Zone.Manager.SafeZonesTip>
+  <Abysmal.Security.Zone.Manager.SafeZonesTitle>Zonas seguras</Abysmal.Security.Zone.Manager.SafeZonesTitle>
+  <Abysmal.Security.Zone.Manager.ScopeDisableOverride>Vincular este mapa a la configuración compartida</Abysmal.Security.Zone.Manager.ScopeDisableOverride>
+  <Abysmal.Security.Zone.Manager.ScopeEnableOverride>Desvincular este mapa (único para este mapa)</Abysmal.Security.Zone.Manager.ScopeEnableOverride>
+  <Abysmal.Security.Zone.Manager.ScopeNoMapOption>Ningún mapa seleccionado</Abysmal.Security.Zone.Manager.ScopeNoMapOption>
+  <Abysmal.Security.Zone.Manager.ScopeOverride>Único para este mapa</Abysmal.Security.Zone.Manager.ScopeOverride>
+  <Abysmal.Security.Zone.Manager.ScopeOverrideTip>Único para este mapa: este mapa usa su propia lista de zonas seguras y activado; las ediciones quedan aisladas. Haz clic para abrir el selector de ámbito y volver a vincularlo a la configuración compartida o restablecer anulaciones.</Abysmal.Security.Zone.Manager.ScopeOverrideTip>
+  <Abysmal.Security.Zone.Manager.ScopePickerResetTip>Requiere un segundo clic en 5 segundos para confirmar.</Abysmal.Security.Zone.Manager.ScopePickerResetTip>
+  <Abysmal.Security.Zone.Manager.ScopePickerTitle>Ámbito de zonas seguras</Abysmal.Security.Zone.Manager.ScopePickerTitle>
+  <Abysmal.Security.Zone.Manager.ScopeResetDisabledTip>No hay nada que restablecer.</Abysmal.Security.Zone.Manager.ScopeResetDisabledTip>
+  <Abysmal.Security.Zone.Manager.ScopeShared>Compartido</Abysmal.Security.Zone.Manager.ScopeShared>
+  <Abysmal.Security.Zone.Manager.ScopeSharedTip>Compartido (vinculado): este mapa usa la lista de zonas seguras y el activado compartidos; las ediciones cambian la configuración compartida de todos los mapas vinculados. Haz clic para abrir el selector de ámbito y desvincular este mapa o restablecer anulaciones.</Abysmal.Security.Zone.Manager.ScopeSharedTip>
+  <Abysmal.Security.Zone.Manager.ScopeUnavailable>Sin mapa</Abysmal.Security.Zone.Manager.ScopeUnavailable>
+  <Abysmal.Security.Zone.Manager.Title>Gestor de zonas</Abysmal.Security.Zone.Manager.Title>
+  <Abysmal.Security.Zone.SafeZoneCandidateMapsTip>Mapas con esta zona:</Abysmal.Security.Zone.SafeZoneCandidateMapsTip>
+  <Abysmal.Security.Zone.SafeZoneCandidatePickerTitle>Añadir zona segura</Abysmal.Security.Zone.SafeZoneCandidatePickerTitle>
+  <Abysmal.Security.Zone.SafeZoneCandidateSearchTip>Busca zonas seguras por nombre o mapa.</Abysmal.Security.Zone.SafeZoneCandidateSearchTip>
+  <Abysmal.Security.Zone.SafeZones.DragTip>Arrastra con el botón izquierdo para reordenar; clic derecho para quitar.</Abysmal.Security.Zone.SafeZones.DragTip>
+  <Abysmal.Security.Zone.SafeZones.Home>Hogar</Abysmal.Security.Zone.SafeZones.Home>
+  <Abysmal.Security.Zone.SafeZones.HomeTip>Hogar es el área de hogar del mapa; quitarlo deja la lista vacía hasta que añadas otra zona.</Abysmal.Security.Zone.SafeZones.HomeTip>
+  <Abysmal.Security.Zone.SelectMapTip>Elige el mapa cuyas zonas quieres gestionar.</Abysmal.Security.Zone.SelectMapTip>
   <Abysmal.Security.ModName>Seguridad Abysmal</Abysmal.Security.ModName>
 </LanguageData>
