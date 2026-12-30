@@ -84,6 +84,43 @@ namespace Abysmal.Security.Data
             }
         }
 
+        public PawnSafeZoneRecord? GetEntry(Pawn? pawn)
+        {
+            if (pawn == null || entries == null)
+            {
+                return null;
+            }
+            for (int i = 0; i < entries.Count; i++)
+            {
+                PawnSafeZoneRecord? entry = entries[i];
+                if (entry != null && entry.pawn == pawn)
+                {
+                    return entry;
+                }
+            }
+            return null;
+        }
+
+        public PawnSafeZoneRecord? GetOrCreateEntry(Pawn? pawn)
+        {
+            if (pawn == null)
+            {
+                return null;
+            }
+            PawnSafeZoneRecord? entry = GetEntry(pawn);
+            if (entry == null)
+            {
+                entry = new PawnSafeZoneRecord { pawn = pawn, pawnId = pawn.GetUniqueLoadID() };
+                if (entries == null)
+                {
+                    entries = new List<PawnSafeZoneRecord>();
+                }
+                entries.Add(entry);
+            }
+            entry.Normalize();
+            return entry;
+        }
+
         /// <summary>
         /// Returns the live component, creating one if the game did not auto-register it.
         /// Returns null only when no game is loaded or creation fails.
