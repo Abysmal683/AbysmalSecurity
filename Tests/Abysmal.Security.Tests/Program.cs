@@ -40,6 +40,9 @@ namespace Abysmal.Security.Tests
             Run("Contract: no Security main tab and no normal-zone dialog ports", TestContractSecurityUiNoMainTabOrNormalZonePort);
             Run("Contract: settings entry opens safe-zone dialog and tracks module switch", TestContractSecuritySettingsEntryOpensDialogAndUsesModuleSwitch);
             Run("Contract: UI localization keys exist in all languages and none are unused", TestContractSecurityUiLocalizationParityAndUnusedKeys);
+            Run("Contract: safe-zone consumer API exposes the stable public surface", TestContractSafeZoneConsumerApiSurface);
+            Run("Contract: safe-zone consumer API documents and guards null and unavailable inputs", TestContractSafeZoneConsumerApiDocumentationAndGuards);
+            Run("Contract: safe-zone consumer API delegates to store, service, triggers and event", TestContractSafeZoneConsumerApiDelegation);
             Run("Switches: nodes default enabled", TestSwitchesDefaultEnabled);
             Run("Switches: disable cascades dependents first", TestSwitchesDisableCascadesDependentsFirst);
             Run("Switches: disabling already-disabled node is a no-op", TestSwitchesDisableAlreadyDisabledIsNoOp);
@@ -591,6 +594,7 @@ namespace Abysmal.Security.Tests
             "Data/SafeZoneDataRules.cs",
             "Services/SafeZoneStore.cs",
             "Services/SafeZoneApi.cs",
+            "Services/SafeZoneConsumerApi.cs",
             "Services/SafeZoneAssignmentService.cs",
             "Services/SafeZoneService.cs",
             "Services/SafeZoneService.Resolution.cs",
@@ -1237,6 +1241,182 @@ namespace Abysmal.Security.Tests
                     Assert(codeKeys.Contains(key),
                         language + " has unused localization key " + key);
                 }
+            }
+        }
+
+        private static string DocBlockBefore(string source, string memberPattern)
+        {
+            string normalized = source.Replace("\r\n", "\n");
+            Match match = Regex.Match(normalized,
+                @"((?:[ \t]*///[^\n]*\n)+)[ \t]*" + memberPattern);
+            return match.Success ? match.Groups[1].Value : "";
+        }
+
+        private static void TestContractSafeZoneConsumerApiSurface()
+        {
+            string raw = ReadSecurityRuntimeFile("Services/SafeZoneConsumerApi.cs");
+            string api = StripComments(raw);
+            Assert(MatchesSourcePattern(api, @"namespace\s+Abysmal\.Security\.Services\b"),
+                "SafeZoneConsumerApi must live in Abysmal.Security.Services");
+            Assert(MatchesSourcePattern(api, @"\bpublic\s+static\s+class\s+SafeZoneConsumerApi\b"),
+                "SafeZoneConsumerApi must be a public static class");
+            Assert(MatchesSourcePattern(api,
+                    @"\bpublic\s+const\s+string\s+OwnerPackageId\s*=\s*""Abysmal683\.AbysmalSecurity""\s*;"),
+                "SafeZoneConsumerApi must expose OwnerPackageId Abysmal683.AbysmalSecurity");
+            Assert(MatchesSourcePattern(api, @"\bpublic\s+static\s+bool\s+IsAvailable\s*\{"),
+                "SafeZoneConsumerApi must expose IsAvailable property");
+            Assert(MatchesSourcePattern(api, @"\bpublic\s+static\s+bool\s+IsAuthoritativeOwner\s*\{"),
+                "SafeZoneConsumerApi must expose IsAuthoritativeOwner marker");
+
+            Assert(MatchesSourcePattern(api, @"\bpublic\s+enum\s+SafeZoneLayer\b"),
+                "SafeZoneConsumerApi must declare SafeZoneLayer");
+            foreach (string layer in new[] { "GlobalSharedDefault", "MapOverride", "PawnOwnOverride" })
+            {
+                Assert(MatchesSourcePattern(api, @"\b" + layer + @"\s*=\s*\d+"),
+                    "SafeZoneLayer must declare " + layer);
+            }
+            foreach (string dto in new[] { "SafeZoneEntry", "SafeZonePawnState", "SafeZoneMapState" })
+            {
+                Assert(MatchesSourcePattern(api, @"\bpublic\s+sealed\s+class\s+" + dto + @"\b"),
+                    "SafeZoneConsumerApi must declare public DTO " + dto);
+            }
+
+            foreach (string signature in new[]
+            {
+                @"public\s+static\s+SafeZonePawnState\?\s+GetPawnState\s*\(\s*Pawn\?\s+pawn\s*,\s*Map\?\s+map\s*\)",
+                @"public\s+static\s+SafeZoneMapState\?\s+GetMapState\s*\(\s*Map\?\s+map\s*\)",
+                @"public\s+static\s+bool\s+HasRestoreMemory\s*\(\s*Pawn\?\s+pawn\s*,\s*Map\?\s+map\s*\)",
+                @"public\s+static\s+List<string>\s+GetCandidateNames\s*\(\s*IEnumerable<string>\?\s+presentNames\s*=\s*null\s*\)",
+                @"public\s+static\s+bool\s+SetPawnOwnOverride\s*\(\s*Pawn\?\s+pawn\s*,\s*Map\?\s+map\s*,\s*bool\s+own\s*\)",
+                @"public\s+static\s+bool\s+SetPawnOwnNames\s*\(\s*Pawn\?\s+pawn\s*,\s*Map\?\s+map\s*,\s*IEnumerable<string>\?\s+names\s*\)",
+                @"public\s+static\s+bool\s+ClearPawnOwnNames\s*\(\s*Pawn\?\s+pawn\s*,\s*Map\?\s+map\s*\)",
+                @"public\s+static\s+bool\s+SetPawnEnabledOverride\s*\(\s*Pawn\?\s+pawn\s*,\s*Map\?\s+map\s*,\s*bool\s+enabled\s*\)",
+                @"public\s+static\s+bool\s+ClearPawnEnabledOverride\s*\(\s*Pawn\?\s+pawn\s*,\s*Map\?\s+map\s*\)",
+                @"public\s+static\s+bool\s+ResetPawnOverridesOnMap\s*\(\s*Pawn\?\s+pawn\s*,\s*Map\?\s+map\s*\)",
+                @"public\s+static\s+bool\s+ResetPawnOverrides\s*\(\s*Pawn\?\s+pawn\s*\)",
+                @"public\s+static\s+int\s+ResetAllOverrides\s*\(\s*\)",
+                @"public\s+static\s+int\s+ResetAllPawnOverrides\s*\(\s*\)",
+                @"public\s+static\s+int\s+ResetAllMapOverrides\s*\(\s*\)",
+                @"public\s+static\s+int\s+ResetAllPawnOverridesOnMap\s*\(\s*Map\?\s+map\s*\)"
+            })
+            {
+                Assert(MatchesSourcePattern(api, signature),
+                    "SafeZoneConsumerApi is missing contract signature: " + signature);
+            }
+
+            Assert(!MatchesSourcePattern(api, @"\binterface\s+\w+"),
+                "SafeZoneConsumerApi must not introduce an interface dependency");
+            Assert(!MatchesSourcePattern(api,
+                    @"public\s+[^\n]*\b(PawnSafeZoneRecord|PawnSafeZoneList|SafeZoneMapOverride|AbysmalSecurityGameComponent|PawnSafeZoneMemory)\b"),
+                "SafeZoneConsumerApi must not expose internal store types");
+            foreach (string forbidden in new[]
+            {
+                "AbysmalOrderedWork", "Abysmal.OrderedWork", "Abysmal Ordered Work",
+                "HarmonyLib", "brrainz.harmony", "PawnWorkOrder"
+            })
+            {
+                Assert(!raw.Contains(forbidden, StringComparison.Ordinal),
+                    "SafeZoneConsumerApi must not contain token " + forbidden);
+            }
+            string apiEvent = StripComments(ReadSecurityRuntimeFile("Services/SafeZoneApi.cs"));
+            Assert(!MatchesSourcePattern(apiEvent, @"\bNormalZone\b")
+                    && !apiEvent.Contains("AssignNormalZoneToAllPawns", StringComparison.Ordinal),
+                "SafeZoneApi must still have no normal-zone methods");
+            Assert(!MatchesSourcePattern(api, @"\bNormalZone\b"),
+                "SafeZoneConsumerApi must not expose normal-zone methods");
+        }
+
+        private static void TestContractSafeZoneConsumerApiDocumentationAndGuards()
+        {
+            string raw = ReadSecurityRuntimeFile("Services/SafeZoneConsumerApi.cs");
+            string api = StripComments(raw);
+            Assert(MatchesSourcePattern(api, @"!IsAvailable"),
+                "SafeZoneConsumerApi must guard module availability through !IsAvailable");
+            Assert(MatchesSourcePattern(api, @"\bpawn\s*==\s*null") 
+                    && MatchesSourcePattern(api, @"\bmap\s*==\s*null"),
+                "SafeZoneConsumerApi must guard null pawn and map inputs");
+            Assert(MatchesSourcePattern(api, @"\btry\b") && MatchesSourcePattern(api, @"\bcatch\s*\(\s*Exception"),
+                "SafeZoneConsumerApi must wrap calls in a no-throw boundary");
+            Assert(api.Contains("AbysmalSecurityLog.ErrorOnce", StringComparison.Ordinal),
+                "SafeZoneConsumerApi must report swallowed exceptions through AbysmalSecurityLog");
+            Assert(MatchesSourcePattern(api, @"\bSafeZoneFeatureRules\.IsSafeZoneFeatureEnabled\b"),
+                "SafeZoneConsumerApi availability must use Core SafeZoneFeatureRules");
+            Assert(MatchesSourcePattern(api, @"\bSafeZoneModuleSwitchEnabled\b"),
+                "SafeZoneConsumerApi availability must honour the module switch");
+
+            Dictionary<string, string[]> expectations = new Dictionary<string, string[]>
+            {
+                { "IsAvailable", new[] { "unavailable", "soft", "optional", "no hard dependency" } },
+                { "IsAuthoritativeOwner", new[] { "unavailable", "soft", "optional", "no hard dependency" } },
+                { "GetPawnState", new[] { "Returns null", "unavailable", "null", "soft", "optional", "no hard dependency" } },
+                { "GetMapState", new[] { "Returns null", "unavailable", "null", "soft", "optional", "no hard dependency" } },
+                { "HasRestoreMemory", new[] { "false", "unavailable", "null", "soft", "optional", "no hard dependency" } },
+                { "GetCandidateNames", new[] { "empty", "unavailable", "null", "soft", "optional", "no hard dependency" } },
+                { "SetPawnOwnOverride", new[] { "false", "no-op", "unavailable", "null", "soft", "optional", "no hard dependency" } },
+                { "SetPawnOwnNames", new[] { "false", "unavailable", "null", "soft", "optional", "no hard dependency" } },
+                { "ClearPawnOwnNames", new[] { "false", "no-op", "unavailable", "null", "soft", "optional", "no hard dependency" } },
+                { "SetPawnEnabledOverride", new[] { "false", "no-op", "unavailable", "null", "soft", "optional", "no hard dependency" } },
+                { "ClearPawnEnabledOverride", new[] { "false", "no-op", "unavailable", "null", "soft", "optional", "no hard dependency" } },
+                { "ResetPawnOverridesOnMap", new[] { "false", "no-op", "unavailable", "null", "soft", "optional", "no hard dependency" } },
+                { "ResetPawnOverrides", new[] { "false", "no-op", "unavailable", "null", "soft", "optional", "no hard dependency" } },
+                { "ResetAllOverrides", new[] { "0", "unavailable", "null", "soft", "optional", "no hard dependency" } },
+                { "ResetAllPawnOverrides", new[] { "0", "unavailable", "null", "soft", "optional", "no hard dependency" } },
+                { "ResetAllMapOverrides", new[] { "0", "unavailable", "null", "soft", "optional", "no hard dependency" } },
+                { "ResetAllPawnOverridesOnMap", new[] { "0", "no-op", "unavailable", "null", "soft", "optional", "no hard dependency" } }
+            };
+            foreach (KeyValuePair<string, string[]> expectation in expectations)
+            {
+                string block = DocBlockBefore(raw,
+                    @"public\s+static\s+[^\n]+?\b" + expectation.Key + @"\s*(?:\(|\{)");
+                Assert(block.Length > 0,
+                    "SafeZoneConsumerApi member " + expectation.Key + " is missing XML documentation");
+                foreach (string token in expectation.Value)
+                {
+                    Assert(block.IndexOf(token, StringComparison.OrdinalIgnoreCase) >= 0,
+                        "SafeZoneConsumerApi " + expectation.Key + " documentation must mention '" + token + "'");
+                }
+            }
+        }
+
+        private static void TestContractSafeZoneConsumerApiDelegation()
+        {
+            string api = StripComments(ReadSecurityRuntimeFile("Services/SafeZoneConsumerApi.cs"));
+            foreach (string token in new[]
+            {
+                "SafeZoneStore.CopyEffectivePawnNames(",
+                "SafeZoneStore.CopyEffectivePawnEnabled(",
+                "SafeZoneStore.CopyEffectiveMapNames(",
+                "SafeZoneStore.CopyEffectiveMapEnabled(",
+                "SafeZoneStore.CopyPawnMapNames(",
+                "SafeZoneStore.FindPawnMapList(",
+                "SafeZoneStore.HasMapOverride(",
+                "SafeZoneStore.SetPawnMapMode(",
+                "SafeZoneStore.SavePawnMapNames(",
+                "SafeZoneStore.SavePawnMapEnabled(",
+                "SafeZoneAssignmentService.SafeZoneCandidates(",
+                "SafeZoneService.FindMemory(",
+                "SafeZoneService.ResetAllOverrides(",
+                "SafeZoneService.ResetAllPawnOverrides(",
+                "SafeZoneService.ResetAllMapOverrides(",
+                "SafeZoneService.ResetAllPawnOverridesOnMap(",
+                "SafeZoneService.ResetPawnOverridesOnMap(",
+                "SafeZoneService.ResetPawnOverrides(",
+                "SafeZoneApi.RaiseChanged(",
+                "SafeZoneTriggers.Notify("
+            })
+            {
+                Assert(api.Contains(token, StringComparison.Ordinal),
+                    "SafeZoneConsumerApi must delegate through " + token);
+            }
+            foreach (string forbidden in new[]
+            {
+                "new PawnSafeZoneList", "new PawnSafeZoneRecord", "new SafeZoneMapOverride",
+                "safeZoneMapLists", ".safeZoneNames", ".safeZoneMapOverrides",
+                "NormalizeNames(", "NormalizeEnabledOverride("
+            })
+            {
+                Assert(!api.Contains(forbidden, StringComparison.Ordinal),
+                    "SafeZoneConsumerApi must not duplicate store rules: " + forbidden);
             }
         }
 
