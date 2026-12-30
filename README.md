@@ -9,7 +9,7 @@ to Steam Workshop (no repository `<url>` in About.xml, no `PublishedFileId.txt`;
 GitHub repository now exists as source, see below). The workspace folder is
 `AbysmalSecurity` (renamed by the owner from `SecuritySuite`).
 
-Spec and task context: `odd/tasks/workspace-scaffold.md` (T1-T15, S1-S10).
+Spec and task context: `odd/tasks/workspace-scaffold.md` (T1-T16, S1-S10).
 
 ## Mod identity
 
@@ -43,7 +43,11 @@ the owner's go), then the prisoner/anomaly panel as an own Security tab with Wor
 and one-click locate; capture is a site arrest action requiring the target to be incapacitated or
 non-aggressive with transport only if someone is available (vanilla prison behaviour unchanged);
 combat complement stays undecided until Rules of Engagement 3809985752, Drafted AI 3546814024,
-AutoCombat 3677058122 and Drafted Auto-Combat 3546270076 are evaluated in detail; Prisoner
+AutoCombat 3677058122 and Drafted Auto-Combat 3546270076 are evaluated in detail (the combat area
+is being scoped against Rules of Engagement — analysis, overlap table and open questions in
+`odd/tasks/analysis-rules-of-engagement.md`: Security does not duplicate its
+stances/loadouts/squads/guards/bodyguards and value stays in zones/evacuation/orders plus
+prisoner/anomaly/dressing); Prisoner
 Management Panel 3523828989 is investigated feature-by-feature first before deciding
 own/complement/own+interop, leaning to an own panel plus optional interop.
 
@@ -98,6 +102,11 @@ clean-room (same rule as Abysmal Ordered Work). Licence notes are from the web c
   Don't Put Yourself in Danger!, I'm Trying To Save You!, Rules of Engagement, Drafted AI,
   AutoCombat, Avoid Friendly Fire. No licence stated for the newly listed mods in the review;
   Avoid Friendly Fire is GPL-3.0 as recorded above.
+- **Rules of Engagement** (asunib/AsuRim, Workshop 3809985752): combat/organisation overhaul of
+  player-controlled pawn AI (stances, loadouts, squads, guards, bodyguards). Credited for **ideas
+  only**; **no licence stated** (DLL only, no source); it recodes Run-and-Gun / Search-and-Destroy /
+  Dual-Wield functionality (plus Simple Sidearms/Guarding Pawns inspiration) and is **incompatible
+  with those mods**; analysis in `odd/tasks/analysis-rules-of-engagement.md`.
 
 ## Dependencies (S2)
 
