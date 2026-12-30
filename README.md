@@ -9,7 +9,7 @@ to Steam Workshop (no repository `<url>` in About.xml, no `PublishedFileId.txt`;
 GitHub repository now exists as source, see below). The workspace folder is
 `AbysmalSecurity` (renamed by the owner from `SecuritySuite`).
 
-Spec and task context: `odd/tasks/workspace-scaffold.md` (T1-T13, S1-S10).
+Spec and task context: `odd/tasks/workspace-scaffold.md` (T1-T14, S1-S10).
 
 ## Mod identity
 
@@ -27,18 +27,31 @@ Spec and task context: `odd/tasks/workspace-scaffold.md` (T1-T13, S1-S10).
 
 ## Scope source of truth (S3)
 
-Per the owner's recorded scope decisions (`odd/tasks/scope-discussion.md`) and the owner's answers
-to the six assessment questions (`odd/tasks/scope-assessment.md` "Owner decisions on this
-assessment"), v1 is **the whole safe-zone module**: safe zones + logical threat detection +
-trigger/response config + API. Save migration is a **clean break**. The defend-zone assigner is
-**later, not v1** (re-evaluate after extraction phases 2-4 and the T1 research). The first
-Security panel is the **extracted safe-zone dialog section + candidate/scope pickers, opened from
-Security ModSettings** (option B); revisit an own Security tab only when a second Security module
-is approved. There are **no hard cross-mod dependencies**, and APIs emerge only as each module is
-approved; **no adapter before v1** (adapters only when the relevant module is approved). Credits
-live in a README section only (no in-game credits screen), with a clean-room/no-code rule; the
-local S&D Continued `Source/` stays unread. Normal zones and hunting stay in Abysmal Ordered Work.
-**No legacy maintenance before publishing**; performance first with safe reading methods.
+Per the owner's new-day re-scoping message (`odd/tasks/workspace-scaffold.md` L13) and the proposal
+`odd/tasks/scope-prisoners-and-areas.md`, the mod objective is to improve the **interface and
+logic without adding new objects, structures or entities**, complementing vanilla without breaking
+it: a control/interface/logic layer over existing vanilla systems plus optional compatibility
+adapters, not new buildings, items, pawns or world objects. Areas under investigation: **prisoners**
+(everything about them), **anomalies** (in the same panel, adapted except feeding), **autonomous
+zones for defense and evacuation**, **dressing pawns via APIs** and **complementing mods for better
+combat behaviour**. Explicit exclusions: **slaves** are not in the prisoner/anomaly category
+(colonist-equivalents who can rebel but are controllable); **medical/hospital extras only with
+AbysmalMedicine**; no new structures/objects/entities. The new-areas scope definition and the local
++ Steam mods review are a **proposal awaiting owner decisions** (Q1-Q6 in
+`odd/tasks/scope-prisoners-and-areas.md`); the order of the first cut is open (Q1).
+
+The earlier recorded decisions (`odd/tasks/scope-discussion.md`, `odd/tasks/scope-assessment.md`
+"Owner decisions on this assessment") still apply: v1 starts from **the whole safe-zone module**
+(safe zones + logical threat detection + trigger/response config + API), with the ready extraction
+task `odd/tasks/safe-zone-extraction.md` (not started); normal zones and hunting stay in Abysmal
+Ordered Work; save migration is a **clean break**; the defend-zone assigner is **later**; the first
+safe-zone panel is the **extracted safe-zone dialog section + candidate/scope pickers, opened from
+Security ModSettings** (option B), revisit an own Security tab only when a second Security module
+is approved; **no hard cross-mod dependencies**, APIs emerge only as each module is approved (**no
+adapter before v1**); credits live in a README section only with a clean-room/no-code rule and the
+local S&D Continued `Source/` stays unread; performance and safe reading methods always first; no
+legacy maintenance before publishing; alerts / combat response / guard-patrol stay out of v1 until
+a later explicit owner decision.
 
 The function-ownership evaluation (own feature / external mod / out of scope), existing-mods
 evaluation (licence evidence and clean-room rules), defend-zone viability and first-panel
@@ -73,6 +86,11 @@ clean-room (same rule as Abysmal Ordered Work). Licence notes are from the web c
   Workshop): shoot-while-moving and tactical mobility. No licence stated.
 - **Avoid Friendly Fire** (falconne, Workshop 1134165362; 1.6 port 3532871145): targeting safety.
   GPL-3.0 — ideas only, cannot be code-reused in a non-GPL mod.
+- Additional related mods reviewed for the new areas (credits for ideas only): Prisoner Management
+  Panel, Prison Labor, Prison Expanded, Arrest Here, Colony Manager overview tab, Amazing Areas,
+  Don't Put Yourself in Danger!, I'm Trying To Save You!, Rules of Engagement, Drafted AI,
+  AutoCombat, Avoid Friendly Fire. No licence stated for the newly listed mods in the review;
+  Avoid Friendly Fire is GPL-3.0 as recorded above.
 
 ## Dependencies (S2)
 
@@ -158,15 +176,18 @@ Run from the workspace root:
 
 ## Blocked / next steps (S9)
 
-The next step is the **safe-zone extraction cut** (phases 2-4 of the extraction plan); its
-ready-to-run task document is `odd/tasks/safe-zone-extraction.md`, and it starts **on the owner's
-go** (the owner set the order: extraction first, other scope evaluations come after). The scope
-assessment decisions are recorded in `odd/tasks/scope-assessment.md` (function-ownership
-evaluation, first panel choice, existing-mods evaluation, defend-zone viability, plus the owner's
-answers). Any key change needs owner approval before continuing; notify session `01a26103` when
-the safe-zone cut starts. Save migration is settled as a clean break and the extraction phase
-order is accepted with that key-change approval condition. The scaffold, mod identity and GitHub
-backup are done. No safe-zone or gameplay code is copied until that go.
+Next: the owner answers the new-areas open questions **Q1-Q6** in
+`odd/tasks/scope-prisoners-and-areas.md` — first of all **Q1** (order/first cut: safe-zone
+extraction first vs prisoner/anomaly panel first vs parallel bounded slices). The **safe-zone
+extraction cut** (phases 2-4 of the extraction plan) remains ready as
+`odd/tasks/safe-zone-extraction.md` and starts **on the owner's go**; nothing is extracted, copied
+or ported yet. The scope assessment decisions are recorded in `odd/tasks/scope-assessment.md`
+(function-ownership evaluation, first panel choice, existing-mods evaluation, defend-zone
+viability, plus the owner's answers). Any key change needs owner approval before continuing;
+notify session `01a26103` when the safe-zone cut starts. Save migration is settled as a clean
+break and the extraction phase order is accepted with that key-change approval condition. The
+scaffold, mod identity and GitHub backup are done. No safe-zone or gameplay code is copied until
+the owner's go.
 
 ## Ideas and open questions (not committed v1 scope)
 
