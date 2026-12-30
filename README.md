@@ -9,7 +9,7 @@ to Steam Workshop (no repository `<url>` in About.xml, no `PublishedFileId.txt`;
 GitHub repository now exists as source, see below). The workspace folder is
 `AbysmalSecurity` (renamed by the owner from `SecuritySuite`).
 
-Spec and task context: `odd/tasks/workspace-scaffold.md` (T1-T21, S1-S10).
+Spec and task context: `odd/tasks/workspace-scaffold.md` (T1-T22, S1-S10).
 
 ## Mod identity
 
@@ -204,19 +204,27 @@ Run from the workspace root:
 Next: the **safe-zone extraction cut** (`odd/tasks/safe-zone-extraction.md`, phases 2-4 of the
 extraction plan) is **in progress** (started on the owner's go): **E0** (pure module/function switch
 graph, requirement E-S11, `Source/Abysmal.Security.Core/ModuleSwitches.cs` + 13 pure tests) is
-**done** (`152d24d`) and **E1** (pure safe-zone Core rules + tests: all `SafeZoneRules` partial
-files + `SafeZoneBindings.cs` + `SafeZoneFeatureRules.cs` + `SafeZoneSwitches.cs`; runner 77 tests:
-5 contract, 13 switch graph, 59 safe-zone) is **done** (`33c0523` slice 1/3, `df7bca6` slice 2/3,
-`f7cba26` slice 3/3). **Next: E2 runtime/persistence (clean break).** Task range T1-T21. Tasks
-expand as development proceeds. Only the pure Core rules and switch graph are extracted so far;
-runtime/persistence, UI, localization and the Ordered Work strip are still pending. The scope
-assessment decisions are recorded
-in `odd/tasks/scope-assessment.md` (function-ownership evaluation, first panel choice,
-existing-mods evaluation, defend-zone viability, plus the owner's answers) and the prisoner/anomaly
-panel questions Q1-Q7 are answered in `odd/tasks/scope-prisoners-and-areas.md`. Any key change
-needs owner approval before continuing; peer session `01a26103` is notified at cut start. Save
-migration is settled as a clean break and the extraction phase order is accepted with that
-key-change approval condition. The scaffold, mod identity and GitHub backup are done.
+**done** (`152d24d`); **E1** (pure safe-zone Core rules + tests: all `SafeZoneRules` partial files
++ `SafeZoneBindings.cs` + `SafeZoneFeatureRules.cs` + `SafeZoneSwitches.cs`) is **done**
+(`33c0523` slice 1/3, `df7bca6` slice 2/3, `f7cba26` slice 3/3); and **E2** (runtime/persistence
+with clean break: `AbysmalSecurityMod`/settings/log, own save models +
+`AbysmalSecurityGameComponent`, `SafeZoneStore`, `SafeZoneApi`, `SafeZoneAssignmentService`,
+evaluation/resolution, lifecycle/triggers; owner approved the E2 KEY-CHANGE gate for the
+separation: no Security -> Abysmal Ordered Work reference, normal-zone hooks decoupled,
+`SafeZoneApi` drops the normal-zone methods) is **complete** (`81f9cdc`, `bac1a8d`, `a501635`).
+Runner: 91 tests (counted from `Run("` lines). Security runtime is compile-verified
+(`scripts/verify.ps1`) and contract-tested, but **not runtime-validated in-game** (no RimWorld
+execution harness). Abysmal Ordered Work is untouched; the strip is a separate key-change task.
+**Next: E3 UI + ModSettings** (extracted safe-zone dialog section + candidate/scope pickers, no
+main tab yet), then E4 localization (`~88` keys), E5 strip from Abysmal Ordered Work (needs owner
+key-change approval) and E7 verify both mods. Task range T1-T22. Tasks expand as development
+proceeds. The scope assessment decisions are recorded in `odd/tasks/scope-assessment.md`
+(function-ownership evaluation, first panel choice, existing-mods evaluation, defend-zone
+viability, plus the owner's answers) and the prisoner/anomaly panel questions Q1-Q7 are answered in
+`odd/tasks/scope-prisoners-and-areas.md`. Any key change needs owner approval before continuing;
+peer session `01a26103` is notified at cut start. Save migration is settled as a clean break and
+the extraction phase order is accepted with that key-change approval condition. The scaffold, mod
+identity and GitHub backup are done.
 
 ## Ideas and open questions (not committed v1 scope)
 
