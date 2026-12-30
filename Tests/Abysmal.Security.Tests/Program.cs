@@ -30,6 +30,11 @@ namespace Abysmal.Security.Tests
             Run("Contract: slice-2 safe-zone service types and logging helpers", TestContractSecuritySafeZoneServiceRuntime);
             Run("Contract: slice-2 resolution decoupled from normal zones and Ordered Work", TestContractSecuritySafeZoneResolutionDecoupling);
             Run("Contract: slice-2 threat snapshot cache and no Tick entry point", TestContractSecuritySafeZoneThreatCacheAndNoTickInSlice2);
+            Run("Contract: slice-3 lifecycle decoupled from normal zones and Ordered Work", TestContractSecuritySafeZoneSlice3Lifecycle);
+            Run("Contract: slice-3 triggers facade notifies the service", TestContractSecuritySafeZoneSlice3Triggers);
+            Run("Contract: slice-3 SafeZoneApi exposes service forwarders and no normal-zone methods", TestContractSecuritySafeZoneSlice3Api);
+            Run("Contract: slice-3 component wires reset, triggers and 250-tick loop", TestContractSecuritySafeZoneSlice3Component);
+            Run("Contract: slice-3 runtime has no Ordered Work references or Harmony", TestContractSecuritySafeZoneSlice3NoCrossModOrHarmony);
             Run("Switches: nodes default enabled", TestSwitchesDefaultEnabled);
             Run("Switches: disable cascades dependents first", TestSwitchesDisableCascadesDependentsFirst);
             Run("Switches: disabling already-disabled node is a no-op", TestSwitchesDisableAlreadyDisabledIsNoOp);
@@ -583,7 +588,9 @@ namespace Abysmal.Security.Tests
             "Services/SafeZoneApi.cs",
             "Services/SafeZoneAssignmentService.cs",
             "Services/SafeZoneService.cs",
-            "Services/SafeZoneService.Resolution.cs"
+            "Services/SafeZoneService.Resolution.cs",
+            "Services/SafeZoneService.Lifecycle.cs",
+            "Services/SafeZoneTriggers.cs"
         };
 
         private static List<string> CollectSecurityRuntimeFiles()
@@ -904,6 +911,142 @@ namespace Abysmal.Security.Tests
                 "Slice 2 must not add a global per-tick map scan over Find.Maps");
             Assert(!MatchesSourcePattern(combined, @"\bHarmonyLib\b"),
                 "Slice-2 safe-zone service files must not use HarmonyLib");
+        }
+
+        private static void TestContractSecuritySafeZoneSlice3Lifecycle()
+        {
+            string lifecycle = StripComments(ReadSecurityRuntimeFile("Services/SafeZoneService.Lifecycle.cs"));
+            Assert(MatchesSourcePattern(lifecycle, @"namespace\s+Abysmal\.Security\.Services\b"),
+                "SafeZoneService.Lifecycle must live in Abysmal.Security.Services");
+            Assert(MatchesSourcePattern(lifecycle, @"\bpartial\s+class\s+SafeZoneService\b"),
+                "SafeZoneService.Lifecycle must extend the partial service class");
+            foreach (string member in new[]
+            {
+                "Reset", "ReconcileFeatureState", "ReleaseActiveSafeZones",
+                "ReleaseManagedRestrictionsForSaveCleanup", "Tick", "HandleTrigger",
+                "Evaluate", "ApplySafeZone", "EffectiveKeys", "EntryHasPawnOverrides",
+                "ProcessMap", "PruneSafeZoneMemories", "DetectDraftChange",
+                "ComputeMapSignature", "GetThreatState"
+            })
+            {
+                Assert(MatchesSourcePattern(lifecycle, @"\b" + member + @"\s*\("),
+                    "SafeZoneService.Lifecycle must keep " + member);
+            }
+            Assert(MatchesSourcePattern(lifecycle, @"\bSaveCleanupRestrictionAction\b"),
+                "Lifecycle must keep the local SaveCleanupRestrictionAction rule");
+            Assert(MatchesSourcePattern(lifecycle,
+                    @"\bSafeZoneFeatureRules\.ShouldReleaseSafeZoneRestriction\b"),
+                "Feature-state reconciliation must use Core SafeZoneFeatureRules");
+            Assert(MatchesSourcePattern(lifecycle,
+                    @"\bAbysmalSecuritySettings\.SafeZoneFeatureEnabled\b"),
+                "Feature-state reconciliation must use Security's own SafeZoneFeatureEnabled setting");
+            foreach (string forbidden in new[]
+            {
+                "NormalZone", "ApplyEffectiveNormalZone", "RefreshEffectiveNormalZones",
+                "ResolveEffectiveNormalArea", "ResetNormalZoneOverrides",
+                "ResetNormalZoneOverrideForMap", "HasNormalZoneOverrides",
+                "ResolveEntryArea", "ZoneListEntry", "PolicyModels", "ZonePolicyRules",
+                "ZoneAssignmentService", "PawnWorkOrder", "HarmonyLib", "AbysmalOrderedWork"
+            })
+            {
+                Assert(!MatchesSourcePattern(lifecycle, @"\b" + forbidden + @"\b"),
+                    "Slice-3 lifecycle must not reference normal-zone or Ordered Work symbol "
+                        + forbidden);
+            }
+            Assert(!lifecycle.Contains("Abysmal Ordered Work", StringComparison.Ordinal),
+                "Slice-3 lifecycle must not mention Abysmal Ordered Work");
+            Assert(!lifecycle.Contains("Abysmal.OrderedWork", StringComparison.Ordinal),
+                "Slice-3 lifecycle must not use the Ordered Work namespace");
+        }
+
+        private static void TestContractSecuritySafeZoneSlice3Triggers()
+        {
+            string triggers = StripComments(ReadSecurityRuntimeFile("Services/SafeZoneTriggers.cs"));
+            Assert(MatchesSourcePattern(triggers, @"namespace\s+Abysmal\.Security\.Services\b"),
+                "SafeZoneTriggers must live in Abysmal.Security.Services");
+            Assert(MatchesSourcePattern(triggers, @"\bpublic\s+static\s+class\s+SafeZoneTriggers\b"),
+                "SafeZoneTriggers must be a public static facade");
+            Assert(MatchesSourcePattern(triggers,
+                    @"public\s+static\s+void\s+Notify\s*\(\s*SafeZoneTrigger\s+kind\s*,\s*Map\?\s+map\s*=\s*null\s*\)"),
+                "SafeZoneTriggers must expose Notify(SafeZoneTrigger, Map? = null)");
+            Assert(MatchesSourcePattern(triggers,
+                    @"SafeZoneService\.HandleTrigger\s*\(\s*kind\s*,\s*map\s*\)"),
+                "SafeZoneTriggers.Notify must forward to SafeZoneService.HandleTrigger");
+        }
+
+        private static void TestContractSecuritySafeZoneSlice3Api()
+        {
+            string api = StripComments(ReadSecurityRuntimeFile("Services/SafeZoneApi.cs"));
+            Assert(MatchesSourcePattern(api,
+                    @"public\s+static\s+SafeZoneEvaluation\?\s+Evaluate\s*\(\s*Pawn\?\s+pawn\s*,\s*bool\s+force\s*=\s*false\s*\)"),
+                "SafeZoneApi must expose Evaluate(Pawn?, bool = false)");
+            Assert(MatchesSourcePattern(api,
+                    @"public\s+static\s+bool\s+ApplySafeZone\s*\(\s*Pawn\?\s+pawn\s*\)"),
+                "SafeZoneApi must expose ApplySafeZone(Pawn?)");
+            Assert(MatchesSourcePattern(api,
+                    @"public\s+static\s+List<string>\s+EffectiveKeys\s*\(\s*Pawn\?\s+pawn\s*\)"),
+                "SafeZoneApi must expose EffectiveKeys(Pawn?)");
+            Assert(api.Contains("SafeZoneService.Evaluate(pawn, force)", StringComparison.Ordinal),
+                "SafeZoneApi.Evaluate must forward to SafeZoneService.Evaluate");
+            Assert(api.Contains("SafeZoneService.ApplySafeZone(pawn)", StringComparison.Ordinal),
+                "SafeZoneApi.ApplySafeZone must forward to SafeZoneService.ApplySafeZone");
+            Assert(api.Contains("SafeZoneService.EffectiveKeys(pawn)", StringComparison.Ordinal),
+                "SafeZoneApi.EffectiveKeys must forward to SafeZoneService.EffectiveKeys");
+            Assert(!MatchesSourcePattern(api, @"\bNormalZone\b"),
+                "SafeZoneApi must not expose normal-zone methods");
+            Assert(!api.Contains("AssignNormalZoneToAllPawns", StringComparison.Ordinal),
+                "SafeZoneApi must drop AssignNormalZoneToAllPawns");
+            Assert(!api.Contains("UnlinkMapAndAssignNormalZoneToAllPawns", StringComparison.Ordinal),
+                "SafeZoneApi must drop UnlinkMapAndAssignNormalZoneToAllPawns");
+        }
+
+        private static void TestContractSecuritySafeZoneSlice3Component()
+        {
+            string component = StripComments(ReadSecurityRuntimeFile("Data/AbysmalSecurityGameComponent.cs"));
+            Assert(MatchesSourcePattern(component, @"override\s+void\s+GameComponentTick\s*\(\s*\)"),
+                "Security game component must override GameComponentTick");
+            Assert(MatchesSourcePattern(component, @"TicksGame\s*%\s*250\s*==\s*0"),
+                "Security game component must gate its update loop on the 250-tick window");
+            Assert(MatchesSourcePattern(component, @"SafeZoneService\.Tick\s*\(\s*\)"),
+                "Security game component must call SafeZoneService.Tick");
+            Assert(Regex.Matches(component, @"SafeZoneService\.Reset\s*\(\s*\)").Count >= 3,
+                "Security game component must reset the service on construct, load and new game");
+            Assert(MatchesSourcePattern(component,
+                    @"override\s+void\s+LoadedGame\s*\(\s*\)[\s\S]*?SafeZoneTriggers\.Notify\s*\(\s*SafeZoneTrigger\.Load\s*,\s*null\s*\)"),
+                "LoadedGame must notify the Load trigger");
+            Assert(MatchesSourcePattern(component,
+                    @"override\s+void\s+StartedNewGame\s*\(\s*\)[\s\S]*?SafeZoneTriggers\.Notify\s*\(\s*SafeZoneTrigger\.Spawn\s*,\s*null\s*\)"),
+                "StartedNewGame must notify the Spawn trigger");
+            Assert(!MatchesSourcePattern(component, @"\bNormalZone\b"),
+                "Security game component must not reference normal-zone symbols");
+            Assert(!component.Contains("AbysmalOrderedWork", StringComparison.Ordinal),
+                "Security game component must not reference AbysmalOrderedWork");
+            Assert(!MatchesSourcePattern(component, @"\bHarmonyLib\b"),
+                "Security game component must not use HarmonyLib");
+        }
+
+        private static void TestContractSecuritySafeZoneSlice3NoCrossModOrHarmony()
+        {
+            foreach (string relative in new[]
+            {
+                "Services/SafeZoneService.Lifecycle.cs",
+                "Services/SafeZoneTriggers.cs",
+                "Services/SafeZoneApi.cs",
+                "Data/AbysmalSecurityGameComponent.cs"
+            })
+            {
+                string source = ReadSecurityRuntimeFile(relative);
+                Assert(!source.Contains("AbysmalOrderedWork", StringComparison.Ordinal),
+                    relative + " must not reference AbysmalOrderedWork");
+                Assert(!source.Contains("Abysmal Ordered Work", StringComparison.Ordinal),
+                    relative + " must not mention Abysmal Ordered Work");
+                Assert(!source.Contains("Abysmal.OrderedWork", StringComparison.Ordinal),
+                    relative + " must not use the Ordered Work namespace");
+                Assert(!source.Contains("HarmonyLib", StringComparison.Ordinal),
+                    relative + " must not reference HarmonyLib");
+                Assert(!source.Contains("brrainz.harmony", StringComparison.OrdinalIgnoreCase),
+                    relative + " must not reference Harmony");
+            }
         }
 
         private static void AssertThrows<T>(Action action, string expectedMessagePart) where T : Exception

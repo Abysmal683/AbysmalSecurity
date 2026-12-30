@@ -19,13 +19,16 @@ namespace Abysmal.Security.Data
 
         public AbysmalSecurityGameComponent(Game game) : base()
         {
+            SafeZoneService.Reset();
         }
 
         public override void LoadedGame()
         {
             base.LoadedGame();
+            SafeZoneService.Reset();
             SafeZoneStore.EnsureInitialized(this);
             SafeZoneStore.NotifyGameContextChanged();
+            SafeZoneTriggers.Notify(SafeZoneTrigger.Load, null);
         }
 
         public override void StartedNewGame()
@@ -36,8 +39,18 @@ namespace Abysmal.Security.Data
             safeZoneMapOverrides = new List<SafeZoneMapOverride>();
             entries = new List<PawnSafeZoneRecord>();
             schemaVersion = CurrentSchemaVersion;
+            SafeZoneService.Reset();
             SafeZoneStore.EnsureInitialized(this);
             SafeZoneStore.NotifyGameContextChanged();
+            SafeZoneTriggers.Notify(SafeZoneTrigger.Spawn, null);
+        }
+
+        public override void GameComponentTick()
+        {
+            if (Find.TickManager != null && Find.TickManager.TicksGame % 250 == 0)
+            {
+                SafeZoneService.Tick();
+            }
         }
 
         public override void ExposeData()

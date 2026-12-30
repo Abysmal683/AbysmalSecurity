@@ -89,6 +89,21 @@ namespace Abysmal.Security.Services
             }
         }
 
+        public static SafeZoneEvaluation? Evaluate(Pawn? pawn, bool force = false)
+        {
+            return SafeZoneService.Evaluate(pawn, force);
+        }
+
+        public static bool ApplySafeZone(Pawn? pawn)
+        {
+            return SafeZoneService.ApplySafeZone(pawn);
+        }
+
+        public static List<string> EffectiveKeys(Pawn? pawn)
+        {
+            return SafeZoneService.EffectiveKeys(pawn);
+        }
+
         internal static float InvokeRules(Pawn pawn, SafeZoneRuleContext context)
         {
             List<SafeZoneRule> snapshot;
