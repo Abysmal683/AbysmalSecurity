@@ -5,6 +5,7 @@ using System.Linq;
 using System.Text;
 using System.Text.RegularExpressions;
 using System.Xml.Linq;
+using Abysmal.Security.Core;
 
 namespace Abysmal.Security.Tests
 {
@@ -20,6 +21,19 @@ namespace Abysmal.Security.Tests
             Run("Contract: localization parity for EN/ES/ESLat", TestContractLocalizationParity);
             Run("Contract: Assemblies does not bundle Abysmal.Framework.dll", TestContractFrameworkNotBundled);
             Run("Contract: Abysmal.Security.csproj references Framework with Private=false", TestContractFrameworkReference);
+            Run("Switches: nodes default enabled", TestSwitchesDefaultEnabled);
+            Run("Switches: disable cascades dependents first", TestSwitchesDisableCascadesDependentsFirst);
+            Run("Switches: disabling already-disabled node is a no-op", TestSwitchesDisableAlreadyDisabledIsNoOp);
+            Run("Switches: enable refused while dependency disabled", TestSwitchesEnableRefusedWhileDependencyDisabled);
+            Run("Switches: enable succeeds after dependency enabled", TestSwitchesEnableSucceedsAfterDependencyEnabled);
+            Run("Switches: SetEnabled convenience", TestSwitchesSetEnabledConvenience);
+            Run("Switches: unknown id errors", TestSwitchesUnknownIdErrors);
+            Run("Switches: rejects empty ids", TestSwitchesRejectsEmptyIds);
+            Run("Switches: rejects duplicate ids", TestSwitchesRejectsDuplicateId);
+            Run("Switches: rejects unknown dependency", TestSwitchesRejectsUnknownDependency);
+            Run("Switches: rejects cycle", TestSwitchesRejectsCycle);
+            Run("Switches: diamond deterministic order", TestSwitchesDiamondDeterministicOrder);
+            Run("Switches: transitive chain", TestSwitchesTransitiveChain);
 
             if (failures > 0)
             {
@@ -461,6 +475,229 @@ namespace Abysmal.Security.Tests
                 AssertEqual("false", FirstDescendantValue(project, "AppendTargetFrameworkToOutputPath"), true);
                 AssertEqual("false", FirstDescendantValue(project, "GenerateDependencyFile"), true);
             }
+        }
+
+        private static void AssertThrows<T>(Action action, string expectedMessagePart) where T : Exception
+        {
+            try
+            {
+                action();
+            }
+            catch (T exception)
+            {
+                Assert(exception.Message.Contains(expectedMessagePart, StringComparison.Ordinal),
+                    "Expected message containing '" + expectedMessagePart + "' but got '" + exception.Message + "'");
+                return;
+            }
+            catch (Exception exception)
+            {
+                throw new Exception("Expected " + typeof(T).Name + " but got " + exception.GetType().Name
+                    + ": " + exception.Message);
+            }
+            throw new Exception("Expected " + typeof(T).Name + " but no exception was thrown");
+        }
+
+        private static void TestSwitchesDefaultEnabled()
+        {
+            ModuleSwitchGraph graph = new ModuleSwitchGraph();
+            graph.Register(SwitchNodeKind.Module, "safe-zones");
+            graph.Register(SwitchNodeKind.Function, "safe-zone-assign", "safe-zones");
+            graph.Validate();
+            Assert(graph.IsEnabled("safe-zones"), "module must default to enabled");
+            Assert(graph.IsEnabled("safe-zone-assign"), "function must default to enabled");
+            Assert(graph.EffectiveEnabled("safe-zones"), "module must be effectively enabled");
+            Assert(graph.EffectiveEnabled("safe-zone-assign"), "function must be effectively enabled");
+        }
+
+        private static void TestSwitchesDisableCascadesDependentsFirst()
+        {
+            ModuleSwitchGraph graph = new ModuleSwitchGraph();
+            graph.Register(SwitchNodeKind.Function, "a", "b");
+            graph.Register(SwitchNodeKind.Function, "b", "c");
+            graph.Register(SwitchNodeKind.Module, "c");
+            IReadOnlyList<string> disabled = graph.Disable("c");
+            AssertEqual("a, b, c", string.Join(", ", disabled));
+            Assert(!graph.IsEnabled("a"), "dependent a must be disabled");
+            Assert(!graph.IsEnabled("b"), "dependent b must be disabled");
+            Assert(!graph.IsEnabled("c"), "dependency c must be disabled");
+            Assert(!graph.EffectiveEnabled("a"), "dependent a must not be effectively enabled");
+        }
+
+        private static void TestSwitchesDisableAlreadyDisabledIsNoOp()
+        {
+            ModuleSwitchGraph graph = new ModuleSwitchGraph();
+            graph.Register(SwitchNodeKind.Function, "a", "b");
+            graph.Register(SwitchNodeKind.Module, "b");
+            IReadOnlyList<string> first = graph.Disable("b");
+            AssertEqual("a, b", string.Join(", ", first));
+            IReadOnlyList<string> second = graph.Disable("b");
+            Assert(second.Count == 0, "disabling an already-disabled node must return an empty list");
+            IReadOnlyList<string> third = graph.Disable("a");
+            Assert(third.Count == 0, "disabling an already-disabled dependent must return an empty list");
+            Assert(!graph.IsEnabled("a") && !graph.IsEnabled("b"), "state must stay disabled");
+        }
+
+        private static void TestSwitchesEnableRefusedWhileDependencyDisabled()
+        {
+            ModuleSwitchGraph graph = new ModuleSwitchGraph();
+            graph.Register(SwitchNodeKind.Module, "base");
+            graph.Register(SwitchNodeKind.Function, "feature", "base");
+            IReadOnlyList<string> disabled = graph.Disable("base");
+            AssertEqual("feature, base", string.Join(", ", disabled));
+            EnableResult refused = graph.Enable("feature");
+            Assert(!refused.Succeeded, "enable must be refused while dependency is disabled");
+            AssertEqual("base", refused.BlockingDependencyId);
+            Assert(!graph.IsEnabled("feature"), "refused enable must not change state");
+
+            ModuleSwitchGraph multi = new ModuleSwitchGraph();
+            multi.Register(SwitchNodeKind.Module, "first");
+            multi.Register(SwitchNodeKind.Module, "second");
+            multi.Register(SwitchNodeKind.Function, "dependent", "first", "second");
+            multi.Disable("second");
+            multi.Disable("first");
+            EnableResult multiRefused = multi.Enable("dependent");
+            Assert(!multiRefused.Succeeded, "enable must be refused while any dependency is disabled");
+            AssertEqual("first", multiRefused.BlockingDependencyId);
+            Assert(!multi.IsEnabled("dependent"), "refused enable must leave dependent disabled");
+        }
+
+        private static void TestSwitchesEnableSucceedsAfterDependencyEnabled()
+        {
+            ModuleSwitchGraph graph = new ModuleSwitchGraph();
+            graph.Register(SwitchNodeKind.Module, "base");
+            graph.Register(SwitchNodeKind.Function, "feature", "base");
+            graph.Register(SwitchNodeKind.Function, "detail", "feature");
+            AssertEqual("detail, feature, base", string.Join(", ", graph.Disable("base")));
+            EnableResult baseEnabled = graph.Enable("base");
+            Assert(baseEnabled.Succeeded, "enabling the dependency must succeed");
+            Assert(baseEnabled.BlockingDependencyId == null, "successful enable must not report a blocking dependency");
+            Assert(graph.IsEnabled("base"), "base must be enabled");
+            Assert(!graph.IsEnabled("feature"), "feature must stay disabled until enabled explicitly");
+            Assert(!graph.IsEnabled("detail"), "detail must stay disabled");
+            EnableResult featureEnabled = graph.Enable("feature");
+            Assert(featureEnabled.Succeeded, "feature must be enabled once base is enabled");
+            Assert(graph.IsEnabled("feature"), "feature must be enabled");
+            Assert(!graph.IsEnabled("detail"), "dependent detail must stay disabled");
+            EnableResult detailEnabled = graph.Enable("detail");
+            Assert(detailEnabled.Succeeded, "detail must be enabled once feature is enabled");
+            Assert(graph.IsEnabled("detail"), "detail must be enabled");
+            Assert(graph.EffectiveEnabled("detail"), "detail must be effectively enabled");
+        }
+
+        private static void TestSwitchesSetEnabledConvenience()
+        {
+            ModuleSwitchGraph graph = new ModuleSwitchGraph();
+            graph.Register(SwitchNodeKind.Module, "b");
+            graph.Register(SwitchNodeKind.Function, "a", "b");
+            EnableResult disabledB = graph.SetEnabled("b", false);
+            Assert(disabledB.Succeeded, "SetEnabled(false) must succeed");
+            Assert(!graph.IsEnabled("a") && !graph.IsEnabled("b"), "SetEnabled(false) must cascade");
+            EnableResult enabledA = graph.SetEnabled("a", true);
+            Assert(!enabledA.Succeeded, "SetEnabled(true) must refuse while dependency is disabled");
+            AssertEqual("b", enabledA.BlockingDependencyId);
+            Assert(graph.SetEnabled("b", true).Succeeded, "SetEnabled(true) must enable the dependency");
+            Assert(!graph.IsEnabled("a"), "SetEnabled(true) must not auto-enable dependents");
+            Assert(graph.SetEnabled("a", true).Succeeded, "SetEnabled(true) must enable a node with enabled dependency");
+            Assert(graph.IsEnabled("a"), "a must be enabled");
+        }
+
+        private static void TestSwitchesUnknownIdErrors()
+        {
+            ModuleSwitchGraph graph = new ModuleSwitchGraph();
+            graph.Register(SwitchNodeKind.Module, "known");
+            AssertThrows<ArgumentException>(() => graph.IsEnabled("missing"), "Unknown node 'missing'");
+            AssertThrows<ArgumentException>(() => graph.EffectiveEnabled("missing"), "Unknown node 'missing'");
+            AssertThrows<ArgumentException>(() => { graph.Disable("missing"); }, "Unknown node 'missing'");
+            AssertThrows<ArgumentException>(() => { graph.Enable("missing"); }, "Unknown node 'missing'");
+            AssertThrows<ArgumentException>(() => { graph.SetEnabled("missing", false); }, "Unknown node 'missing'");
+        }
+
+        private static void TestSwitchesRejectsEmptyIds()
+        {
+            ModuleSwitchGraph graph = new ModuleSwitchGraph();
+            AssertThrows<ArgumentException>(() => graph.Register(SwitchNodeKind.Module, ""), "Node id must not be empty");
+            AssertThrows<ArgumentException>(() => graph.Register(SwitchNodeKind.Module, "   "), "Node id must not be empty");
+            AssertThrows<ArgumentException>(() => graph.Register(SwitchNodeKind.Module, null), "Node id must not be empty");
+            AssertThrows<ArgumentException>(
+                () => graph.Register(SwitchNodeKind.Module, "a", new[] { "ok", "" }),
+                "Dependency id must not be empty");
+        }
+
+        private static void TestSwitchesRejectsDuplicateId()
+        {
+            ModuleSwitchGraph graph = new ModuleSwitchGraph();
+            graph.Register(SwitchNodeKind.Module, "safe-zones");
+            AssertThrows<InvalidOperationException>(
+                () => graph.Register(SwitchNodeKind.Module, "safe-zones"),
+                "already registered");
+            AssertThrows<InvalidOperationException>(
+                () => graph.Register(SwitchNodeKind.Function, "safe-zones"),
+                "already registered");
+            Assert(graph.IsEnabled("safe-zones"), "duplicate registration must not alter existing state");
+        }
+
+        private static void TestSwitchesRejectsUnknownDependency()
+        {
+            ModuleSwitchGraph graph = new ModuleSwitchGraph();
+            graph.Register(SwitchNodeKind.Function, "a", "missing");
+            AssertThrows<InvalidOperationException>(() => graph.Validate(), "unknown node 'missing'");
+            AssertThrows<InvalidOperationException>(() => graph.IsEnabled("a"), "unknown node 'missing'");
+
+            ModuleSwitchGraph forward = new ModuleSwitchGraph();
+            forward.Register(SwitchNodeKind.Function, "a", "b");
+            forward.Register(SwitchNodeKind.Module, "b");
+            forward.Validate();
+            Assert(forward.IsEnabled("a") && forward.IsEnabled("b"),
+                "forward dependency must validate once registered");
+        }
+
+        private static void TestSwitchesRejectsCycle()
+        {
+            ModuleSwitchGraph graph = new ModuleSwitchGraph();
+            graph.Register(SwitchNodeKind.Module, "a", "b");
+            graph.Register(SwitchNodeKind.Function, "b", "a");
+            AssertThrows<InvalidOperationException>(() => graph.Validate(), "a -> b -> a");
+            AssertThrows<InvalidOperationException>(() => { graph.Disable("a"); }, "a -> b -> a");
+
+            ModuleSwitchGraph self = new ModuleSwitchGraph();
+            self.Register(SwitchNodeKind.Module, "loop", "loop");
+            AssertThrows<InvalidOperationException>(() => self.Validate(), "loop -> loop");
+        }
+
+        private static void TestSwitchesDiamondDeterministicOrder()
+        {
+            ModuleSwitchGraph first = new ModuleSwitchGraph();
+            first.Register(SwitchNodeKind.Function, "a", "b", "c");
+            first.Register(SwitchNodeKind.Function, "b", "d");
+            first.Register(SwitchNodeKind.Function, "c", "d");
+            first.Register(SwitchNodeKind.Module, "d");
+            AssertEqual("a, b, c, d", string.Join(", ", first.Disable("d")));
+
+            ModuleSwitchGraph second = new ModuleSwitchGraph();
+            second.Register(SwitchNodeKind.Function, "a", "b", "c");
+            second.Register(SwitchNodeKind.Function, "c", "d");
+            second.Register(SwitchNodeKind.Function, "b", "d");
+            second.Register(SwitchNodeKind.Module, "d");
+            AssertEqual("a, c, b, d", string.Join(", ", second.Disable("d")));
+        }
+
+        private static void TestSwitchesTransitiveChain()
+        {
+            ModuleSwitchGraph graph = new ModuleSwitchGraph();
+            graph.Register(SwitchNodeKind.Module, "c");
+            graph.Register(SwitchNodeKind.Module, "b", "c");
+            graph.Register(SwitchNodeKind.Function, "a", "b");
+            AssertEqual("a, b", string.Join(", ", graph.Disable("b")));
+            Assert(graph.IsEnabled("c"), "dependency of a disabled node must stay enabled");
+            Assert(graph.EffectiveEnabled("c"), "c must remain effectively enabled");
+            Assert(!graph.IsEnabled("a") && !graph.IsEnabled("b"), "a and b must be disabled");
+            EnableResult refused = graph.Enable("a");
+            Assert(!refused.Succeeded, "a must not be enabled while b is disabled");
+            AssertEqual("b", refused.BlockingDependencyId);
+            Assert(graph.Enable("b").Succeeded, "b must be enabled while c is enabled");
+            Assert(!graph.IsEnabled("a"), "enabling b must not auto-enable a");
+            Assert(graph.Enable("a").Succeeded, "a must be enabled after b is enabled");
+            AssertEqual("a, b, c", string.Join(", ", graph.Disable("c")));
         }
     }
 }
