@@ -9,7 +9,7 @@ to Steam Workshop (no repository `<url>` in About.xml, no `PublishedFileId.txt`;
 GitHub repository now exists as source, see below). The workspace folder is
 `AbysmalSecurity` (renamed by the owner from `SecuritySuite`).
 
-Spec and task context: `odd/tasks/workspace-scaffold.md` (T1-T23, S1-S10).
+Spec and task context: `odd/tasks/workspace-scaffold.md` (T1-T24, S1-S10).
 
 ## Mod identity
 
@@ -222,9 +222,12 @@ consumption with preference by optional consumers; owner E3 decision "E3a diálo
 from `Run("` lines). Security runtime is compile-verified (`scripts/verify.ps1`) and
 contract-tested, but **not runtime-validated in-game** (no RimWorld execution harness; UI coverage
 is static source-contract only). Abysmal Ordered Work is untouched. **Next: E5** strip safe zones
-from Abysmal Ordered Work (needs owner key-change approval, coordinated with its agent; includes
-the OW-side soft adapter consuming `SafeZoneConsumerApi`) and **E7** verify both mods standalone.
-Task range T1-T23. Tasks expand as development proceeds. The scope assessment decisions are
+from Abysmal Ordered Work is an owner-approved key change for the Ordered Work repo, handed off to
+the Abysmal Ordered Work agent (owner chose "Lo hace el agente de Ordered Work") via
+`odd/tasks/orderedwork-e5-handoff.md` — the contract covering what Security now owns, the
+`SafeZoneConsumerApi` surface and soft-adapter rules, the Ordered Work removal footprint, the
+clean break and the verification requirements — followed by **E7** verify both mods standalone.
+Task range T1-T24. Tasks expand as development proceeds. The scope assessment decisions are
 recorded in `odd/tasks/scope-assessment.md`
 (function-ownership evaluation, first panel choice, existing-mods evaluation, defend-zone
 viability, plus the owner's answers) and the prisoner/anomaly panel questions Q1-Q7 are answered in
