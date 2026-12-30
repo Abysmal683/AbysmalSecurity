@@ -9,7 +9,7 @@ to Steam Workshop (no repository `<url>` in About.xml, no `PublishedFileId.txt`;
 GitHub repository now exists as source, see below). The workspace folder is
 `AbysmalSecurity` (renamed by the owner from `SecuritySuite`).
 
-Spec and task context: `odd/tasks/workspace-scaffold.md` (T1-T19, S1-S10).
+Spec and task context: `odd/tasks/workspace-scaffold.md` (T1-T20, S1-S10).
 
 ## Mod identity
 
@@ -202,9 +202,14 @@ Run from the workspace root:
 ## Blocked / next steps (S9)
 
 Next: the **safe-zone extraction cut** (`odd/tasks/safe-zone-extraction.md`, phases 2-4 of the
-extraction plan) has **started on the owner's go**; E0 (pure module/function switch graph,
-requirement E-S11) and E1 (move pure Core rules + tests) are next. Tasks expand as development
-proceeds. Nothing is extracted, copied or ported yet. The scope assessment decisions are recorded
+extraction plan) is **in progress** (started on the owner's go): **E0** (pure module/function switch
+graph, requirement E-S11, `Source/Abysmal.Security.Core/ModuleSwitches.cs` + 13 pure tests) is
+**done** (`152d24d`) and **E1 slice 1 of 3** (pure safe-zone Core rules + bindings + safe-zone
+switch nodes + 47 tests) is **done** (`33c0523`); **E1 slices 2-3 are next** (slice 2
+`SafeZoneRules.Scope.cs` + `.Zones.cs` + pure tests; slice 3 `SafeZoneRules.Effective.cs` +
+remaining pure tests). Task range T1-T20. Tasks expand as development proceeds. Only the pure Core
+rules and switch graph are extracted so far; runtime/persistence, UI, localization and the Ordered
+Work strip are still pending. The scope assessment decisions are recorded
 in `odd/tasks/scope-assessment.md` (function-ownership evaluation, first panel choice,
 existing-mods evaluation, defend-zone viability, plus the owner's answers) and the prisoner/anomaly
 panel questions Q1-Q7 are answered in `odd/tasks/scope-prisoners-and-areas.md`. Any key change
