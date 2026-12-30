@@ -1,6 +1,6 @@
 # Abysmal Security — safe-zone extraction cut (ready-to-run task)
 
-Status: **Ready to start on the owner's go — not started; no code extracted or copied.** Covers phases 2-4 of the extraction plan; scope decisions are recorded in `odd/tasks/scope-assessment.md` and `odd/tasks/scope-discussion.md`. Preparing this task was docs-only.
+Status: **IN PROGRESS — started on the owner's go (owner message 2); E0/E1 first; no code committed yet.** Covering phases 2-4 of the extraction plan; scope decisions are recorded in `odd/tasks/scope-assessment.md` and `odd/tasks/scope-discussion.md`. Preparing this task was docs-only.
 Related: `../../AbysmalOrderedWork/odd/tasks/mod-suite-extraction-and-ui-plan.md` (phases 2-4, inventory), `../../AbysmalOrderedWork/odd/tasks/core-extraction-evaluation.md` (MOVE/KEEP split), `../../AbysmalOrderedWork/odd/tasks/safe-zone-assigner.md` (implemented safe-zone surface), `../AbysmalOrderedWork/odd/tasks/defend-zone-assigner.md`, `odd/tasks/scope-assessment.md` (§2 rows 1-3, §4, §5 option B), `odd/tasks/scope-discussion.md` (owner decisions 1-10, §3-§5), `odd/tasks/workspace-scaffold.md` (S3, S4-S7, S9, S10).
 
 ## Specs
@@ -15,6 +15,7 @@ Related: `../../AbysmalOrderedWork/odd/tasks/mod-suite-extraction-and-ui-plan.md
 - **E-S8 (no legacy before publish, owner decision 7):** no legacy maintenance before publishing; minimum first, expand/refactor after.
 - **E-S9 (existing workspace contract):** keep pure `Abysmal.Security.Core` (no RimWorld/Unity/Verse references), the RimWorld `Abysmal.Security` project, the `Tests/Abysmal.Security.Tests` console runner printing `All Abysmal Security tests passed.`, EN/ES/ESLat keyed parity under `Abysmal.Security.*` keys, `scripts/verify.ps1` green, and never bundle `Abysmal.Framework.dll`.
 - **E-S10 (peer coordination):** notify session `01a26103` when this safe-zone cut actually starts (and if a key change needs owner approval before continuing); record commit evidence per task.
+- **E-S11 (module/function switches with dependency hierarchy, owner message):** every module and every function can be disabled at runtime (a switch per module and per function); switches are hierarchical: when node A depends on node B, disabling B turns off its dependents first in dependency order (ordered shutdown), and a dependent cannot be enabled while its dependency is off. The pure switch graph (nodes, dependencies, ordered disable cascade, enable guard) lives in `Abysmal.Security.Core` with pure tests; the runtime maps switches to mod settings/module gates; no legacy maintenance before publishing (E-S8).
 
 ## Source inventory
 
@@ -28,6 +29,9 @@ From `scope-discussion.md` §4 and `scope-assessment.md` (verify exact counts at
 
 ## Tasks
 
+Tasks expand as development proceeds (owner message 2).
+
+- **E0 — Module/function switch core (before E1).** Route: writer. Status: pending (next); commit: pending. Steps: implement the pure switch graph in `Abysmal.Security.Core` (nodes for modules/functions, dependency edges, ordered disable cascade, enable guard, deterministic ordering) with pure tests in `Tests/Abysmal.Security.Tests` (E-S11); safe-zone modules/functions register their nodes in later tasks.
 - **E1 — Move pure Core rules + tests.** Route: writer. Status: pending — starts on owner go; commit: pending. Steps: move the `SafeZoneRules*.cs` files and Security-specific `ZoneFeatureRules`/safe-zone gate pieces into `Abysmal.Security.Core` (no RimWorld/Unity/Verse references, no Equipment/Clothes/Schedule/Focus types); move their pure tests into `Tests/Abysmal.Security.Tests`; emit test-first RED/GREEN evidence; keep `ZonePolicyRules.cs` in Abysmal Ordered Work.
 - **E2 — Move runtime/persistence with clean break.** Route: writer. Status: pending — starts on owner go; commit: pending. **KEY CHANGE gate:** confirm the approach with the owner before continuing if it deviates from the plan. Steps: move `SafeZoneService*`, `SafeZoneApi`, `SafeZoneStore` and shared safe-zone `ZoneAssignmentService` parts into `Abysmal.Security` using Security's own save/config; no migration reader (clean break, E-S2); make Abysmal Ordered Work stop reading its safe-zone save fields; keep event-driven triggers/periodic cache (E-S7).
 - **E3 — Move UI + ModSettings entry.** Route: writer. Status: pending — starts on owner go; commit: pending. Steps: move the safe-zone dialog section, candidate/scope pickers and per-pawn safe-zone section; strip normal-zone parts (they stay in Abysmal Ordered Work); open the safe-zone dialog from Security ModSettings only (no Security main tab, no Framework tab shell assumption; E-S4).
@@ -64,3 +68,13 @@ vale primero seria extraer safe zone y despues evaluar otros alcanzes, deja el t
 ```
 
 - L1 note: Owner set the order (safe-zone extraction first; other scope evaluations after) and asked to leave the extraction task ready for later because he is done for today. This document was prepared docs-only and is **not started**; no code extracted or copied. Related scope records updated in `odd/tasks/workspace-scaffold.md` (T13, L12, Status) and `README.md` (Blocked / next steps, task-doc range T1-T13).
+
+- L2: Owner message (verbatim):
+
+```
+vale, podriamos continuar entonces. a medida del desarollo se amplia los task.
+podes empezar con el de safe zone.
+sugiero que cada modulo o funcion se pueda desactivar de paso, jerarquia, si uno depende de otra, se apaga en orden.
+```
+
+- L2 note: the owner gives the go (`vale, podriamos continuar entonces`): the safe-zone extraction cut starts now; new requirement recorded as spec E-S11 + task E0 (module/function switches with dependency hierarchy: every module and function can be disabled at runtime, disabling a dependency turns off its dependents first in dependency order, a dependent cannot be enabled while its dependency is off; pure switch graph in `Abysmal.Security.Core` with pure tests); tasks expand as development proceeds (note added in Tasks); Status moved to IN PROGRESS; peer session `01a26103` to be notified that the cut starts (E-S10). Docs-only so far; no code committed yet; E0/E1 next.

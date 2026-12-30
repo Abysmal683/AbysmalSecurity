@@ -9,7 +9,7 @@ to Steam Workshop (no repository `<url>` in About.xml, no `PublishedFileId.txt`;
 GitHub repository now exists as source, see below). The workspace folder is
 `AbysmalSecurity` (renamed by the owner from `SecuritySuite`).
 
-Spec and task context: `odd/tasks/workspace-scaffold.md` (T1-T18, S1-S10).
+Spec and task context: `odd/tasks/workspace-scaffold.md` (T1-T19, S1-S10).
 
 ## Mod identity
 
@@ -70,6 +70,8 @@ The function-ownership evaluation (own feature / external mod / out of scope), e
 evaluation (licence evidence and clean-room rules), defend-zone viability and first-panel
 evaluation are in `odd/tasks/scope-assessment.md` (decisions recorded; §7 lists the remaining work
 after the decisions).
+
+Every module and function has a disable switch with dependency-ordered shutdown (E-S11, `odd/tasks/safe-zone-extraction.md`): disabling a dependency first turns off its dependents in dependency order, and a dependent cannot be enabled while its dependency is off.
 
 The alerts / combat response / guard-patrol material preserved at the bottom of this README is
 **ideas and open questions, not committed v1 scope**; promoting any of it needs a later explicit
@@ -199,18 +201,16 @@ Run from the workspace root:
 
 ## Blocked / next steps (S9)
 
-Next: the owner answers the new-areas open questions **Q1-Q6** in
-`odd/tasks/scope-prisoners-and-areas.md` — first of all **Q1** (order/first cut: safe-zone
-extraction first vs prisoner/anomaly panel first vs parallel bounded slices). The **safe-zone
-extraction cut** (phases 2-4 of the extraction plan) remains ready as
-`odd/tasks/safe-zone-extraction.md` and starts **on the owner's go**; nothing is extracted, copied
-or ported yet. The scope assessment decisions are recorded in `odd/tasks/scope-assessment.md`
-(function-ownership evaluation, first panel choice, existing-mods evaluation, defend-zone
-viability, plus the owner's answers). Any key change needs owner approval before continuing;
-notify session `01a26103` when the safe-zone cut starts. Save migration is settled as a clean
-break and the extraction phase order is accepted with that key-change approval condition. The
-scaffold, mod identity and GitHub backup are done. No safe-zone or gameplay code is copied until
-the owner's go.
+Next: the **safe-zone extraction cut** (`odd/tasks/safe-zone-extraction.md`, phases 2-4 of the
+extraction plan) has **started on the owner's go**; E0 (pure module/function switch graph,
+requirement E-S11) and E1 (move pure Core rules + tests) are next. Tasks expand as development
+proceeds. Nothing is extracted, copied or ported yet. The scope assessment decisions are recorded
+in `odd/tasks/scope-assessment.md` (function-ownership evaluation, first panel choice,
+existing-mods evaluation, defend-zone viability, plus the owner's answers) and the prisoner/anomaly
+panel questions Q1-Q7 are answered in `odd/tasks/scope-prisoners-and-areas.md`. Any key change
+needs owner approval before continuing; peer session `01a26103` is notified at cut start. Save
+migration is settled as a clean break and the extraction phase order is accepted with that
+key-change approval condition. The scaffold, mod identity and GitHub backup are done.
 
 ## Ideas and open questions (not committed v1 scope)
 
