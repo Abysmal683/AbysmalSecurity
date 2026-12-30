@@ -9,7 +9,7 @@ to Steam Workshop (no repository `<url>` in About.xml, no `PublishedFileId.txt`;
 GitHub repository now exists as source, see below). The workspace folder is
 `AbysmalSecurity` (renamed by the owner from `SecuritySuite`).
 
-Spec and task context: `odd/tasks/workspace-scaffold.md` (T1-T17, S1-S10).
+Spec and task context: `odd/tasks/workspace-scaffold.md` (T1-T18, S1-S10).
 
 ## Mod identity
 
@@ -111,7 +111,9 @@ clean-room (same rule as Abysmal Ordered Work). Licence notes are from the web c
   Sidearms/Guarding Pawns inspiration) and is **incompatible with those mods**. It stays **fully
   independent** of Abysmal Security (owner decision: no adapter, no hard dependency, and Security
   adds **no Harmony** dependency for it) and Security does not duplicate its features; analysis in
-  `odd/tasks/analysis-rules-of-engagement.md`.
+  `odd/tasks/analysis-rules-of-engagement.md`. Simple Sidearms is **incompatible** with RoE and
+  replaced by RoE's own loadout/sidearm system, and Security's dressing stays prisoners-only on
+  vanilla apparel APIs (`Pawn_ApparelTracker`).
 
 ## Dependencies (S2)
 
