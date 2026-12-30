@@ -9,7 +9,7 @@ to Steam Workshop (no repository `<url>` in About.xml, no `PublishedFileId.txt`;
 GitHub repository now exists as source, see below). The workspace folder is
 `AbysmalSecurity` (renamed by the owner from `SecuritySuite`).
 
-Spec and task context: `odd/tasks/workspace-scaffold.md` (T1-T22, S1-S10).
+Spec and task context: `odd/tasks/workspace-scaffold.md` (T1-T23, S1-S10).
 
 ## Mod identity
 
@@ -206,19 +206,26 @@ extraction plan) is **in progress** (started on the owner's go): **E0** (pure mo
 graph, requirement E-S11, `Source/Abysmal.Security.Core/ModuleSwitches.cs` + 13 pure tests) is
 **done** (`152d24d`); **E1** (pure safe-zone Core rules + tests: all `SafeZoneRules` partial files
 + `SafeZoneBindings.cs` + `SafeZoneFeatureRules.cs` + `SafeZoneSwitches.cs`) is **done**
-(`33c0523` slice 1/3, `df7bca6` slice 2/3, `f7cba26` slice 3/3); and **E2** (runtime/persistence
+(`33c0523` slice 1/3, `df7bca6` slice 2/3, `f7cba26` slice 3/3); **E2** (runtime/persistence
 with clean break: `AbysmalSecurityMod`/settings/log, own save models +
 `AbysmalSecurityGameComponent`, `SafeZoneStore`, `SafeZoneApi`, `SafeZoneAssignmentService`,
 evaluation/resolution, lifecycle/triggers; owner approved the E2 KEY-CHANGE gate for the
 separation: no Security -> Abysmal Ordered Work reference, normal-zone hooks decoupled,
-`SafeZoneApi` drops the normal-zone methods) is **complete** (`81f9cdc`, `bac1a8d`, `a501635`).
-Runner: 91 tests (counted from `Run("` lines). Security runtime is compile-verified
-(`scripts/verify.ps1`) and contract-tested, but **not runtime-validated in-game** (no RimWorld
-execution harness). Abysmal Ordered Work is untouched; the strip is a separate key-change task.
-**Next: E3 UI + ModSettings** (extracted safe-zone dialog section + candidate/scope pickers, no
-main tab yet), then E4 localization (`~88` keys), E5 strip from Abysmal Ordered Work (needs owner
-key-change approval) and E7 verify both mods. Task range T1-T22. Tasks expand as development
-proceeds. The scope assessment decisions are recorded in `odd/tasks/scope-assessment.md`
+`SafeZoneApi` drops the normal-zone methods) is **complete** (`81f9cdc`, `bac1a8d`, `a501635`);
+**E3a** (safe-zone dialog + candidate/scope pickers + ModSettings entry, 83 keys EN/ES/ESLat) is
+**done** (`7879e7e`, review `review-21f3c8eea13661a3` approved; advisory `R3-001`: UI coverage is
+static source-contract only); and **E3b** (public `SafeZoneConsumerApi` for hierarchical
+consumption with preference by optional consumers; owner E3 decision "E3a diálogo + E3b API
+(recomendado)") is **done** (`79c4574`, review `review-01dc5e6be77e4c99` approved; advisory
+`R2-001`: single `ErrorOnce` key in `Execute<T>`); E4 is covered by the E3a keys
+(`verify-localization` passes, 84 keys each, 83 code keys checked). Runner: 99 tests (counted
+from `Run("` lines). Security runtime is compile-verified (`scripts/verify.ps1`) and
+contract-tested, but **not runtime-validated in-game** (no RimWorld execution harness; UI coverage
+is static source-contract only). Abysmal Ordered Work is untouched. **Next: E5** strip safe zones
+from Abysmal Ordered Work (needs owner key-change approval, coordinated with its agent; includes
+the OW-side soft adapter consuming `SafeZoneConsumerApi`) and **E7** verify both mods standalone.
+Task range T1-T23. Tasks expand as development proceeds. The scope assessment decisions are
+recorded in `odd/tasks/scope-assessment.md`
 (function-ownership evaluation, first panel choice, existing-mods evaluation, defend-zone
 viability, plus the owner's answers) and the prisoner/anomaly panel questions Q1-Q7 are answered in
 `odd/tasks/scope-prisoners-and-areas.md`. Any key change needs owner approval before continuing;
