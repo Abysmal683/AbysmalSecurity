@@ -21,6 +21,12 @@ namespace Abysmal.Security.Tests
             Run("Contract: localization parity for EN/ES/ESLat", TestContractLocalizationParity);
             Run("Contract: Assemblies does not bundle Abysmal.Framework.dll", TestContractFrameworkNotBundled);
             Run("Contract: Abysmal.Security.csproj references Framework with Private=false", TestContractFrameworkReference);
+            Run("Contract: Security runtime has no Abysmal Ordered Work references", TestContractSecurityNoOrderedWorkReferences);
+            Run("Contract: Security runtime has no Harmony dependency", TestContractSecurityNoHarmony);
+            Run("Contract: Security runtime has no legacy or migration reader", TestContractSecurityNoLegacyReader);
+            Run("Contract: Security settings defaults and own Scribe keys", TestContractSecuritySettingsDefaults);
+            Run("Contract: Security save component schema and default-off safe zones", TestContractSecuritySaveComponentDefaults);
+            Run("Contract: SafeZoneApi surface has no normal-zone methods and uses Security log prefix", TestContractSafeZoneApiAndLogPrefix);
             Run("Switches: nodes default enabled", TestSwitchesDefaultEnabled);
             Run("Switches: disable cascades dependents first", TestSwitchesDisableCascadesDependentsFirst);
             Run("Switches: disabling already-disabled node is a no-op", TestSwitchesDisableAlreadyDisabledIsNoOp);
@@ -559,6 +565,225 @@ namespace Abysmal.Security.Tests
                 AssertEqual(@"..\..\Assemblies", FirstDescendantValue(project, "OutputPath"));
                 AssertEqual("false", FirstDescendantValue(project, "AppendTargetFrameworkToOutputPath"), true);
                 AssertEqual("false", FirstDescendantValue(project, "GenerateDependencyFile"), true);
+            }
+        }
+
+        private static readonly string[] RequiredSecurityRuntimeFiles =
+        {
+            "AbysmalSecurityMod.cs",
+            "AbysmalSecuritySettings.cs",
+            "AbysmalSecurityLog.cs",
+            "Data/SafeZoneModels.cs",
+            "Data/AbysmalSecurityGameComponent.cs",
+            "Data/SafeZoneDataRules.cs",
+            "Services/SafeZoneStore.cs",
+            "Services/SafeZoneApi.cs",
+            "Services/SafeZoneAssignmentService.cs"
+        };
+
+        private static List<string> CollectSecurityRuntimeFiles()
+        {
+            string directory = Path.Combine(RepoRoot(), "Source", "Abysmal.Security");
+            Assert(Directory.Exists(directory), "Source/Abysmal.Security missing: " + directory);
+            List<string> files = new List<string>();
+            CollectFiles(directory, "*.cs", files);
+            return files;
+        }
+
+        private static string ReadSecurityRuntimeFile(string relativePath)
+        {
+            string path = Path.Combine(RepoRoot(), "Source", "Abysmal.Security",
+                relativePath.Replace('/', Path.DirectorySeparatorChar));
+            Assert(File.Exists(path), "Security runtime file missing: " + path);
+            return File.ReadAllText(path);
+        }
+
+        private static void AssertRequiredSecurityRuntimeFiles()
+        {
+            foreach (string relativePath in RequiredSecurityRuntimeFiles)
+            {
+                ReadSecurityRuntimeFile(relativePath);
+            }
+        }
+
+        private static bool MatchesSourcePattern(string source, string pattern)
+        {
+            return Regex.IsMatch(source, pattern, RegexOptions.Singleline);
+        }
+
+        private static void TestContractSecurityNoOrderedWorkReferences()
+        {
+            AssertRequiredSecurityRuntimeFiles();
+            List<string> files = CollectSecurityRuntimeFiles();
+            foreach (string file in files)
+            {
+                string source = File.ReadAllText(file);
+                Assert(!source.Contains("AbysmalOrderedWork", StringComparison.Ordinal),
+                    Path.GetFileName(file) + " must not reference AbysmalOrderedWork");
+                Assert(!source.Contains("Abysmal Ordered Work", StringComparison.Ordinal),
+                    Path.GetFileName(file) + " must not mention Abysmal Ordered Work");
+            }
+            string csproj = File.ReadAllText(Path.Combine(RepoRoot(), "Source", "Abysmal.Security",
+                "Abysmal.Security.csproj"));
+            Assert(!csproj.Contains("AbysmalOrderedWork", StringComparison.Ordinal),
+                "Security csproj must not reference AbysmalOrderedWork");
+            Assert(!csproj.Contains("Abysmal.OrderedWork", StringComparison.Ordinal),
+                "Security csproj must not reference Abysmal.OrderedWork");
+        }
+
+        private static void TestContractSecurityNoHarmony()
+        {
+            AssertRequiredSecurityRuntimeFiles();
+            foreach (string file in CollectSecurityRuntimeFiles())
+            {
+                string source = File.ReadAllText(file);
+                Assert(!source.Contains("brrainz.harmony", StringComparison.OrdinalIgnoreCase),
+                    Path.GetFileName(file) + " must not reference Harmony");
+                Assert(!source.Contains("HarmonyLib", StringComparison.Ordinal),
+                    Path.GetFileName(file) + " must not reference HarmonyLib");
+                Assert(!MatchesSourcePattern(source, @"\bclass\s+\w*Harmony\w*\b"),
+                    Path.GetFileName(file) + " must not declare a Harmony patch class");
+            }
+            string csproj = File.ReadAllText(Path.Combine(RepoRoot(), "Source", "Abysmal.Security",
+                "Abysmal.Security.csproj"));
+            Assert(!csproj.Contains("Harmony", StringComparison.OrdinalIgnoreCase),
+                "Security csproj must not reference Harmony");
+        }
+
+        private static void TestContractSecurityNoLegacyReader()
+        {
+            AssertRequiredSecurityRuntimeFiles();
+            foreach (string file in CollectSecurityRuntimeFiles())
+            {
+                string source = File.ReadAllText(file);
+                Assert(!Regex.IsMatch(source, @"safe-zones\.json", RegexOptions.IgnoreCase),
+                    Path.GetFileName(file) + " must not reference a JSON config reader");
+                Assert(!Regex.IsMatch(source, @"\blegacy\b", RegexOptions.IgnoreCase),
+                    Path.GetFileName(file) + " must not contain legacy reader tokens");
+                Assert(!Regex.IsMatch(source, @"\bmigrat(e|ion|or)\w*\b", RegexOptions.IgnoreCase),
+                    Path.GetFileName(file) + " must not contain migration reader tokens");
+            }
+        }
+
+        private static void TestContractSecuritySettingsDefaults()
+        {
+            string settings = StripComments(ReadSecurityRuntimeFile("AbysmalSecuritySettings.cs"));
+            Assert(MatchesSourcePattern(settings,
+                    @"\bDefaultZoneSystemEnabled\s*=\s*SafeZoneFeatureRules\.DefaultZoneSystemEnabled\b"),
+                "zone system default must come from SafeZoneFeatureRules.DefaultZoneSystemEnabled");
+            Assert(MatchesSourcePattern(settings,
+                    @"\bDefaultSafeZoneModuleEnabled\s*=\s*SafeZoneFeatureRules\.DefaultSafeZoneModuleEnabled\b"),
+                "safe-zone module default must come from SafeZoneFeatureRules.DefaultSafeZoneModuleEnabled");
+            Assert(MatchesSourcePattern(settings,
+                    @"\bpublic\s+bool\s+zoneSystemEnabled\s*=\s*DefaultZoneSystemEnabled\s*;"),
+                "zoneSystemEnabled must default on");
+            Assert(MatchesSourcePattern(settings,
+                    @"\bpublic\s+bool\s+safeZoneModuleEnabled\s*=\s*DefaultSafeZoneModuleEnabled\s*;"),
+                "safeZoneModuleEnabled must default on");
+            Assert(MatchesSourcePattern(settings,
+                    @"\bpublic\s+bool\s+safeZonesEnabled\s*(?:=\s*false)?\s*;"),
+                "safeZonesEnabled fallback must default off");
+            Assert(!MatchesSourcePattern(settings, @"\bpublic\s+bool\s+safeZonesEnabled\s*=\s*true\b"),
+                "safeZonesEnabled fallback must not default on");
+            Assert(MatchesSourcePattern(settings,
+                    @"\bpublic\s+bool\s+logSafeZones\s*(?:=\s*false)?\s*;"),
+                "safe-zone summary log toggle must default off");
+            Assert(MatchesSourcePattern(settings,
+                    @"\bpublic\s+bool\s+logSafeZoneVerbose\s*(?:=\s*false)?\s*;"),
+                "safe-zone verbose log toggle must default off");
+            foreach (string weight in new[]
+            {
+                "Danger", "Temperature", "Environment", "Distance", "Comfort"
+            })
+            {
+                Assert(MatchesSourcePattern(settings,
+                        @"\bpublic\s+int\s+safeZone" + weight + @"Weight\s*=\s*SafeZoneWeights\.Default" + weight + @"\s*;"),
+                    "safeZone" + weight + "Weight must default to SafeZoneWeights.Default" + weight);
+            }
+            Assert(MatchesSourcePattern(settings, @"\bvoid\s+ResetToDefaults\s*\(\s*\)"),
+                "settings must expose ResetToDefaults");
+            Assert(MatchesSourcePattern(settings, @"\boverride\s+void\s+ExposeData\s*\(\s*\)"),
+                "settings must persist through ExposeData");
+            Assert(MatchesSourcePattern(settings, @"Scribe_Values\.Look\("),
+                "settings must use own Scribe keys");
+            Assert(MatchesSourcePattern(settings, @"SafeZoneWeights\.Clamp\("),
+                "settings must clamp loaded weights through Core");
+        }
+
+        private static void TestContractSecuritySaveComponentDefaults()
+        {
+            string component = StripComments(ReadSecurityRuntimeFile("Data/AbysmalSecurityGameComponent.cs"));
+            Assert(MatchesSourcePattern(component, @"\bCurrentSchemaVersion\s*=\s*1\b")
+                    || MatchesSourcePattern(component, @"\bschemaVersion\s*=\s*1\b"),
+                "Security save component schema version must be 1");
+            Assert(MatchesSourcePattern(component, @"\bschemaVersion\b"),
+                "Security save component must scribe schemaVersion");
+            Assert(MatchesSourcePattern(component, @"\bpublic\s+bool\s+safeZoneDefaultEnabled\s*;"),
+                "safeZoneDefaultEnabled must default off");
+            Assert(!MatchesSourcePattern(component, @"\bsafeZoneDefaultEnabled\s*=\s*true\b"),
+                "safeZoneDefaultEnabled must not default on");
+            Assert(MatchesSourcePattern(component, @"SafeZoneRules\.DefaultNames\(\)"),
+                "safeZoneNames must default to the Core [Home] list");
+            Assert(MatchesSourcePattern(component, @"List<PawnSafeZoneRecord>\s+entries"),
+                "entries must store own PawnSafeZoneRecord models");
+            foreach (string key in new[]
+            {
+                "schemaVersion", "safeZoneNames", "safeZoneDefaultEnabled",
+                "safeZoneMapOverrides", "entries"
+            })
+            {
+                Assert(component.Contains("\"" + key + "\"", StringComparison.Ordinal),
+                    "Security save component must scribe own key '" + key + "'");
+            }
+            Assert(MatchesSourcePattern(component, @"\bGetOrCreate\s*\(\s*\)"),
+                "Security save component must expose GetOrCreate");
+            Assert(MatchesSourcePattern(component, @"override\s+void\s+LoadedGame\s*\(\s*\)"),
+                "Security save component must hook LoadedGame");
+            Assert(MatchesSourcePattern(component, @"override\s+void\s+StartedNewGame\s*\(\s*\)"),
+                "Security save component must hook StartedNewGame");
+
+            string models = StripComments(ReadSecurityRuntimeFile("Data/SafeZoneModels.cs"));
+            foreach (string model in new[]
+            {
+                "PawnSafeZoneRecord", "PawnSafeZoneList", "PawnSafeZoneMemory", "SafeZoneMapOverride"
+            })
+            {
+                Assert(MatchesSourcePattern(models, @"\bclass\s+" + model + @"\b"),
+                    "SafeZoneModels must declare " + model);
+            }
+            string rules = StripComments(ReadSecurityRuntimeFile("Data/SafeZoneDataRules.cs"));
+            Assert(rules.Contains("SafeZoneRules.NormalizeNames", StringComparison.Ordinal),
+                "SafeZoneDataRules must normalize names through Core SafeZoneRules");
+        }
+
+        private static void TestContractSafeZoneApiAndLogPrefix()
+        {
+            string api = StripComments(ReadSecurityRuntimeFile("Services/SafeZoneApi.cs"));
+            Assert(!api.Contains("AssignNormalZoneToAllPawns", StringComparison.Ordinal),
+                "SafeZoneApi must drop AssignNormalZoneToAllPawns");
+            Assert(!api.Contains("UnlinkMapAndAssignNormalZoneToAllPawns", StringComparison.Ordinal),
+                "SafeZoneApi must drop UnlinkMapAndAssignNormalZoneToAllPawns");
+            Assert(!api.Contains("NormalZone", StringComparison.Ordinal),
+                "SafeZoneApi must not expose normal-zone methods");
+            Assert(api.Contains("SafeZoneChanged", StringComparison.Ordinal),
+                "SafeZoneApi must expose the SafeZoneChanged event");
+            foreach (string member in new[]
+            {
+                "RegisterRule", "UnregisterRule", "ClearRules", "InvokeRules", "RaiseChanged"
+            })
+            {
+                Assert(api.Contains(member, StringComparison.Ordinal),
+                    "SafeZoneApi must keep " + member);
+            }
+
+            string log = StripComments(ReadSecurityRuntimeFile("AbysmalSecurityLog.cs"));
+            Assert(log.Contains("[Abysmal Security]", StringComparison.Ordinal),
+                "AbysmalSecurityLog must use the [Abysmal Security] prefix");
+            foreach (string file in CollectSecurityRuntimeFiles())
+            {
+                string source = File.ReadAllText(file);
+                Assert(!source.Contains("[Abysmal Ordered Work]", StringComparison.Ordinal),
+                    Path.GetFileName(file) + " must use the [Abysmal Security] log prefix");
             }
         }
 
